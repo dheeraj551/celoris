@@ -24,6 +24,65 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'pixar-frog-vs-eagle-beach-chase-short',
+    title: 'Pixar-Style 3D Animated Short: Frog vs. Eagle (14-Shot Beach Chase)',
+    category: '3D & Animation',
+    modelTag: 'Tested on Seedance',
+    aspectRatio: '16:9 · 24s Pixar CGI',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip15.mp4',
+    shortSummary:
+      '24-second, 14-shot Pixar-style 3D animated short film following a tiny green tree frog escaping a bald eagle across a sunlit beach with strict screen direction, lens discipline, and character lock.',
+    featured: true,
+    proTip:
+      'Tested on Seedance. Defining explicit character sheets (blue neckerchief, emerald skin), fixed LEFT-to-RIGHT screen direction, and exact lens focal lengths (24mm/35mm/50mm/85mm) prevents character morphing across all 14 cuts.',
+    relatedLinkLabel: 'Explore Video Studio',
+    relatedLinkHref: '/video-studio',
+    promptText: `A 24-second cinematic 3D animated short film in polished Pixar-style CGI, shot in 16:9 widescreen (2.39-style cinematic composition inside a 16:9 frame), anamorphic-look lenses, shallow depth of field, soft film grain, warm golden-hour sunlight, rich teal-and-gold color grade, smooth natural motion, detailed fur and feather rendering, expressive character acting.
+
+The characters and story are completely original. A tiny green anthropomorphic tree frog named FROG escapes from a bald eagle named ZEKE on a sunny rocky beach.
+
+No dialogue, no text, no logos, no music; only natural sound effects (waves, wind, footsteps on sand, wing flaps, squawks, splash, comedic impact sounds).
+
+FROG: A small, adorable anthropomorphic tree frog with vibrant emerald-green skin, subtle natural bumps and realistic skin texture, a slightly lighter lime-green belly, a small rounded body, two short front arms, strong little hind legs, two large expressive golden-brown eyes with glossy black pupils and raised eye sockets, tiny nostrils and a wide expressive mouth. He has webbed fingers and toes and wears a tiny blue neckerchief tied in a small knot around his neck, his signature look. Innocent, curious and adventurous expressions. No clothes other than his blue neckerchief.
+
+ZEKE: A large, powerful bald eagle with a distinctive pure white feathered head, rich dark chocolate-brown feathers covering his body and massive wings, sharp fierce golden-yellow eyes, a strong hooked bright orange-yellow beak with a darker tip, and powerful orange-yellow talons with long curved black claws. Highly detailed individually layered feathers, broad chest, muscular body, strong shoulders and an intimidating majestic appearance.
+
+Horizontal widescreen composition, subjects placed on rule-of-thirds with lead room in the direction of movement. Screen direction is fixed: during the beach chase FROG always runs LEFT to RIGHT in side shots and TOWARD camera in front shots. ZEKE always enters from the RIGHT or from above. Only smooth, motivated camera moves (tracking, dolly, crane, push-in). Motion blur only on fast moves. No Dutch angles, no shaky cam, no random angle jumps.
+
+Maintain exact character consistency in every shot: FROG always has emerald-green skin, golden-brown eyes, lime-green belly and blue neckerchief. ZEKE always has a white feathered head, dark brown body and wings, yellow eyes, orange-yellow hooked beak and orange-yellow talons with black claws.
+
+SHOT 1 (0.0–2.0s): Low-angle tracking shot, camera 10 cm above the sand, 35mm lens, 3/4 front view. FROG sprints toward camera along the beach, positioned on the left third, looking up worriedly at the sky. His tiny webbed feet kick up sand behind him, blue neckerchief fluttering in the wind. Ocean horizon and blue sky fill the wide frame behind him. Camera dollies backward at FROG's speed.
+
+SHOT 2 (2.0–3.5s): ZEKE's point-of-view, high-angle aerial shot, 24mm lens, flying forward over the rocky coastline and turquoise water, looking down at the beach. ZEKE's head and hooked beak sit centered at the bottom of the frame, wings spread wide across the full width, wing flaps rhythmic and powerful. The shot ends as a wing sweeps across the lens as a natural wipe.
+
+SHOT 3 (3.5–5.0s): Medium side tracking shot at FROG's eye level, 50mm lens. FROG runs LEFT to RIGHT on the sand while the camera tracks alongside him. The camera smoothly cranes up and pulls back into a wide shot as ZEKE's enormous shadow slides across the sand over FROG. FROG glances up in panic and runs faster. Ocean and rocks fill the background.
+
+SHOT 4 (5.0–6.0s): Low-angle wide shot looking slightly up, 28mm lens. ZEKE's powerful orange-yellow talons swoop in from the top right, snatch FROG off the sand in a burst of dust, and ZEKE lifts away steeply into the sky with FROG securely clutched in his claws. FROG's blue neckerchief flutters wildly.
+
+SHOT 5 (6.0–8.5s): Tight close-up, 85mm lens, eye-level with FROG held securely in ZEKE's orange-yellow claw, ocean softly blurred behind. FROG trembles, his webbed fingers shaking, huge wet golden-brown eyes darting around, then looks up at ZEKE, then looks down at the claw. His expression turns determined; he opens his wide mouth and bites down hard on ZEKE's toe, cheeks tensed and eyes squeezed shut. The toe visibly twitches and the claw jerks.
+
+SHOT 6 (8.5–9.5s): Medium-wide low-angle shot from below looking up, 35mm lens. ZEKE flies against the blue sky, screaming in pain with bulging yellow eyes and a wide-open hooked beak, shaking his foot wildly. His talons spring open and FROG drops out of the frame bottom.
+
+SHOT 7 (9.5–12.0s): Camera follows the falling FROG from directly beside him, 24mm lens. FROG falls straight down under real gravity, starting slowly then accelerating, body tumbling, arms and legs flailing, blue neckerchief fluttering above him, mouth open in a scream. Clouds streak upward past the frame. The camera then rotates to a top-down view as the blue ocean rushes toward FROG. No floating, no gliding.
+
+SHOT 8 (12.0–13.0s): Side view at the waterline, 50mm lens. FROG hits the water in a big splash; cut to a slow-motion underwater view, sunbeams slanting through the water, bubbles rising, FROG sinking with wide golden-brown eyes, centered in frame.
+
+SHOT 9 (13.0–15.0s): Underwater medium shot looking slightly up, 35mm lens. FROG kicks and paddles upward toward the bright surface, then bursts out of the water in a spray, gasping, his blue neckerchief dripping wet. Cut to a wide beach shot at knee height, 28mm lens. FROG scrambles up the wet shoreline from the left and shakes off a spray of water droplets, then looks back over his shoulder toward the sky.
+
+SHOT 10 (15.0–16.5s): Wide low-angle shot, 24mm lens. ZEKE, recovered and furious, dives back in from the upper right, low over the beach. FROG, on the left third, spots him, freezes for a beat, then bolts to the right, water still dripping off him.
+
+SHOT 11 (16.5–18.5s): Low wide front-angle chase, 28mm lens, camera at sand level dollying backward. FROG sprints toward camera in the lower center of the frame with ZEKE flying low right behind him, wings spread across the full width, talons reaching out, sand whipping up. FROG veers sharply to the right toward a large rock formation.
+
+SHOT 12 (18.5–19.5s): Side tracking shot, 35mm lens, left to right. FROG zips into a narrow cave opening between two boulders at the base of the rock formation, on the right third of the frame, and disappears into the darkness.
+
+SHOT 13 (19.5–21.0s): Static wide-to-medium shot, 35mm lens, camera locked, the cave opening on the right third. ZEKE dives in from the left and slams into the cave entrance. The opening is too narrow, and ZEKE gets jammed: head and chest wedged inside, wings pinned flat against the rock, legs kicking in the air outside. Exaggerated comedic squash-and-stretch on impact, a puff of dust, small pebbles falling. ZEKE's cheeks puff and his eyes cross, stuck tight.
+
+SHOT 14 (21.0–24.0s): Camera inside the dark cave looking out toward the bright entrance, 50mm lens. ZEKE's beak and angry yellow eyes are blurred in the foreground. The camera slowly pushes in to a close-up of FROG in the center of the frame, safe and smug, blue neckerchief visible. Both tiny webbed paws are raised beside his big golden-brown eyes, fingers wiggling, tongue sticking out, making a silly teasing face, head bobbing side to side. Hold on this funny teasing pose for the last second.
+
+Negative constraints: existing cartoon characters, trademarked characters, cat-and-mouse cartoon series look, flat 2D animation, live-action look, blurry, low quality, distorted anatomy, extra limbs, extra legs, changing character design, inconsistent colors, changing neckerchief color, missing neckerchief, changing eagle feather colors, floating or slow fall, mixed screen directions, Dutch angle, shaky camera, random angle jumps, vertical framing, letterbox bars, text, subtitles, watermark, logo, gore, blood, flickering, morphing faces, inconsistent character proportions, duplicate characters.`,
+  },
+  {
     id: 'seoul-tower-sci-fi-launch',
     title: 'Seoul Tower Sci-Fi Rocket Launch (5-Scene Short)',
     category: 'Video & Reels',
