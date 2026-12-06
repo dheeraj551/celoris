@@ -24,6 +24,54 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'chubby-orange-cat-emotional-3d-short-film',
+    title: 'Chubby Orange Cat & Owner — 40s Emotional Pixar-Style 3D Short Film',
+    category: '3D & Animation',
+    modelTag: 'Tested on Seedance',
+    aspectRatio: '9:16 · 40s 3D Short',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip17.mp4',
+    shortSummary:
+      '40-second, 7-scene Pixar-inspired vertical 3D short following a chubby orange tabby cat in a light blue flower bandana and its owner through a morning goodbye, subway commute, and heartwarming reunion.',
+    featured: true,
+    proTip:
+      'Tested on Seedance. Anchoring one signature accessory per character (light blue flower bandana on the cat, white fitted top + trousers on the owner) preserves emotional continuity across indoor, city skyline, and subway scenes.',
+    relatedLinkLabel: 'Explore Video Studio',
+    relatedLinkHref: '/video-studio',
+    promptText: `Create a 40-second high-quality cinematic 3D animated short film with expressive characters, realistic lighting, detailed environments, and emotional storytelling.
+
+Main Characters:
+
+- A cute, chubby orange tabby cat with expressive green eyes, wearing a light blue bandana with a small flower.
+- A beautiful young woman with long, wavy dark brown hair, wearing a white fitted top and white trousers.
+
+Scene 1 (0–6 seconds):
+Show the orange cat sitting inside a stylish makeup vanity area, looking grumpy and annoyed. Cut to the young woman getting ready in her bathroom, fixing her hair and preparing to leave.
+
+Scene 2 (6–12 seconds):
+The cat sits alone near the bedroom, looking up with sad eyes. The woman notices the cat but continues getting ready. Show her surprised and slightly worried expression.
+
+Scene 3 (12–18 seconds):
+Show a beautiful sunny city skyline with warm morning sunlight. Cut to the woman bending down and looking at something near her vanity, with a concerned expression.
+
+Scene 4 (18–23 seconds):
+Close-up shots of the woman's emotional face as she realizes her cat is upset. Show her gently reaching toward the cat and trying to comfort it.
+
+Scene 5 (23–30 seconds):
+The woman travels through a modern subway train, holding onto a metal handrail. Show cinematic close-ups of her thoughtful expression and the busy city moving outside.
+
+Scene 6 (30–35 seconds):
+Show a close-up of her hand holding a small white remote control device. Use dramatic cinematic lighting and shallow depth of field.
+
+Scene 7 (35–40 seconds):
+The woman returns home, opens the door, and sees her adorable orange cat. She smiles warmly, kneels down, and hugs the cat tightly. End with a beautiful emotional close-up of them together.
+
+Visual Style:
+Premium 3D animated movie quality, Pixar-inspired character design, expressive facial animations, realistic hair and fur details, cinematic camera movements, warm lighting, smooth transitions, emotional storytelling, beautiful composition, and consistent character appearance throughout.
+
+Format: Vertical 9:16, 1080p, approximately 40 seconds. No subtitles, no text, no watermark.`,
+  },
+  {
     id: 'tiny-2d-weather-engineer-living-room-short',
     title: 'Tiny 2D Weather Engineer in a Giant Photorealistic Living Room (30s Hybrid Short)',
     category: '3D & Animation',
