@@ -44,6 +44,8 @@ export default function Header() {
     pathname?.startsWith("/celoris-3d") ||
     pathname?.startsWith("/inbox") ||
     pathname?.startsWith("/interviews") ||
+    pathname?.startsWith("/community/contests") ||
+    pathname?.startsWith("/contests") ||
     pathname === "/login" ||
     pathname === "/register";
 

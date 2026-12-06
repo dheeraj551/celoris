@@ -30,6 +30,7 @@ import {
     ArrowLeftRight,
     Megaphone,
     Cloud,
+    Trophy,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -102,6 +103,21 @@ export function TopHeader({ headerContent }: { headerContent?: React.ReactNode }
                     >
                         <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
                         <span>Creator Hub</span>
+                    </Link>
+
+                    {/* Sunday Contests Nav Pill */}
+                    <Link
+                        href="/community/contests"
+                        className={cn(
+                            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200",
+                            pathname.startsWith('/community/contests') || pathname.startsWith('/contests')
+                                ? "bg-[#FACC15]/20 border border-[#FACC15]/50 text-[#FACC15] shadow-[0_0_18px_rgba(250,204,21,0.25)]"
+                                : "text-[#FACC15] hover:text-black hover:bg-[#FACC15] bg-[#FACC15]/10 border border-[#FACC15]/30"
+                        )}
+                        title="Sunday Creative Reel Contests — Win 5,000 Credits"
+                    >
+                        <Trophy className="w-3.5 h-3.5 shrink-0" />
+                        <span>Contests</span>
                     </Link>
 
                     {/* Creative Studios Dropdown */}
