@@ -24,6 +24,219 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'tiny-2d-adventurer-industrial-workshop-chase',
+    title: 'Tiny 2D Motorcycle Adventurer in a Giant Photorealistic Workshop (30s Action Short)',
+    category: '3D & Animation',
+    modelTag: 'Tested on Seedance',
+    aspectRatio: '9:16 · 30s 2D/Live Hybrid',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip18.mp4',
+    shortSummary:
+      '30-second miniature-scale action blockbuster pairing a tiny hand-drawn 2D teenage adventurer on a red motorcycle with a gigantic photorealistic industrial workshop—complete with gear climbs, conveyor belt stunts, a slow-mo ventilation leap, and a comedic kitchen cat twist.',
+    featured: true,
+    proTip:
+      'Tested on Seedance. Specifying exact beat timestamps (0-4s, 4-8s, 8-12s, 12-17s, 17-21s, 21-26s, 26-30s) paired with distinct camera language per beat keeps continuous chase momentum without random AI scene resets.',
+    relatedLinkLabel: 'Explore Video Studio',
+    relatedLinkHref: '/video-studio',
+    promptText: `Create an extremely dynamic, visually spectacular 30-second animated action short featuring a tiny hand-drawn 2D adventurer racing through a gigantic photorealistic industrial workshop.
+
+The film should feel like a miniature-scale action blockbuster, combining breathtaking stunts, near misses, physical comedy, intense chase sequences and seamless cinematic camera movements.
+
+CHARACTER DESIGN
+
+A tiny hand-drawn 2D teenage adventurer:
+
+* Messy dark hair.
+* Large expressive brown eyes.
+* Orange bomber jacket.
+* Black fingerless gloves.
+* Dark cargo trousers.
+* Red sneakers.
+* Small utility backpack.
+
+He rides a customized miniature red motorcycle with a glowing blue headlight.
+
+Maintain identical character proportions, facial features, clothing and motorcycle design throughout.
+
+The character must remain distinctly hand-drawn 2D. The environment must remain photorealistic.
+
+ENVIRONMENT
+
+A gigantic abandoned industrial workshop filled with enormous rotating gears, metal pipes, hanging chains, machinery, wooden crates, exposed electrical cables and giant ventilation fans.
+
+Extreme scale differences are essential.
+
+SCENE BREAKDOWN
+
+0–4 SECONDS | THE CHASE BEGINS
+
+An enormous industrial clock suddenly starts ringing.
+
+The tiny adventurer jumps onto his red motorcycle, kicks the starter and accelerates across a massive wooden workbench.
+
+Behind him, a gigantic mechanical security machine activates.
+
+Its enormous metal arm slams onto the desk just inches behind his motorcycle.
+
+He speeds away.
+
+Camera: Extreme low-angle tracking shot, aggressive cinematic push-in.
+
+4–8 SECONDS | THE FIRST JUMP
+
+He races toward a massive gap between two wooden surfaces.
+
+A giant ruler falls behind him, creating an improvised ramp.
+
+He accelerates, launches into the air and flies over a deep gap.
+
+Below him, rotating mechanical gears spin dangerously.
+
+He lands sideways, skids, regains control and continues racing.
+
+Camera: Slow-motion aerial shot transitioning into fast motorcycle tracking.
+
+8–12 SECONDS | THE BULLET TRAIN
+
+A gigantic metal conveyor belt suddenly activates.
+
+The motorcycle gets pulled onto it.
+
+He races between enormous moving objects, narrowly avoiding falling bolts, bouncing metal pieces and swinging chains.
+
+A giant wrench crashes behind him.
+
+He ducks at the last possible moment.
+
+Camera: Fast side-tracking shot with dramatic perspective shifts.
+
+12–17 SECONDS | THE VERTICAL CLIMB
+
+He reaches a massive rotating gear mechanism.
+
+Instead of stopping, he rides directly onto the moving gear.
+
+The motorcycle climbs vertically as the gear rotates.
+
+He launches from one gear to another, dodges a swinging metal chain and narrowly escapes being crushed between two enormous wheels.
+
+Sparks fly around him.
+
+Camera: Dynamic 360-degree orbit with continuous motion.
+
+17–21 SECONDS | THE EXPLOSIVE ESCAPE
+
+A giant industrial fan switches on.
+
+The wind sends screws, paper and debris flying everywhere.
+
+His motorcycle begins losing control.
+
+He grabs a hanging cable, swings across the workshop and releases it at the perfect moment.
+
+He lands on a moving metal platform.
+
+A huge explosion of sparks erupts behind him.
+
+Camera: Wide cinematic shot followed by a rapid close-up.
+
+21–26 SECONDS | THE FINAL LEAP
+
+He spots an open ventilation shaft across the room.
+
+He accelerates toward it.
+
+The platform begins collapsing behind him.
+
+He rides up a falling metal panel, launches into the air and performs a spectacular midair motorcycle flip.
+
+For a moment, everything slows down.
+
+He passes through the ventilation opening just before the enormous metal panel crashes shut.
+
+Camera: Dramatic slow-motion tracking shot with realistic motion blur.
+
+26–30 SECONDS | THE UNEXPECTED ENDING
+
+He lands safely inside a quiet, enormous kitchen.
+
+The motorcycle slides across the smooth countertop and stops.
+
+He removes his helmet, smiles and takes a relieved breath.
+
+Suddenly, an enormous human hand enters the frame.
+
+It picks up the motorcycle.
+
+The adventurer freezes.
+
+The camera pulls back.
+
+He realizes he has been racing across a kitchen countertop the entire time.
+
+A gigantic cat appears at the other end of the counter.
+
+Its eyes lock onto him.
+
+The boy slowly turns toward the camera.
+
+The cat leaps.
+
+CUT TO BLACK.
+
+CINEMATOGRAPHY
+
+* Extreme macro cinematography.
+* Low-angle motorcycle tracking shots.
+* Dynamic overhead perspectives.
+* Smooth 360-degree camera rotations.
+* Dramatic aerial slow motion.
+* Fast whip pans.
+* Realistic motion blur.
+* Strong depth of field.
+* Convincing miniature-scale environmental interactions.
+
+LIGHTING AND VISUAL EFFECTS
+
+Industrial golden lighting, dramatic shadows, glowing sparks, realistic metallic reflections, atmospheric dust, volumetric light rays and subtle smoke.
+
+Every object must have believable weight and physical movement.
+
+AUDIO
+
+No dialogue and no narration.
+
+Use an intense original cinematic orchestral soundtrack with powerful percussion, fast strings, deep bass and rising tension.
+
+Add motorcycle engine revving, metallic crashes, gear grinding, chain rattling, wind, sparks, impacts and a perfectly timed cat roar at the ending.
+
+STRICT REQUIREMENTS
+
+* Exactly 30 seconds.
+* Vertical 9:16.
+* Maintain consistent character and motorcycle design.
+* Character remains hand-drawn 2D.
+* Environment remains photorealistic.
+* Continuous physical storytelling.
+* Every scene contains meaningful action.
+* No random cuts or disconnected shots.
+* No character morphing or flickering.
+* No duplicated limbs or distorted anatomy.
+* No subtitles, text, logos or watermarks.
+
+CREATIVE DIRECTION
+
+Make this feel like a miniature action movie directed with the intensity of a Hollywood chase sequence.
+
+Avoid generic AI transitions, unnecessary visual effects and artificial-looking movements.
+
+Prioritize stunts, suspense, precise timing, environmental interaction and spectacular near misses.
+
+The audience should feel the danger despite the tiny scale of the character.
+
+The final cat reveal should be unexpected, funny and perfectly timed.`,
+  },
+  {
     id: 'chubby-orange-cat-emotional-3d-short-film',
     title: 'Chubby Orange Cat & Owner — 40s Emotional Pixar-Style 3D Short Film',
     category: '3D & Animation',
