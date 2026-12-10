@@ -8,28 +8,35 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { roomId } = await params;
   return {
-    title: `Interview Room #${roomId} | Celoris VantageHire`,
-    description: `Confidential Technical Video Interview Session #${roomId} with Celoris Designs LLP. End-to-end encrypted video, synchronized code sandbox, and collaborative evaluation.`,
+    title: `Interview Room #${roomId} | Celoris`,
+    description: `Private interview session #${roomId} with the Celoris hiring team.`,
     openGraph: {
-      title: `Interview Room #${roomId} | Celoris VantageHire`,
-      description: `Join your confidential technical interview session #${roomId} with Celoris. High-definition video, collaborative code sandbox, and encrypted audio.`,
+      title: `Interview Room #${roomId} | Celoris`,
+      description: `Join your scheduled private interview session #${roomId} with Celoris.`,
       url: `https://celorisdesigns.com/interviews/${roomId}`,
-      siteName: 'Celoris VantageHire',
+      siteName: 'Celoris Interview Gateway',
       type: 'website',
     },
-    twitter: {
-      card: 'summary_large_image',
-      title: `Interview Room #${roomId} | Celoris VantageHire`,
-      description: `Join your confidential technical interview session #${roomId} with Celoris.`,
-    }
   };
 }
 
 export default async function InterviewRoomPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ roomId: string }>;
+  searchParams: Promise<{ role?: string; name?: string }>;
 }) {
   const { roomId } = await params;
-  return <InterviewStudio initialRoomId={roomId} defaultView="video" />;
+  const { role, name } = await searchParams;
+  const initialRole = role === 'candidate' ? 'candidate' : 'interviewer';
+
+  return (
+    <InterviewStudio
+      initialRoomId={roomId}
+      defaultView="video"
+      initialRole={initialRole}
+      initialCandidateName={name}
+    />
+  );
 }

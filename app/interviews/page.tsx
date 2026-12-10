@@ -1,18 +1,20 @@
 import { Metadata } from 'next';
-import { InterviewStudio } from '@/components/interview/InterviewStudio';
+import { CandidateGateway } from '@/components/interview/CandidateGateway';
 
 export const metadata: Metadata = {
-  title: 'Celoris VantageHire — Enterprise Video Interview & Candidate ATS Platform',
-  description: 'High-definition 1080p encrypted technical video interviews, synchronized code workspace, automated rubric scoring, and hiring committee pipeline tracking.',
+  title: 'Celoris Interview Gateway — Join Your Interview',
+  description:
+    'Enter your unique interview code to join your scheduled private interview session with the Celoris team.',
   openGraph: {
-    title: 'Celoris VantageHire — Enterprise Video Interview Suite',
-    description: 'High-definition 1080p encrypted technical video interviews, synchronized code workspace, automated rubric scoring, and hiring committee pipeline tracking.',
+    title: 'Celoris Interview Gateway — Join Your Interview',
+    description:
+      'Enter your unique interview code to join your scheduled private interview session with the Celoris team.',
     url: 'https://celorisdesigns.com/interviews',
-    siteName: 'Celoris VantageHire',
+    siteName: 'Celoris Interview Gateway',
     type: 'website',
-  }
+  },
 };
 
 export default function InterviewsPage() {
-  return <InterviewStudio defaultView="landing" />;
+  return <CandidateGateway />;
 }
