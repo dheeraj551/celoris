@@ -24,6 +24,23 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'lock-person-first-lock-motion-second-transfer',
+    title: 'Dual-Reference Motion Transfer — Lock Person First, Lock Motion Second',
+    category: 'Video & Reels',
+    modelTag: 'Tested on Seedance / Motion Swap',
+    aspectRatio: '9:16 · 15s Motion Lock',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip19.mp4',
+    shortSummary:
+      'Ultra-minimal two-reference prompt formula that locks your subject identity from [image2] first and transfers exact motion/choreography from [image1] second — clean 15s vertical motion swap with zero identity drift.',
+    featured: true,
+    proTip:
+      'Pass your target character/person photo as [image2] and your reference motion frame/video as [image1]. Keeping the prompt short and ordering identity lock before motion lock prevents face warping during fast movement.',
+    relatedLinkLabel: 'Try Motion Swap Studio',
+    relatedLinkHref: '/motion-swap',
+    promptText: `[image2]lock the person first, lock the motion second[image1], then generate the video.`,
+  },
+  {
     id: 'tiny-2d-adventurer-industrial-workshop-chase',
     title: 'Tiny 2D Motorcycle Adventurer in a Giant Photorealistic Workshop (30s Action Short)',
     category: '3D & Animation',
