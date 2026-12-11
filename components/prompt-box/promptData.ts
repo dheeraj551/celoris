@@ -24,6 +24,24 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'shengjianbao-asian-street-food-asmr-commercial',
+    title: 'Shengjianbao Soup Dumplings — 15s Hyper-Realistic Asian Street-Food ASMR Commercial',
+    category: 'Commercials & Ads',
+    modelTag: 'Tested on Seedance',
+    aspectRatio: '9:16 · 15s Food ASMR',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip20.mp4',
+    shortSummary:
+      'Glossy 15-second commercial-grade food ASMR reel showcasing pan-fried shengjianbao torn open in slow motion with cascading golden broth, sizzling cast-iron steam clouds, crispy caramelized crusts, and a warm night-kitchen finish.',
+    featured: true,
+    proTip:
+      'Layering tactile texture words ("thick golden broth", "sticky amber sauce stretching", "golden lace-like crusts", "dense white steam") with exact dishware cues (black iron pan, white ceramic spoon, blue-and-white plate) produces true commercial food-porn lighting.',
+    relatedLinkLabel: 'Create Food Ads in ViO Studio',
+    relatedLinkHref: '/vio-studio',
+    promptText: `Create a hyper-realistic cinematic 15-second food video in the exact glossy ultra-detailed commercial style of premium Asian street-food ASMR films, with creamy soft lighting, slow-motion juice drips, rising steam and mouth-watering close-ups.
+Wooden chopsticks slowly lift a plump white shengjianbao from a black iron pan, black sesame seeds and green onion on top, dough shining under warm light. The bao is torn open in dramatic slow motion as thick golden broth and juicy minced meat filling burst out, sticky amber sauce stretching and cascading downward in long glossy strands while dense white steam swirls upward. Extreme close-up of the savory meatball-like filling as golden liquid continuously drips into a white ceramic spoon, forming perfect heavy droplets. Wide shot of a cast-iron skillet packed with perfectly pleated raw baozi on a gas stove as clear water is poured in, instantly creating thick clouds of steam. Tight shots show the bottoms crisping into golden lace-like crusts while a metal spatula flips them, revealing caramelized crunchy edges. Finished baozi stacked on a blue-and-white plate, one bitten open to reveal steaming pinkish meat and sauce, chopsticks dipping it into dark soy-sesame dipping sauce. Final wide shot of the steaming plate under a warm hanging lamp on a wooden table in a cozy night kitchen, soft steam rising against a dark window with distant city lights.`,
+  },
+  {
     id: 'lock-person-first-lock-motion-second-transfer',
     title: 'Dual-Reference Motion Transfer — Lock Person First, Lock Motion Second',
     category: 'Video & Reels',
