@@ -88,8 +88,8 @@ export default function App() {
       profile?.role === 'superadmin'
   );
 
-  // Theme state
-  const [theme, setTheme] = useState<ThemeMode>('light');
+  // Locked to dark theme for the Celoris Server environment
+  const [theme] = useState<ThemeMode>('dark');
 
   // Core domain state
   const [currentUser, setCurrentUser] = useState<User>(CURRENT_USER);
@@ -315,11 +315,11 @@ export default function App() {
           return next;
         });
 
-        // Build real community stories from active users (first 8 real creators with avatars)
+        // Build real community stories from active users and pad with seed stories if fewer than 6
         const realStories: UserStory[] = realUsers.slice(0, 8).map((u, idx) => ({
           userId: u.id,
           user: u,
-          hasUnseen: idx < 4,
+          hasUnseen: idx < 5,
           updatedAt: new Date(Date.now() - (idx + 1) * 25 * 60 * 1000).toISOString(),
           slides: [
             {
@@ -331,7 +331,12 @@ export default function App() {
             },
           ],
         }));
-        setStories(realStories);
+        const seenIds = new Set(realStories.map((s) => s.userId));
+        const combinedStories = [
+          ...realStories,
+          ...SEED_STORIES.filter((s) => !seenIds.has(s.userId)),
+        ].slice(0, 10);
+        setStories(combinedStories);
       })
       .catch(() => {});
     return () => {
@@ -540,10 +545,8 @@ export default function App() {
     return () => clearInterval(interval);
   }, [isProUser, isLiveAutomationActive, posts, simulationUsers]);
 
-  // Handlers
-  const handleToggleTheme = () => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
+  // Handlers (theme locked to dark)
+  const handleToggleTheme = () => {};
 
   const handleToggleLike = (postId: string) => {
     setPosts((prev) =>
@@ -853,7 +856,7 @@ export default function App() {
     : posts;
 
   return (
-    <div className={`min-h-screen bg-[#f8fafc] dark:bg-black text-neutral-900 dark:text-neutral-100 flex flex-col md:flex-row transition-colors select-none ${theme === 'dark' ? 'dark' : ''}`}>
+    <div className="dark min-h-screen bg-[#05070A] text-neutral-100 flex flex-col md:flex-row transition-colors select-none">
       {/* Floating Push Notification Toast */}
       <PushNotificationToast
         notification={activePushToast}
@@ -891,7 +894,7 @@ export default function App() {
           className={`w-full ${
             activeTab === 'messages' || activeTab === 'explore' || activeTab === 'profile' || activeTab === 'ads'
               ? 'max-w-4xl'
-              : 'max-w-xl lg:max-w-2xl'
+              : 'max-w-2xl xl:max-w-[740px]'
           }`}
         >
           {/* TAB: HOME FEED */}

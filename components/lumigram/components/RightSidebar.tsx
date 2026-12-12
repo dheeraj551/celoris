@@ -1,7 +1,20 @@
 "use client";
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { User } from '../types';
-import { CheckCircle2, TrendingUp, Search, ArrowRight } from 'lucide-react';
+import {
+  CheckCircle2,
+  TrendingUp,
+  Search,
+  ArrowRight,
+  Trophy,
+  Briefcase,
+  Flame,
+  ChevronLeft,
+  ChevronRight,
+  Sparkles,
+} from 'lucide-react';
+import { INITIAL_JOBS } from '@/components/skillverify/data/mockData';
 
 interface RightSidebarProps {
   currentUser: User;
@@ -16,10 +29,47 @@ interface RightSidebarProps {
   onEditProfile?: () => void;
 }
 
-const TRENDING_TOPICS = [
-  { category: 'CREATIVE DESIGN', tag: '#CelorisVisuals', posts: '18.4K posts today' },
-  { category: 'ARCHITECTURE & TRAVEL', tag: '#LuxembourgAesthetics', posts: '6.2K posts today' },
-  { category: 'TECHNOLOGY & CREATORS', tag: '#CelorisSocial', posts: '41.8K posts today' },
+const LATEST_OFFERINGS_SLIDES = [
+  {
+    id: 'capcut-bootcamp',
+    badge: '14-Day 1-on-1 Live',
+    title: 'CapCut Pro Viral Reels Bootcamp',
+    subtitle: 'Master viral hooks, pacing, kinetic captions & sound design.',
+    cta: 'View Bootcamp',
+    href: '/courses/capcut-pro-viral-reels',
+    mediaUrl: '/capcut.jpg',
+    mediaType: 'image' as const,
+  },
+  {
+    id: 'kl-action-reel',
+    badge: 'Prompt Box · New',
+    title: 'Kuala Lumpur 15s Action Sequence',
+    subtitle: 'Copy the exact Seedance prompt & watch the golden-hour reel.',
+    cta: 'Get Prompt',
+    href: '/prompt-box',
+    mediaUrl: '/api/social/media/promptbox_clip21.mp4',
+    mediaType: 'video' as const,
+  },
+  {
+    id: 'vio-food-ad',
+    badge: 'ViO Commercial Studio',
+    title: 'Hyper-Realistic AI Food Ads',
+    subtitle: 'Create tabletop street-food & product commercials in minutes.',
+    cta: 'Open ViO Studio',
+    href: '/vio-studio',
+    mediaUrl: '/api/social/media/promptbox_clip20.mp4',
+    mediaType: 'video' as const,
+  },
+  {
+    id: 'motion-swap',
+    badge: 'Motion Swap Studio',
+    title: 'Dual-Ref Motion Transfer',
+    subtitle: 'Lock person first, lock motion second — zero identity drift.',
+    cta: 'Try Motion Swap',
+    href: '/motion-swap',
+    mediaUrl: '/api/social/media/promptbox_clip19.mp4',
+    mediaType: 'video' as const,
+  },
 ];
 
 export const RightSidebar: React.FC<RightSidebarProps> = ({
@@ -33,6 +83,16 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
 }) => {
   const [searchText, setSearchText] = useState('');
   const [offset, setOffset] = useState(0);
+  const [slideIdx, setSlideIdx] = useState(0);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setSlideIdx((prev) => (prev + 1) % LATEST_OFFERINGS_SLIDES.length);
+    }, 5500);
+    return () => window.clearInterval(id);
+  }, []);
+
+  const currentSlide = LATEST_OFFERINGS_SLIDES[slideIdx];
 
   const visibleSuggestions =
     suggestedUsers.length <= 5
@@ -55,7 +115,7 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
   };
 
   return (
-    <aside className="hidden xl:block w-72 lg:w-80 p-5 space-y-4 shrink-0 select-none">
+    <aside className="hidden xl:block w-72 lg:w-80 h-screen sticky top-0 overflow-y-auto no-scrollbar p-4 space-y-3.5 shrink-0 select-none border-l border-neutral-800/70">
       {/* Top Pill Search Input */}
       <form onSubmit={handleSearchSubmit} className="relative">
         <Search
@@ -73,6 +133,67 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
           className="w-full pl-9 pr-4 py-2.5 rounded-full bg-neutral-100/90 dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 text-xs text-neutral-900 dark:text-neutral-100 placeholder-neutral-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/30 transition-all"
         />
       </form>
+
+      {/* Sunday Creative Reel Contest Card */}
+      <div className="rounded-2xl border border-emerald-500/30 dark:border-emerald-500/25 bg-gradient-to-br from-emerald-50 via-white to-amber-50/40 dark:from-emerald-950/40 dark:via-neutral-900 dark:to-neutral-900 p-4 space-y-2.5 shadow-2xs">
+        <div className="flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-black uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Trophy size={13} className="text-amber-500 dark:text-[#FACC15]" />
+            Sunday Contest · Live
+          </span>
+          <span className="text-[10px] font-mono font-black px-2 py-0.5 rounded-full bg-[#FACC15] text-black">
+            5,000 Cr
+          </span>
+        </div>
+        <h3 className="text-xs font-extrabold text-neutral-900 dark:text-white leading-snug">
+          SRC#01: Cinematic AI Brand Reel
+        </h3>
+        <p className="text-[11px] text-neutral-600 dark:text-neutral-400 leading-relaxed">
+          500 Cr seat · Top 3 creators win 3,000 / 1,250 / 750 in-app Celoris credits.
+        </p>
+        <Link
+          href="/community/contests"
+          className="w-full py-2 px-3 rounded-full bg-[#FACC15] hover:bg-[#fde047] text-black font-black text-[11px] flex items-center justify-center gap-1.5 transition-colors"
+        >
+          <Flame size={13} />
+          <span>Reserve Seat (500 Cr)</span>
+        </Link>
+      </div>
+
+      {/* Latest Job Opening Card */}
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 shadow-2xs space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
+            <Briefcase size={14} className="text-emerald-500" />
+            <span>Latest Job Opening</span>
+          </h2>
+          <Link
+            href="/job-center"
+            className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+          >
+            See all
+          </Link>
+        </div>
+        <div className="space-y-2">
+          {INITIAL_JOBS.filter((j) => j.tier === 'certified')
+            .slice(-3)
+            .reverse()
+            .map((job) => (
+              <Link
+                key={job.id}
+                href="/job-center"
+                className="block rounded-xl bg-neutral-50 dark:bg-neutral-950/70 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 border border-neutral-200/70 dark:border-neutral-800 p-2.5 transition-colors"
+              >
+                <div className="text-xs font-bold text-neutral-900 dark:text-neutral-100 line-clamp-1">
+                  {job.title}
+                </div>
+                <div className="text-[10px] font-mono font-bold text-emerald-600 dark:text-[#FACC15] mt-0.5 truncate">
+                  {job.salaryRange}
+                </div>
+              </Link>
+            ))}
+        </div>
+      </div>
 
       {/* "Who to follow" Card */}
       <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 shadow-2xs">
@@ -180,31 +301,90 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         </div>
       )}
 
-      {/* Trending in Community Card */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 shadow-2xs space-y-3">
-        <h2 className="text-[14px] font-bold text-neutral-900 dark:text-neutral-100">
-          Trending in Community
-        </h2>
-        <div className="space-y-3">
-          {TRENDING_TOPICS.map((item) => (
+      {/* Latest Offerings Slideshow */}
+      <div className="rounded-2xl border border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-900 overflow-hidden shadow-2xs">
+        <div className="px-4 pt-3.5 pb-2.5 flex items-center justify-between gap-2">
+          <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">
+            <Sparkles size={13} />
+            Latest Offerings
+          </span>
+          <div className="flex items-center gap-1">
             <button
-              key={item.tag}
               type="button"
-              onClick={() => {
-                if (onSearch) onSearch(item.tag.replace('#', ''));
-              }}
-              className="w-full text-left group cursor-pointer block"
+              aria-label="Previous offering"
+              onClick={() =>
+                setSlideIdx(
+                  (prev) => (prev - 1 + LATEST_OFFERINGS_SLIDES.length) % LATEST_OFFERINGS_SLIDES.length
+                )
+              }
+              className="w-6 h-6 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 flex items-center justify-center text-neutral-600 dark:text-neutral-300 cursor-pointer"
             >
-              <span className="text-[10px] font-semibold tracking-wider text-neutral-400 uppercase block">
-                {item.category}
-              </span>
-              <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors block">
-                {item.tag}
-              </span>
-              <span className="text-[11px] text-neutral-500 dark:text-neutral-400 block">
-                {item.posts}
-              </span>
+              <ChevronLeft size={13} />
             </button>
+            <button
+              type="button"
+              aria-label="Next offering"
+              onClick={() => setSlideIdx((prev) => (prev + 1) % LATEST_OFFERINGS_SLIDES.length)}
+              className="w-6 h-6 rounded-full bg-neutral-100 dark:bg-neutral-800 hover:bg-neutral-200 dark:hover:bg-neutral-700 flex items-center justify-center text-neutral-600 dark:text-neutral-300 cursor-pointer"
+            >
+              <ChevronRight size={13} />
+            </button>
+          </div>
+        </div>
+
+        <Link href={currentSlide.href} className="block group relative">
+          <div className="relative aspect-[4/3] bg-black overflow-hidden">
+            {currentSlide.mediaType === 'video' ? (
+              <video
+                key={currentSlide.mediaUrl}
+                src={currentSlide.mediaUrl}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            ) : (
+              <img
+                key={currentSlide.mediaUrl}
+                src={currentSlide.mediaUrl}
+                alt={currentSlide.title}
+                className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500"
+              />
+            )}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-transparent" />
+            <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-full bg-black/70 border border-white/15 backdrop-blur-md text-[10px] font-bold text-[#FACC15]">
+              {currentSlide.badge}
+            </span>
+            <div className="absolute inset-x-3 bottom-3 space-y-1">
+              <h3 className="text-sm font-black text-white leading-snug line-clamp-2">
+                {currentSlide.title}
+              </h3>
+              <p className="text-[11px] text-neutral-300 line-clamp-2 leading-snug">
+                {currentSlide.subtitle}
+              </p>
+              <span className="inline-flex items-center gap-1 pt-1 text-[11px] font-bold text-emerald-400 group-hover:text-[#FACC15] transition-colors">
+                <span>{currentSlide.cta}</span>
+                <ArrowRight size={12} />
+              </span>
+            </div>
+          </div>
+        </Link>
+
+        {/* Slide progress dots */}
+        <div className="px-4 py-2.5 flex items-center justify-center gap-1.5 bg-neutral-50 dark:bg-neutral-950/60">
+          {LATEST_OFFERINGS_SLIDES.map((s, idx) => (
+            <button
+              key={s.id}
+              type="button"
+              aria-label={`Slide ${idx + 1}`}
+              onClick={() => setSlideIdx(idx)}
+              className={`h-1.5 rounded-full transition-all cursor-pointer ${
+                idx === slideIdx
+                  ? 'w-5 bg-emerald-400'
+                  : 'w-1.5 bg-neutral-300 dark:bg-neutral-700 hover:bg-neutral-500'
+              }`}
+            />
           ))}
         </div>
       </div>
