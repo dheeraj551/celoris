@@ -24,6 +24,183 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'kuala-lumpur-web-swinging-golden-hour-action',
+    title: 'Kuala Lumpur Web-Swinging Parkour — 15s Golden-Hour Action Sequence',
+    category: 'Video & Reels',
+    modelTag: 'Tested on Seedance',
+    aspectRatio: '9:16 · 15s Action Reel',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip21.mp4',
+    shortSummary:
+      '15-second continuous superhero web-swinging and wall-running sequence through Kuala Lumpur—skimming a Perodua Myvi on Petaling Street, banking 60° past Menara Maybank, sprinting through Jalan Raja Chulan traffic, and peaking in silhouette against Petronas Twin Towers & Merdeka 118 at sunset.',
+    featured: true,
+    proTip:
+      'Using real hyper-local landmarks and vehicles (Jalan Sultan, Perodua Myvi, Menara Maybank, RapidKL buses, Petronas Twin Towers, Merdeka 118) paired with exact camera roll angles (40° bank, 60° roll) grounds superhero physics in unmistakable real-world cinema.',
+    relatedLinkLabel: 'Explore Video Studio',
+    relatedLinkHref: '/video-studio',
+    promptText: `0–1 sec
+
+Black screen.
+
+Then—
+
+EXTREME CLOSE-UP.
+
+White-gloved hand fills frame.
+
+Fingers spread.
+
+Wrist snaps.
+
+A web shoots upward.
+
+Camera instantly pulls backward revealing Kuala Lumpur.
+
+1–4 sec
+
+Wide shot.
+
+She swings low through a lively Kuala Lumpur heritage street around Jalan Sultan and Petaling Street.
+
+Old shophouses.
+
+Five-foot walkways.
+
+Colorful signboards.
+
+Small cafés.
+
+Street vendors.
+
+Malaysian flags fluttering.
+
+She swings only about 3 meters above the road.
+
+Body perfectly streamlined.
+
+At the lowest point of the swing her feet lightly skim the roof of a parked Perodua Myvi.
+
+The contact is brief but physical.
+
+Her feet bounce naturally.
+
+She redirects her momentum.
+
+Camera banks approximately 40 degrees while weaving between buildings.
+
+4–7 sec
+
+She releases the web.
+
+Her body opens naturally.
+
+Instead of firing another web immediately—
+
+She lands onto the side wall of a heritage shophouse.
+
+Runs vertically for 4–5 powerful steps.
+
+Body leaning roughly 45 degrees toward the wall.
+
+Feet strike concrete realistically.
+
+Arms pump.
+
+Hair flows sideways.
+
+At the top—
+
+She compresses both legs.
+
+Explodes away from the wall.
+
+Launches across a major intersection.
+
+Shoots another web toward the upper structure of Menara Maybank.
+
+Swing pulls her sharply sideways.
+
+Camera rolls approximately 60 degrees.
+
+7–10 sec
+
+She swings low along Jalan Raja Chulan.
+
+Traffic flows beneath her.
+
+Grab cars.
+
+Motorcycles.
+
+RapidKL buses.
+
+She releases the web.
+
+Her feet land on the asphalt.
+
+Immediately transitions into a powerful sprint.
+
+Body leaning forward.
+
+Three to four athletic running steps between moving traffic.
+
+A Grab driver honks.
+
+She laughs instinctively.
+
+She plants one foot onto the side of a stationary taxi.
+
+Pushes explosively from the roof.
+
+Launches upward.
+
+Fires another web toward a nearby skyscraper.
+
+"WOOHOO!"
+
+10–15 sec
+
+Wide cinematic shot.
+
+Drone rises with her toward rooftop level.
+
+Not excessively high.
+
+The skyline opens.
+
+Petronas Twin Towers dominate one side.
+
+Merdeka 118 rises in the distance.
+
+Golden hour.
+
+Warm orange sunlight.
+
+Pink clouds.
+
+Soft tropical haze.
+
+She reaches the highest point.
+
+Body naturally arches.
+
+Arms gently open.
+
+Eyes closed.
+
+Head tilted slightly back.
+
+She becomes a tiny silhouette centered against the enormous glowing Malaysian sunset sky.
+
+The frame lingers.
+
+One quiet breath.
+
+Gravity begins pulling her downward.
+
+Fade.`,
+  },
+  {
     id: 'shengjianbao-asian-street-food-asmr-commercial',
     title: 'Shengjianbao Soup Dumplings — 15s Hyper-Realistic Asian Street-Food ASMR Commercial',
     category: 'Commercials & Ads',
