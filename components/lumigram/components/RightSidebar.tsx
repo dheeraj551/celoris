@@ -13,6 +13,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Sparkles,
+  GraduationCap,
 } from 'lucide-react';
 import { INITIAL_JOBS } from '@/components/skillverify/data/mockData';
 
@@ -28,6 +29,33 @@ interface RightSidebarProps {
   onOpenArch?: () => void;
   onEditProfile?: () => void;
 }
+
+const WHAT_TO_LEARN_COURSES = [
+  {
+    title: 'CapCut Pro Viral Reels Bootcamp',
+    meta: '14-Day 1-on-1 Live · Short-Form Editing',
+    badge: 'POPULAR',
+    href: '/courses/capcut-pro-viral-reels',
+  },
+  {
+    title: 'Video Editing & Reels Production',
+    meta: 'Hands-On Projects · Portfolio Ready',
+    badge: 'CERTIFIED',
+    href: '/video-editing-course-noida',
+  },
+  {
+    title: 'Digital & Social Media Marketing',
+    meta: 'Meta Ads · Growth · Content Strategy',
+    badge: 'CAREER',
+    href: '/digital-marketing-course-noida',
+  },
+  {
+    title: 'Free Courses with Certificate',
+    meta: 'Self-Paced · Earn Verified Certificates',
+    badge: 'FREE',
+    href: '/free-courses-with-certificate',
+  },
+];
 
 const LATEST_OFFERINGS_SLIDES = [
   {
@@ -195,79 +223,48 @@ export const RightSidebar: React.FC<RightSidebarProps> = ({
         </div>
       </div>
 
-      {/* "Who to follow" Card */}
-      <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 shadow-2xs">
-        <div className="flex items-center justify-between mb-3.5">
-          <h2 className="text-[15px] font-bold text-neutral-900 dark:text-neutral-100">
-            Who to follow
+      {/* "What to learn" Courses Card */}
+      <div className="bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 shadow-2xs space-y-3">
+        <div className="flex items-center justify-between">
+          <h2 className="text-[13px] font-bold text-neutral-900 dark:text-neutral-100 flex items-center gap-1.5">
+            <GraduationCap size={15} className="text-emerald-500" />
+            <span>What to learn</span>
           </h2>
-          {suggestedUsers.length > 5 && (
-            <button
-              type="button"
-              onClick={handleRefreshSuggestions}
-              className="text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline cursor-pointer"
-            >
-              Refresh
-            </button>
-          )}
+          <Link
+            href="/courses"
+            className="text-[11px] font-semibold text-emerald-600 dark:text-emerald-400 hover:underline"
+          >
+            All courses
+          </Link>
         </div>
 
-        <div className="space-y-3">
-          {visibleSuggestions.length === 0 ? (
-            <p className="text-xs text-neutral-400 py-2">Loading community creators...</p>
-          ) : (
-            visibleSuggestions.map((user) => (
-              <div key={user.id} className="flex items-center justify-between gap-2.5">
-                <button
-                  onClick={() => onSelectUser(user)}
-                  className="flex items-center gap-2.5 min-w-0 text-left cursor-pointer group flex-1"
-                >
-                  <img
-                    src={user.avatar}
-                    alt={user.name || user.username}
-                    onError={(e) => {
-                      const fallback = `https://ui-avatars.com/api/?name=${encodeURIComponent(user.name || user.username)}&background=0f172a&color=fff`;
-                      if (e.currentTarget.src !== fallback) e.currentTarget.src = fallback;
-                    }}
-                    className="w-9 h-9 rounded-full object-cover shrink-0 ring-1 ring-neutral-200 dark:ring-neutral-700"
-                  />
-                  <div className="min-w-0 flex-1">
-                    <div className="font-semibold text-xs text-neutral-900 dark:text-neutral-100 truncate group-hover:underline flex items-center gap-1">
-                      <span className="truncate">{user.name || user.username}</span>
-                      {user.isVerified && (
-                        <CheckCircle2 size={12} className="text-blue-500 fill-blue-500 text-white shrink-0" />
-                      )}
-                    </div>
-                    <p className="text-[11px] text-neutral-500 dark:text-neutral-400 truncate">
-                      @{user.username}
-                    </p>
-                  </div>
-                </button>
-
-                <button
-                  onClick={() => onToggleFollow(user)}
-                  className={`px-3 py-1 rounded-full text-[11px] font-semibold transition-all cursor-pointer shrink-0 ${
-                    user.isFollowing
-                      ? 'bg-neutral-100 dark:bg-neutral-800 text-neutral-700 dark:text-neutral-300 hover:bg-rose-50 hover:text-rose-600 border border-neutral-200 dark:border-neutral-700'
-                      : 'bg-blue-50 dark:bg-blue-950/40 text-blue-600 dark:text-blue-400 hover:bg-blue-100 dark:hover:bg-blue-900/60 border border-blue-200/60 dark:border-blue-900/50'
+        <div className="space-y-2">
+          {WHAT_TO_LEARN_COURSES.map((course) => (
+            <Link
+              key={course.href}
+              href={course.href}
+              className="block rounded-xl bg-neutral-50 dark:bg-neutral-950/70 hover:bg-neutral-100 dark:hover:bg-neutral-800/80 border border-neutral-200/70 dark:border-neutral-800 p-2.5 transition-colors group"
+            >
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-bold text-neutral-900 dark:text-neutral-100 group-hover:text-emerald-400 transition-colors line-clamp-1">
+                  {course.title}
+                </span>
+                <span
+                  className={`shrink-0 px-1.5 py-0.5 rounded text-[9px] font-black ${
+                    course.badge === 'POPULAR'
+                      ? 'bg-[#FACC15]/15 text-[#FACC15]'
+                      : 'bg-emerald-500/15 text-emerald-400'
                   }`}
                 >
-                  {user.isFollowing ? 'Following' : 'Follow'}
-                </button>
+                  {course.badge}
+                </span>
               </div>
-            ))
-          )}
+              <div className="text-[10.5px] text-neutral-500 dark:text-neutral-400 mt-0.5 truncate">
+                {course.meta}
+              </div>
+            </Link>
+          ))}
         </div>
-
-        {onOpenExplore && (
-          <button
-            type="button"
-            onClick={onOpenExplore}
-            className="mt-4 text-xs font-medium text-neutral-500 dark:text-neutral-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer block"
-          >
-            See more suggestions
-          </button>
-        )}
       </div>
 
       {/* Ad Studio Boost Card (Pro Users Only) */}
