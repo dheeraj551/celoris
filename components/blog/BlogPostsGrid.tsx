@@ -203,6 +203,8 @@ export function BlogPostsGrid({ posts, currentPage, totalPages }: BlogPostsGridP
                   <img
                     src={post.featured_image_url || "/images/homepage/hero.png"}
                     alt={post.title}
+                    loading="lazy"
+                    decoding="async"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                 </Link>

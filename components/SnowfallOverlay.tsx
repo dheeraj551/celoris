@@ -26,6 +26,7 @@ const EXCLUDED_PREFIXES = [
   "/prompt-box",
   "/community/contests",
   "/interviews",
+  "/blog",
 ];
 
 export function SnowfallOverlay() {
