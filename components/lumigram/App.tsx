@@ -491,14 +491,10 @@ export default function App() {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
-            caption: composerText.trim(),
-            media_url: finalMediaUrl || undefined,
-            media_type: composerIsVideo ? 'video' : 'image',
-            tags: tags.length ? tags : ['celoris'],
-            aspect_ratio: composerAspectRatio,
-            user_name: currentUser.name,
-            user_username: currentUser.username,
-            user_avatar: currentUser.avatar,
+            content: composerText.trim(),
+            imageUrls: finalMediaUrl ? [finalMediaUrl] : [],
+            mediaType: composerIsVideo ? 'video' : 'image',
+            aspectRatio: composerAspectRatio,
           }),
         });
         const postData = await postRes.json();

@@ -117,9 +117,9 @@ export const PostCard: React.FC<PostCardProps> = ({
     });
   };
 
-  const safeImages = Array.isArray(post.images) && post.images.length > 0
-    ? post.images
-    : ['/courses/digital-marketing-mastery-og.jpg'];
+  const safeImages = Array.isArray(post.images)
+    ? post.images.filter((url) => typeof url === 'string' && url.trim().length > 0)
+    : [];
   const safeComments = Array.isArray(post.comments) ? post.comments : [];
   const aiSuggestions = getAiCommentSuggestions(post);
   const insights = getAiPostInsights(post);
@@ -150,11 +150,11 @@ export const PostCard: React.FC<PostCardProps> = ({
     setCommentInput('');
   };
 
-  const currentMediaUrl = safeImages[currentImageIndex] || safeImages[0];
-  const isVideo = post.mediaType === 'video' || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(currentMediaUrl || '');
+  const currentMediaUrl = safeImages[currentImageIndex] || safeImages[0] || '';
+  const isVideo = post.mediaType === 'video' || /\.(mp4|webm|mov|m4v)(\?.*)?$/i.test(currentMediaUrl);
 
-  // Extract or synthesize clean title for post
-  const postTitle = post.title || (post.caption.length > 30 ? post.caption.split('\n')[0].replace(/[#@].*/g, '').trim() : '');
+  // Only show a separate bold title if explicitly provided (avoid duplicating single-line text posts)
+  const postTitle = post.title && post.title.trim() !== post.caption.trim() ? post.title.trim() : '';
 
   return (
     <article className="w-full bg-white dark:bg-neutral-900 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl mb-5 shadow-2xs overflow-hidden transition-colors">
@@ -254,7 +254,8 @@ export const PostCard: React.FC<PostCardProps> = ({
         </p>
       </div>
 
-      {/* Media Carousel / Single Video or Adaptive Uncropped Image Frame */}
+      {/* Media Carousel / Single Video or Adaptive Uncropped Image Frame (only when media is attached) */}
+      {safeImages.length > 0 && currentMediaUrl && (
       <div className="px-4 pb-1">
         <div
           className="relative w-full rounded-2xl overflow-hidden bg-neutral-100 dark:bg-neutral-950 border border-neutral-200/70 dark:border-neutral-800/70 flex items-center justify-center select-none"
@@ -321,6 +322,7 @@ export const PostCard: React.FC<PostCardProps> = ({
           )}
         </div>
       </div>
+      )}
 
       {/* MULTI-EMOJI REACTION TRAY matching Reference Screenshot */}
       <div className="p-3.5 pb-2">
