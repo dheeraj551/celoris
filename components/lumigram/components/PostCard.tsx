@@ -275,7 +275,7 @@ export const PostCard: React.FC<PostCardProps> = ({
                 controls
                 playsInline
                 loop
-                preload="metadata"
+                preload="none"
                 onContextMenu={(e) => e.preventDefault()}
                 className="w-full h-full object-contain"
               />

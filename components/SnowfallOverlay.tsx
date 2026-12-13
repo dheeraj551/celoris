@@ -21,7 +21,11 @@ const EXCLUDED_PREFIXES = [
   "/motion-swap",
   "/admin",
   "/exam",
-  "/job-center/reel-studio",
+  "/job-center",
+  "/social",
+  "/prompt-box",
+  "/community/contests",
+  "/interviews",
 ];
 
 export function SnowfallOverlay() {
@@ -46,14 +50,13 @@ export function SnowfallOverlay() {
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const dpr = 1; // Keep 1x pixel ratio for lightweight GPU usage
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(height * dpr);
+      canvas.width = width;
+      canvas.height = height;
       canvas.style.width = `${width}px`;
       canvas.style.height = `${height}px`;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -62,7 +65,7 @@ export function SnowfallOverlay() {
     resize();
     window.addEventListener("resize", resize, { passive: true });
 
-    const count = width < 768 ? 42 : 76;
+    const count = width < 768 ? 28 : 48;
     const flakes: Flake[] = Array.from({ length: count }, () => {
       const depth = Math.random(); // 0 = far, 1 = near
       return {
@@ -79,19 +82,27 @@ export function SnowfallOverlay() {
 
     let rafId = 0;
     let tick = 0;
+    let lastFrameTime = 0;
 
-    const render = () => {
+    const render = (now: number) => {
       if (document.visibilityState === "hidden") {
+        rafId = 0;
+        return;
+      }
+
+      // Throttle to ~30fps to cut GPU/CPU overhead in half
+      if (now - lastFrameTime < 33) {
         rafId = requestAnimationFrame(render);
         return;
       }
+      lastFrameTime = now;
 
       tick += 1;
       ctx.clearRect(0, 0, width, height);
 
       for (let i = 0; i < flakes.length; i++) {
         const f = flakes[i];
-        f.y += f.speedY;
+        f.y += f.speedY * 1.4;
         f.x += Math.sin(tick * f.driftFreq + f.phase) * f.driftAmp;
 
         if (f.y > height + 8) {
@@ -110,11 +121,20 @@ export function SnowfallOverlay() {
       rafId = requestAnimationFrame(render);
     };
 
+    const handleVisibility = () => {
+      if (document.visibilityState === "visible" && !rafId) {
+        lastFrameTime = 0;
+        rafId = requestAnimationFrame(render);
+      }
+    };
+    document.addEventListener("visibilitychange", handleVisibility);
+
     rafId = requestAnimationFrame(render);
 
     return () => {
-      cancelAnimationFrame(rafId);
+      if (rafId) cancelAnimationFrame(rafId);
       window.removeEventListener("resize", resize);
+      document.removeEventListener("visibilitychange", handleVisibility);
     };
   }, [isExcluded]);
 

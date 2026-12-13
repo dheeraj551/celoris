@@ -38,83 +38,81 @@ export async function GET(request: NextRequest) {
       console.error('Error querying posts table:', postsError);
     }
 
-    // 2. Fetch author profiles from public.users and public.profiles
+    // 2. Fetch author profiles & active student ad campaigns in parallel (eliminates sequential DB waterfall)
     const authorMap: Record<string, any> = {};
-    if (realPosts && realPosts.length > 0) {
-      const validUserIds = Array.from(
-        new Set(realPosts.map((p: any) => p.user_id).filter((id: any) => typeof id === 'string' && UUID_REGEX.test(id)))
-      );
+    const validUserIds =
+      realPosts && realPosts.length > 0
+        ? Array.from(
+            new Set(
+              realPosts
+                .map((p: any) => p.user_id)
+                .filter((id: any) => typeof id === 'string' && UUID_REGEX.test(id))
+            )
+          )
+        : [];
 
-      if (validUserIds.length > 0) {
-        try {
-          const { data: usersData } = await admin
+    const [usersRes, profilesRes, campsRes] = await Promise.all([
+      validUserIds.length > 0
+        ? admin
             .from('users')
-            .select('id, full_name, username, role, profile_pic_url, wallet_balance')
-            .in('id', validUserIds);
-
-          if (usersData) {
-            usersData.forEach((u: any) => {
-              const cleanName = (u.full_name || '').trim() || u.username || 'Celoris Student';
-              const cleanUsername = (u.username && u.username.length > 2 && u.username !== 'any')
-                ? u.username.toLowerCase().replace(/[^a-z0-9_]/g, '')
-                : cleanName.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
-
-              authorMap[u.id] = {
-                id: u.id,
-                username: cleanUsername,
-                name: cleanName,
-                avatar: u.profile_pic_url || '/courses/digital-marketing-mastery-og.jpg',
-                role: u.role || 'Creator & Student',
-                isVerified: u.role === 'admin' || u.role === 'instructor' || u.role === 'tutor',
-              };
-            });
-          }
-        } catch (e) {
-          console.warn('Error reading users table for social authors:', e);
-        }
-
-        try {
-          const { data: profilesData } = await admin
+            .select('id, full_name, username, role, profile_pic_url')
+            .in('id', validUserIds)
+        : Promise.resolve({ data: null }),
+      validUserIds.length > 0
+        ? admin
             .from('profiles')
-            .select('id, name, full_name, email, role, avatar_url')
-            .in('id', validUserIds);
-
-          if (profilesData) {
-            profilesData.forEach((p: any) => {
-              if (!authorMap[p.id]) {
-                const displayName = (p.full_name || '').trim() || (p.name && !['tutor', 'user', 'student'].includes(p.name.toLowerCase()) ? p.name : null) || 'Celoris Student';
-                const cleanUsername = displayName.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
-
-                authorMap[p.id] = {
-                  id: p.id,
-                  username: cleanUsername,
-                  name: displayName,
-                  avatar: p.avatar_url || '/courses/digital-marketing-mastery-og.jpg',
-                  role: p.role || 'Creator & Student',
-                  isVerified: p.role === 'admin' || p.role === 'instructor' || p.role === 'tutor',
-                };
-              }
-            });
-          }
-        } catch (e) {
-          console.warn('Error reading profiles table for social authors:', e);
-        }
-      }
-    }
-
-    // 3. Fetch active student ad campaigns
-    let activeCampaigns: any[] = [];
-    try {
-      const { data: camps } = await admin
+            .select('id, name, full_name, role, avatar_url')
+            .in('id', validUserIds)
+        : Promise.resolve({ data: null }),
+      admin
         .from('pulse_campaigns')
-        .select('*')
+        .select('id, title, status, button_text, destination, impressions, clicks, cpc, ctr, leads, daily_budget, created_at')
         .eq('status', 'Active')
         .order('created_at', { ascending: false })
-        .limit(10);
-      if (camps) activeCampaigns = camps;
-    } catch (e) {
-      console.warn('Error reading pulse_campaigns:', e);
+        .limit(10),
+    ]);
+
+    if (usersRes?.data) {
+      usersRes.data.forEach((u: any) => {
+        const cleanName = (u.full_name || '').trim() || u.username || 'Celoris Student';
+        const cleanUsername =
+          u.username && u.username.length > 2 && u.username !== 'any'
+            ? u.username.toLowerCase().replace(/[^a-z0-9_]/g, '')
+            : cleanName.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+
+        authorMap[u.id] = {
+          id: u.id,
+          username: cleanUsername,
+          name: cleanName,
+          avatar: u.profile_pic_url || '/courses/digital-marketing-mastery-og.jpg',
+          role: u.role || 'Creator & Student',
+          isVerified: u.role === 'admin' || u.role === 'instructor' || u.role === 'tutor',
+        };
+      });
     }
+
+    if (profilesRes?.data) {
+      profilesRes.data.forEach((p: any) => {
+        if (!authorMap[p.id]) {
+          const displayName =
+            (p.full_name || '').trim() ||
+            (p.name && !['tutor', 'user', 'student'].includes(p.name.toLowerCase()) ? p.name : null) ||
+            'Celoris Student';
+          const cleanUsername = displayName.toLowerCase().replace(/\s+/g, '_').replace(/[^a-z0-9_]/g, '');
+
+          authorMap[p.id] = {
+            id: p.id,
+            username: cleanUsername,
+            name: displayName,
+            avatar: p.avatar_url || '/courses/digital-marketing-mastery-og.jpg',
+            role: p.role || 'Creator & Student',
+            isVerified: p.role === 'admin' || p.role === 'instructor' || p.role === 'tutor',
+          };
+        }
+      });
+    }
+
+    const activeCampaigns: any[] = campsRes?.data || [];
 
     // Map posts into Lumigram Post model
     const mappedPosts = (realPosts || []).map((p: any) => {
@@ -177,11 +175,18 @@ export async function GET(request: NextRequest) {
       };
     });
 
-    return NextResponse.json({
-      success: true,
-      posts: mappedPosts,
-      campaigns: activeCampaigns,
-    });
+    return NextResponse.json(
+      {
+        success: true,
+        posts: mappedPosts,
+        campaigns: activeCampaigns,
+      },
+      {
+        headers: {
+          'Cache-Control': 'public, s-maxage=15, stale-while-revalidate=60',
+        },
+      }
+    );
   } catch (error: any) {
     console.error('Error fetching social feed posts:', error);
     return NextResponse.json(

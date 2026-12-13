@@ -50,17 +50,17 @@ export default async function HomePage() {
     ] = await Promise.all([
       supabase
         .from('courses')
-        .select('*')
+        .select('id, title, description, subject, instructor_name, course_duration, price, rating, is_featured, course_image_url, created_at')
         .eq('is_published', true)
         .order('created_at', { ascending: false })
-        .limit(12),
+        .limit(8),
       supabase
         .from('testimonials')
-        .select('*')
+        .select('id, client_name, client_title, client_company, client_avatar_url, testimonial_text, rating, created_at')
         .contains('target_pages', ['homepage'])
         .eq('is_visible', true)
         .order('created_at', { ascending: false })
-        .limit(20),
+        .limit(10),
       supabase
         .from('public_jobs')
         .select('id, title, company, work_mode, featured, created_at')
