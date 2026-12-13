@@ -15,6 +15,7 @@ import {
   Check,
   MoreHorizontal,
   Bookmark,
+  Trash2,
 } from 'lucide-react';
 import { Post, User } from '../types';
 import { formatTimeAgo, formatCount } from '../utils/socialLogic';
@@ -32,6 +33,7 @@ interface PostCardProps {
   onSelectUser: (user: User) => void;
   onBoostPost?: (post: Post) => void;
   onOpenComments?: (post: Post) => void;
+  onDeletePost?: (postId: string) => void;
   isAiTyping?: boolean;
   isProUser?: boolean;
 }
@@ -49,6 +51,7 @@ export const PostCard: React.FC<PostCardProps> = ({
   onSelectUser,
   onBoostPost,
   onOpenComments,
+  onDeletePost,
   isAiTyping = false,
   isProUser = false,
 }) => {
@@ -62,38 +65,17 @@ export const PostCard: React.FC<PostCardProps> = ({
   const [isExpanded, setIsExpanded] = useState(false);
   const lastTapRef = useRef<number>(0);
 
-  // Multi-emoji reaction state
+  // Real emoji reactions only (no fabricated counts on new posts)
   const [reactions, setReactions] = useState<{ [emoji: string]: number }>(() => {
     if (post.reactions && Object.keys(post.reactions).length > 0) {
       return post.reactions;
     }
-    // Deterministic counts based on post ID
-    const hash = post.id.split('').reduce((acc, c) => acc + c.charCodeAt(0), 0);
-    return {
-      '❤️': 120 + (hash % 45),
-      '🔥': 12 + (hash % 15),
-      '👏': 10 + (hash % 8),
-      '😈': 5 + (hash % 6),
-      '💡': 4 + (hash % 5),
-      '🎉': 7 + (hash % 4),
-      '🤝': 10 + (hash % 6),
-      '👀': 6 + (hash % 5),
-      '🚀': 7 + (hash % 6),
-      '💯': 4 + (hash % 4),
-      '🙌': 11 + (hash % 7),
-      '💥': 1 + (hash % 3),
-      '👑': 6 + (hash % 5),
-      '😭': 6 + (hash % 6),
-      '🚨': 4 + (hash % 4),
-      '😍': 4 + (hash % 4),
-      '🤩': 2 + (hash % 3),
-      '☕': 2,
-      '🍷': 1,
-      '🦄': 2,
-      '✨': 1,
-    };
+    return {};
   });
   const [userReactions, setUserReactions] = useState<Set<string>>(new Set());
+  const isOwnPost =
+    Boolean(currentUser?.id) &&
+    (post.userId === currentUser.id || post.user?.id === currentUser.id);
 
   const handleToggleReaction = (emoji: string) => {
     soundManager.playLikeSound();
@@ -208,16 +190,30 @@ export const PostCard: React.FC<PostCardProps> = ({
 
           {showOptions && (
             <div className="absolute right-0 top-8 z-20 w-44 bg-white dark:bg-neutral-800 rounded-xl shadow-xl border border-neutral-200 dark:border-neutral-700 py-1.5 animate-in fade-in zoom-in-95 duration-100">
-              <button
-                onClick={() => {
-                  setShowOptions(false);
-                  onOpenReport(post);
-                }}
-                className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2 cursor-pointer"
-              >
-                <Flag size={14} />
-                Report Post
-              </button>
+              {isOwnPost && onDeletePost && (
+                <button
+                  onClick={() => {
+                    setShowOptions(false);
+                    onDeletePost(post.id);
+                  }}
+                  className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2 cursor-pointer"
+                >
+                  <Trash2 size={14} />
+                  Delete Post
+                </button>
+              )}
+              {!isOwnPost && (
+                <button
+                  onClick={() => {
+                    setShowOptions(false);
+                    onOpenReport(post);
+                  }}
+                  className="w-full px-3.5 py-2 text-left text-xs font-semibold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/30 flex items-center gap-2 cursor-pointer"
+                >
+                  <Flag size={14} />
+                  Report Post
+                </button>
+              )}
               <button
                 onClick={() => {
                   setShowOptions(false);
@@ -324,10 +320,13 @@ export const PostCard: React.FC<PostCardProps> = ({
       </div>
       )}
 
-      {/* MULTI-EMOJI REACTION TRAY matching Reference Screenshot */}
+      {/* MULTI-EMOJI REACTION TRAY (only renders real reactions with count > 0) */}
       <div className="p-3.5 pb-2">
-        <div className="flex flex-wrap items-center gap-1.5 max-h-24 overflow-y-auto no-scrollbar py-0.5">
-          {Object.entries(reactions).map(([emoji, count]) => {
+        {Object.values(reactions).some((c) => c > 0) && (
+        <div className="flex flex-wrap items-center gap-1.5 max-h-24 overflow-y-auto no-scrollbar py-0.5 mb-3">
+          {Object.entries(reactions)
+            .filter(([, count]) => count > 0)
+            .map(([emoji, count]) => {
             const hasReacted = userReactions.has(emoji);
             return (
               <button
@@ -347,9 +346,10 @@ export const PostCard: React.FC<PostCardProps> = ({
             );
           })}
         </div>
+        )}
 
         {/* Action Row matching Reference Screenshot */}
-        <div className="mt-3 pt-2 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between">
+        <div className="pt-2 border-t border-neutral-100 dark:border-neutral-800/80 flex items-center justify-between">
           <div className="flex items-center gap-4">
             {/* Like */}
             <button

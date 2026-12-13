@@ -544,6 +544,21 @@ export default function App() {
   // Handlers (theme locked to dark)
   const handleToggleTheme = () => {};
 
+  const handleDeletePost = async (postId: string) => {
+    setPosts((prev) => prev.filter((p) => p.id !== postId));
+    setCurrentUser((prev) => ({
+      ...prev,
+      postsCount: Math.max(0, prev.postsCount - 1),
+    }));
+    try {
+      await fetch(`/api/social/posts?id=${encodeURIComponent(postId)}`, {
+        method: 'DELETE',
+      });
+    } catch (err) {
+      console.error('Failed to delete post:', err);
+    }
+  };
+
   const handleToggleLike = (postId: string) => {
     setPosts((prev) =>
       prev.map((p) => {
@@ -1144,6 +1159,7 @@ export default function App() {
                     onSelectUser={handleSelectUser}
                     onBoostPost={isProUser ? (p) => setBoostingPost(p) : undefined}
                     onOpenComments={(p) => setSelectedDetailPost(p)}
+                    onDeletePost={handleDeletePost}
                     isAiTyping={Boolean(typingPostIds[post.id])}
                     isProUser={isProUser}
                   />

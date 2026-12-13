@@ -333,3 +333,58 @@ export async function POST(request: NextRequest) {
     );
   }
 }
+
+export async function DELETE(request: NextRequest) {
+  try {
+    const postId = request.nextUrl.searchParams.get('id')?.trim();
+    if (!postId || !UUID_REGEX.test(postId)) {
+      return NextResponse.json({ error: 'Invalid post ID' }, { status: 400 });
+    }
+
+    const client = await createRouteClient();
+    const {
+      data: { user },
+    } = await client.auth.getUser();
+
+    if (!user?.id) {
+      return NextResponse.json({ error: 'Please sign in to delete your post' }, { status: 401 });
+    }
+
+    const admin = createSupabaseClientForServer();
+    const { data: existingPost, error: fetchErr } = await admin
+      .from('posts')
+      .select('id, user_id')
+      .eq('id', postId)
+      .maybeSingle();
+
+    if (fetchErr || !existingPost) {
+      return NextResponse.json({ error: 'Post not found' }, { status: 404 });
+    }
+
+    // Verify author ownership (or admin role)
+    let isAdmin = false;
+    if (existingPost.user_id !== user.id) {
+      const { data: userRow } = await admin
+        .from('users')
+        .select('role')
+        .eq('id', user.id)
+        .maybeSingle();
+      isAdmin = userRow?.role === 'admin';
+    }
+
+    if (existingPost.user_id !== user.id && !isAdmin) {
+      return NextResponse.json({ error: 'You can only delete your own posts' }, { status: 403 });
+    }
+
+    const { error: deleteErr } = await admin.from('posts').delete().eq('id', postId);
+    if (deleteErr) throw deleteErr;
+
+    return NextResponse.json({ success: true, deletedId: postId });
+  } catch (error: any) {
+    console.error('Error deleting post in Supabase:', error);
+    return NextResponse.json(
+      { error: error?.message || 'Failed to delete post' },
+      { status: 500 }
+    );
+  }
+}
