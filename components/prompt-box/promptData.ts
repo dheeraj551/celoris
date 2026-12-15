@@ -24,6 +24,71 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'bunnys-big-rescue-3d-animated-comedy-short',
+    title: "The Bunny's Big Rescue — 28s Pixar-Style 3D Animated Comedy Short",
+    category: '3D & Animation',
+    modelTag: 'Tested on Kling',
+    aspectRatio: '9:16 · 28s 3D Comedy',
+    previewImage: '/videoediting.png',
+    videoUrl: '/api/social/media/promptbox_clip22.mp4',
+    shortSummary:
+      "Dialogue-free 28-second family-friendly 3D animated comedy short following Lulu the fluffy white bunny's chaotic leaf-boat rescue attempt of a golden duckling—who casually swims to shore by itself.",
+    featured: true,
+    proTip:
+      'Tested on Kling. Explicitly specifying "No dialogue, no narration, no text on screen" + universal slapstick beats (0-4s hook, 4-9s puddle slip, 9-17s spinning leaf, 17-23s surprise, 23-28s funny ending) makes the Short globally viral across every language on YouTube Shorts and Reels.',
+    relatedLinkLabel: 'Explore Video Studio',
+    relatedLinkHref: '/video-studio',
+    promptText: `TITLE: THE BUNNY'S BIG RESCUE – A FUNNY SURPRISE
+
+Create an EXACTLY 28-SECOND premium cinematic 3D animated comedy short for a children's YouTube Shorts channel.
+
+FORMAT:
+Vertical 9:16, 720p, one continuous 28-second video.
+
+VISUAL STYLE:
+Beautiful high-quality cinematic 3D cartoon animation, adorable expressive animal characters, realistic soft fur and feathers, bright magical forest, beautiful sunlight, detailed environments, natural water reflections, smooth realistic movements, vibrant colors, professional lighting, playful physical comedy, and polished family-friendly animation.
+
+CHARACTERS:
+Lulu is a tiny, adorable fluffy white bunny with big blue eyes, pink inner ears, round cheeks, and short paws.
+The duckling is tiny and golden-yellow with orange feet, a small orange beak, and cute expressive eyes.
+Keep both characters exactly identical throughout the entire video. Same appearance, proportions, colors, and environment.
+
+STORYBOARD:
+
+0–4 SECONDS — THE HOOK:
+At a beautiful sparkling forest pond, a tiny yellow duckling happily floats toward the middle of the water. Lulu the white bunny notices the duckling and mistakenly thinks it needs rescuing. His eyes become enormous with exaggerated panic. He rushes toward the pond in a hilarious heroic pose.
+
+4–9 SECONDS — FIRST FUNNY FAILURE:
+Lulu quickly jumps across slippery stepping stones. Suddenly, his feet slip, and he lands bottom-first in a soft muddy puddle. Mud splashes around him like a silly crown. He freezes, blinks dramatically at the camera, and shakes himself.
+
+9–17 SECONDS — THE CRAZY RESCUE:
+Lulu discovers a giant floating green leaf. He proudly climbs aboard and starts paddling with a small twig. Suddenly, the leaf begins spinning uncontrollably in circles. Lulu's long ears fly outward. His eyes spin with dizziness. Fast playful music and hilarious cartoon sound effects.
+
+17–23 SECONDS — THE BIG SURPRISE:
+The spinning leaf finally reaches the duckling. Lulu stretches both paws forward in an exaggerated heroic rescue pose. Suddenly, the duckling casually swims past him and reaches the shore completely safely. Lulu freezes in total confusion.
+
+23–28 SECONDS — HILARIOUS ENDING:
+The duckling happily steps onto the shore. Lulu realizes the duckling never needed rescuing. His leaf spins one final time and gently throws him into soft reeds beside the duckling. The duckling pats Lulu's muddy head with one tiny wing. A little green leaf sticks to Lulu's nose. Lulu looks directly into the camera with a ridiculously embarrassed expression. Finish with a funny musical sting.
+
+IMPORTANT ANIMATION RULES:
+Create one coherent continuous story, not unrelated scenes.
+Maintain perfect character consistency.
+Use smooth cinematic camera movements, expressive close-ups, beautiful wide shots, and natural transitions.
+Make the first 2 seconds extremely attention-grabbing.
+Every few seconds must contain entertaining movement, visual comedy, or an amusing reaction.
+Make the final surprise especially funny and memorable.
+
+AUDIO:
+No dialogue. No narration. No human voices. No spoken words. No singing. No subtitles. No text on screen.
+Use only cheerful instrumental background music, natural forest ambience, and expressive cartoon sound effects.
+Make the story universally understandable without language.
+No violence, injuries, scary scenes, watermarks, distorted faces, extra limbs, character changes, or animation glitches.
+
+FINAL OUTPUT:
+The finished video must be EXACTLY 28 SECONDS LONG, in vertical 9:16 format, optimized for YouTube Shorts.
+Deliver one complete, continuous 28-second animated story with a clear beginning, exciting middle, and hilarious ending.`,
+  },
+  {
     id: 'kuala-lumpur-web-swinging-golden-hour-action',
     title: 'Kuala Lumpur Web-Swinging Parkour — 15s Golden-Hour Action Sequence',
     category: 'Video & Reels',
