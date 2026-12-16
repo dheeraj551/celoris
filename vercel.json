@@ -2,7 +2,7 @@
   "crons": [
     {
       "path": "/api/cron/daily-sheet-sync",
-      "schedule": "30 4 * * *"
+      "schedule": "30 15 * * *"
     }
   ]
 }
