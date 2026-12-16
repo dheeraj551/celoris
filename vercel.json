@@ -1,1 +1,8 @@
-{}
+{
+  "crons": [
+    {
+      "path": "/api/cron/daily-sheet-sync",
+      "schedule": "30 4 * * *"
+    }
+  ]
+}
