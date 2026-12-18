@@ -27,6 +27,41 @@ function normalizeCity(val: unknown): string {
   return s
 }
 
+function cleanPersonName(val: unknown): string {
+  const s = cleanText(val).replace(/\s+/g, ' ')
+  if (!s) return ''
+  // Fix accidental doubled paste like "K SaiprakashK Saiprakash"
+  if (s.length % 2 === 0) {
+    const half = s.slice(0, s.length / 2)
+    if (half.toLowerCase() === s.slice(s.length / 2).toLowerCase()) {
+      return half.trim()
+    }
+  }
+  return s
+}
+
+function polishCopy(val: unknown): string {
+  return cleanText(val)
+    .replace(/\bphototshop\b/gi, 'Photoshop')
+    .replace(/\bcrasting\b/gi, 'creating')
+    .replace(/\bworflows\b/gi, 'workflows')
+    .replace(/\bsocail\b/gi, 'Social')
+    .replace(/\bcontnet\b/gi, 'content')
+    .replace(/\bbanglore\b/gi, 'Bengaluru')
+    .replace(/\bcamipagijs\b/gi, 'campaigns')
+    .replace(/\bthe advance excel\b/gi, 'advanced Excel')
+    .replace(/\bto advance\b/gi, 'to advanced')
+    .replace(/\s+/g, ' ')
+}
+
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
 function parseSkills(raw: unknown): string[] {
   return cleanText(raw)
     .split(/[\n,]+/)
@@ -53,79 +88,247 @@ function inferBadge(title: string, skills: string[]): string {
 function buildDigestHtml(opts: {
   recipientName: string
   segment: string
+  issueDate: string
   jobs: Array<{ title: string; location: string; budget: string; description: string }>
   inquiries: Array<{ name: string; course: string; mode: string; location: string; budget: string; requirement: string }>
 }): string {
   const showJobs = opts.segment === 'job_seeker' || opts.segment === 'both'
   const showInquiries = opts.segment === 'trainer' || opts.segment === 'both'
-  const greeting = opts.recipientName ? `Hi ${opts.recipientName},` : 'Hi there,'
+  const firstName = cleanPersonName(opts.recipientName).split(' ')[0]
+  const greeting = firstName ? `Hey ${escapeHtml(firstName)},` : 'Hey Creator,'
+
+  // Newest entries first so subscribers always see the freshest roles & inquiries at the top
+  const latestJobs = [...opts.jobs].reverse().slice(0, 6)
+  const latestInquiries = [...opts.inquiries].reverse().slice(0, 8)
 
   const jobsHtml =
-    showJobs && opts.jobs.length > 0
+    showJobs && latestJobs.length > 0
       ? `
-      <h2 style="color:#10B981;font-size:16px;margin:24px 0 12px;text-transform:uppercase;letter-spacing:0.06em;">
-        Latest Verified Job Openings (${opts.jobs.length})
-      </h2>
-      ${opts.jobs
-        .slice(0, 6)
-        .map(
-          (j) => `
-        <div style="background:#0A0E14;border:1px solid #1F2937;border-radius:12px;padding:14px 16px;margin-bottom:10px;">
-          <div style="font-size:15px;font-weight:700;color:#FFFFFF;">${j.title}</div>
-          <div style="font-size:12px;color:#FACC15;font-weight:700;margin-top:4px;">${j.budget} · ${j.location}</div>
-          <div style="font-size:13px;color:#D1D5DB;margin-top:6px;line-height:1.5;">${j.description.slice(0, 180)}${j.description.length > 180 ? '...' : ''}</div>
-          <div style="margin-top:10px;">
-            <a href="https://celorisdesigns.com/job-center" style="display:inline-block;background:#FACC15;color:#000000;font-weight:800;font-size:12px;padding:7px 14px;border-radius:999px;text-decoration:none;">
-              Take Skill Exam &amp; Apply →
-            </a>
+      <tr>
+        <td style="padding:24px 24px 8px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#FACC15;text-transform:uppercase;">
+            01 · Verified Job Center
           </div>
-        </div>`
-        )
-        .join('')}`
+          <h2 style="font-size:18px;font-weight:800;color:#FFFFFF;margin:6px 0 4px;">
+            Freshly Verified Roles (${opts.jobs.length} Active)
+          </h2>
+          <p style="font-size:13px;color:#9CA3AF;margin:0 0 14px;line-height:1.5;">
+            Pass the quick role-specific skill exam on Celoris to unlock your direct interview code.
+          </p>
+          ${latestJobs
+            .map(
+              (j) => `
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0B111A;border:1px solid #1E293B;border-radius:14px;margin-bottom:12px;">
+            <tr>
+              <td style="padding:16px 18px;">
+                <div style="font-size:15px;font-weight:800;color:#FFFFFF;line-height:1.35;">${escapeHtml(polishCopy(j.title))}</div>
+                <div style="margin-top:6px;">
+                  <span style="display:inline-block;background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.3);color:#FACC15;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;margin-right:6px;">
+                    ${escapeHtml(j.budget)}
+                  </span>
+                  <span style="display:inline-block;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.3);color:#34D399;font-size:11px;font-weight:700;padding:3px 9px;border-radius:999px;">
+                    ${escapeHtml(j.location)} · Remote
+                  </span>
+                </div>
+                <div style="font-size:13px;color:#CBD5E1;margin-top:10px;line-height:1.55;">
+                  ${escapeHtml(polishCopy(j.description).slice(0, 175))}${j.description.length > 175 ? '...' : ''}
+                </div>
+                <div style="margin-top:12px;">
+                  <a href="https://celorisdesigns.com/job-center" style="display:inline-block;background:#FACC15;color:#05070A;font-weight:800;font-size:12px;padding:8px 15px;border-radius:999px;text-decoration:none;">
+                    Take Skill Exam &amp; Apply →
+                  </a>
+                </div>
+              </td>
+            </tr>
+          </table>`
+            )
+            .join('')}
+        </td>
+      </tr>`
       : ''
 
   const inquiriesHtml =
-    showInquiries && opts.inquiries.length > 0
+    showInquiries && latestInquiries.length > 0
       ? `
-      <h2 style="color:#10B981;font-size:16px;margin:24px 0 12px;text-transform:uppercase;letter-spacing:0.06em;">
-        New Student Learning Inquiries (${opts.inquiries.length})
-      </h2>
-      ${opts.inquiries
-        .slice(0, 8)
-        .map(
-          (s) => `
-        <div style="background:#0A0E14;border:1px solid #1F2937;border-radius:12px;padding:12px 16px;margin-bottom:8px;">
-          <div style="font-size:14px;font-weight:700;color:#FFFFFF;">${s.course} <span style="color:#10B981;font-weight:600;">(${s.mode} · ${s.location})</span></div>
-          <div style="font-size:12px;color:#FACC15;font-weight:700;margin-top:2px;">Student: ${s.name}${s.budget ? ` · Budget: ${s.budget}` : ''}</div>
-          <div style="font-size:12.5px;color:#D1D5DB;margin-top:4px;">${s.requirement}</div>
-        </div>`
-        )
-        .join('')}
-      <div style="margin-top:12px;">
-        <a href="https://celorisdesigns.com/teach" style="display:inline-block;background:#10B981;color:#000000;font-weight:800;font-size:12px;padding:8px 16px;border-radius:999px;text-decoration:none;">
-          View All Student Inquiries on Celoris →
-        </a>
-      </div>`
+      <tr>
+        <td style="padding:16px 24px 8px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#10B981;text-transform:uppercase;">
+            02 · Learn &amp; Teach Desk
+          </div>
+          <h2 style="font-size:18px;font-weight:800;color:#FFFFFF;margin:6px 0 4px;">
+            New Student Learning Inquiries (${opts.inquiries.length} Open)
+          </h2>
+          <p style="font-size:13px;color:#9CA3AF;margin:0 0 14px;line-height:1.5;">
+            Teach what you know 1-on-1 online or offline — students are actively looking for mentors right now.
+          </p>
+          ${latestInquiries
+            .map(
+              (s) => `
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0B111A;border:1px solid #1E293B;border-radius:12px;margin-bottom:9px;">
+            <tr>
+              <td style="padding:13px 16px;">
+                <div style="font-size:14px;font-weight:700;color:#FFFFFF;">
+                  ${escapeHtml(polishCopy(s.course))}
+                  <span style="color:#34D399;font-size:12px;font-weight:600;"> · ${escapeHtml(s.mode)} (${escapeHtml(s.location)})</span>
+                </div>
+                <div style="font-size:12px;color:#FACC15;font-weight:700;margin-top:4px;">
+                  Student: ${escapeHtml(cleanPersonName(s.name))}${s.budget ? ` · Budget: ${escapeHtml(s.budget)}` : ''}
+                </div>
+                <div style="font-size:12.5px;color:#CBD5E1;margin-top:5px;line-height:1.5;">
+                  ${escapeHtml(polishCopy(s.requirement))}
+                </div>
+              </td>
+            </tr>
+          </table>`
+            )
+            .join('')}
+          <div style="margin-top:14px;">
+            <a href="https://celorisdesigns.com/teach" style="display:inline-block;background:#10B981;color:#05070A;font-weight:800;font-size:12.5px;padding:9px 18px;border-radius:999px;text-decoration:none;">
+              View All ${opts.inquiries.length} Student Inquiries →
+            </a>
+          </div>
+        </td>
+      </tr>`
       : ''
 
   return `
-  <div style="background:#05070A;color:#F3F4F6;font-family:Arial,Helvetica,sans-serif;padding:28px 16px;">
-    <div style="max-width:600px;margin:0 auto;background:#070B10;border:1px solid #1F2937;border-radius:18px;padding:24px;">
-      <div style="font-size:12px;font-weight:800;letter-spacing:0.12em;color:#10B981;text-transform:uppercase;">
-        Celoris Daily Opportunities Digest
-      </div>
-      <h1 style="font-size:20px;color:#FFFFFF;margin:8px 0 6px;">${greeting}</h1>
-      <p style="font-size:13.5px;color:#9CA3AF;margin:0 0 16px;line-height:1.5;">
-        Here are today's freshly verified freelance roles and active student learning requirements on Celoris.
-      </p>
-      ${jobsHtml}
-      ${inquiriesHtml}
-      <hr style="border:none;border-top:1px solid #1F2937;margin:24px 0 14px;" />
-      <p style="font-size:11px;color:#6B7280;margin:0;">
-        Celoris Designs LLP · <a href="https://celorisdesigns.com/social" style="color:#10B981;">Join Celoris Community</a> · Reply STOP to unsubscribe.
-      </p>
-    </div>
-  </div>`
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Celoris Daily Creator &amp; Opportunity Brief</title>
+  </head>
+  <body style="margin:0;padding:0;background:#05070A;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;color:#F3F4F6;">
+    <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#05070A;padding:24px 12px;">
+      <tr>
+        <td align="center">
+          <table width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;background:#070B10;border:1px solid #1E293B;border-radius:20px;overflow:hidden;">
+            <!-- Masthead -->
+            <tr>
+              <td style="background:#0A1118;border-bottom:1px solid #1E293B;padding:22px 24px;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                  <tr>
+                    <td align="left" valign="middle">
+                      <div style="font-size:18px;font-weight:900;letter-spacing:-0.02em;color:#FFFFFF;">
+                        <span style="color:#10B981;">●</span> celoris
+                        <span style="font-size:10px;font-weight:700;letter-spacing:0.14em;color:#9CA3AF;text-transform:uppercase;display:block;margin-top:2px;">
+                          DESIGNS LLP · NEWSLETTER
+                        </span>
+                      </div>
+                    </td>
+                    <td align="right" valign="middle">
+                      <span style="display:inline-block;background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.35);color:#34D399;font-size:11px;font-weight:700;padding:5px 11px;border-radius:999px;">
+                        ${escapeHtml(opts.issueDate)}
+                      </span>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Hero Intro -->
+            <tr>
+              <td style="padding:26px 24px 16px;">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.16em;color:#10B981;text-transform:uppercase;">
+                  Daily Creator &amp; Opportunity Brief
+                </div>
+                <h1 style="font-size:24px;font-weight:900;color:#FFFFFF;margin:8px 0 10px;line-height:1.25;">
+                  ${greeting}
+                </h1>
+                <p style="font-size:14px;color:#CBD5E1;margin:0;line-height:1.6;">
+                  Here is your curated daily drop from the Celoris ecosystem — newly verified freelance &amp; remote roles, live student mentoring leads, and what's trending inside our creator community.
+                </p>
+              </td>
+            </tr>
+
+            <!-- Quick Stats Bar -->
+            <tr>
+              <td style="padding:6px 24px 4px;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0B111A;border:1px solid #1E293B;border-radius:14px;">
+                  <tr>
+                    <td width="33%" align="center" style="padding:14px 8px;border-right:1px solid #1E293B;">
+                      <div style="font-size:20px;font-weight:900;color:#FACC15;">${opts.jobs.length}</div>
+                      <div style="font-size:10.5px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">Open Roles</div>
+                    </td>
+                    <td width="33%" align="center" style="padding:14px 8px;border-right:1px solid #1E293B;">
+                      <div style="font-size:20px;font-weight:900;color:#10B981;">${opts.inquiries.length}</div>
+                      <div style="font-size:10.5px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">Student Leads</div>
+                    </td>
+                    <td width="34%" align="center" style="padding:14px 8px;">
+                      <div style="font-size:20px;font-weight:900;color:#FFFFFF;">5,000 Cr</div>
+                      <div style="font-size:10.5px;font-weight:700;color:#9CA3AF;text-transform:uppercase;letter-spacing:0.08em;margin-top:2px;">Sunday Contest</div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            ${jobsHtml}
+            ${inquiriesHtml}
+
+            <!-- Section 03: Community & Creator Spotlight -->
+            <tr>
+              <td style="padding:20px 24px 24px;">
+                <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:#FACC15;text-transform:uppercase;">
+                  03 · Inside Celoris Community
+                </div>
+                <h2 style="font-size:17px;font-weight:800;color:#FFFFFF;margin:6px 0 12px;">
+                  Learn, Create &amp; Win This Week
+                </h2>
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0B111A;border:1px solid #1E293B;border-radius:14px;margin-bottom:10px;">
+                  <tr>
+                    <td style="padding:15px 18px;">
+                      <div style="font-size:11px;font-weight:800;color:#FACC15;text-transform:uppercase;letter-spacing:0.08em;">🏆 Sunday Creative Reel Contest</div>
+                      <div style="font-size:14.5px;font-weight:800;color:#FFFFFF;margin-top:4px;">Compete for 5,000 Celoris Credits Every Sunday</div>
+                      <div style="font-size:12.5px;color:#9CA3AF;margin-top:4px;line-height:1.5;">Submit your best AI or edited short reel — top 3 creators win 3,000 / 1,250 / 750 in-app credits.</div>
+                      <div style="margin-top:10px;">
+                        <a href="https://celorisdesigns.com/community/contests" style="color:#FACC15;font-size:12.5px;font-weight:800;text-decoration:none;">Reserve Your Contest Seat →</a>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#0B111A;border:1px solid #1E293B;border-radius:14px;">
+                  <tr>
+                    <td style="padding:15px 18px;">
+                      <div style="font-size:11px;font-weight:800;color:#10B981;text-transform:uppercase;letter-spacing:0.08em;">⚡ Celoris Prompt Box</div>
+                      <div style="font-size:14.5px;font-weight:800;color:#FFFFFF;margin-top:4px;">Free Copy-Paste AI Video &amp; 8K Prompts</div>
+                      <div style="font-size:12.5px;color:#9CA3AF;margin-top:4px;line-height:1.5;">Tested on Kling, Seedance &amp; Veo — grab viral-ready prompts and build your portfolio faster.</div>
+                      <div style="margin-top:10px;">
+                        <a href="https://celorisdesigns.com/prompt-box" style="color:#34D399;font-size:12.5px;font-weight:800;text-decoration:none;">Open Prompt Box →</a>
+                      </div>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
+            <!-- Footer -->
+            <tr>
+              <td style="background:#05080D;border-top:1px solid #1E293B;padding:20px 24px;text-align:center;">
+                <div style="margin-bottom:10px;">
+                  <a href="https://celorisdesigns.com/job-center" style="color:#CBD5E1;font-size:12px;font-weight:600;text-decoration:none;margin:0 8px;">Job Center</a>
+                  <span style="color:#374151;">·</span>
+                  <a href="https://celorisdesigns.com/teach" style="color:#CBD5E1;font-size:12px;font-weight:600;text-decoration:none;margin:0 8px;">Teach &amp; Earn</a>
+                  <span style="color:#374151;">·</span>
+                  <a href="https://celorisdesigns.com/prompt-box" style="color:#CBD5E1;font-size:12px;font-weight:600;text-decoration:none;margin:0 8px;">Prompt Box</a>
+                  <span style="color:#374151;">·</span>
+                  <a href="https://celorisdesigns.com/social" style="color:#10B981;font-size:12px;font-weight:700;text-decoration:none;margin:0 8px;">Celoris Social</a>
+                </div>
+                <p style="font-size:11px;color:#6B7280;margin:0 0 6px;line-height:1.5;">
+                  You're receiving the Celoris Daily Brief because you signed up for Celoris Creator &amp; Job Updates.
+                </p>
+                <p style="font-size:11px;color:#4B5563;margin:0;">
+                  Celoris Designs LLP · Cyber City, Gurgaon, Haryana · Reply <strong>STOP</strong> anytime to unsubscribe.
+                </p>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+  </body>
+  </html>`
 }
 
 async function sendBrevoEmail(opts: {
@@ -171,6 +374,8 @@ export async function GET(req: NextRequest) {
 
   const dryRun = req.nextUrl.searchParams.get('dryRun') === '1'
   const skipEmail = req.nextUrl.searchParams.get('skipEmail') === '1'
+  const testEmail = cleanEmail(req.nextUrl.searchParams.get('testEmail') || '')
+  const testName = cleanPersonName(req.nextUrl.searchParams.get('testName') || 'Dheeraj')
   const sheetId = (process.env.GOOGLE_OPS_SHEET_ID || DEFAULT_SHEET_ID).trim()
 
   try {
@@ -255,7 +460,7 @@ export async function GET(req: NextRequest) {
     let jobsInserted = 0
     let inquiriesInserted = 0
 
-    if (!dryRun) {
+    if (!dryRun && !testEmail) {
       // Upsert Jobs (deduplicate by lower(title))
       const { data: existingJobs } = await admin.from('certified_jobs').select('title')
       const existingJobTitles = new Set((existingJobs || []).map((j: any) => cleanText(j.title).toLowerCase()))
@@ -320,20 +525,26 @@ export async function GET(req: NextRequest) {
       }
     }
 
-    // 3. Send Daily Brevo Email Digest (up to 300/day)
+    // 3. Send Daily Brevo Newsletter (up to 300/day, or single preview when ?testEmail= is provided)
     const brevoApiKey = process.env.BREVO_API_KEY?.trim()
     const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || 'support@celorisdesigns.com'
-    const senderName = process.env.BREVO_SENDER_NAME?.trim() || 'Celoris Opportunities'
+    const senderName = process.env.BREVO_SENDER_NAME?.trim() || 'Celoris Daily Brief'
     let emailsSent = 0
     const emailErrors: string[] = []
 
+    const recipients = testEmail
+      ? [{ email: testEmail, name: testName, segment: 'both', active: true }]
+      : contacts
+
     if (!dryRun && !skipEmail && brevoApiKey && (jobsToSync.length > 0 || inquiriesToSync.length > 0)) {
       const todayLabel = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
-      for (const c of contacts) {
+      const issueDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
+      for (const c of recipients) {
         try {
           const htmlContent = buildDigestHtml({
             recipientName: c.name,
             segment: c.segment,
+            issueDate,
             jobs: jobsToSync,
             inquiries: inquiriesToSync,
           })
@@ -342,8 +553,8 @@ export async function GET(req: NextRequest) {
             senderEmail,
             senderName,
             toEmail: c.email,
-            toName: c.name,
-            subject: `Celoris Daily (${todayLabel}): ${jobsToSync.length} Open Roles & ${inquiriesToSync.length} Student Inquiries`,
+            toName: cleanPersonName(c.name) || c.email,
+            subject: `${testEmail ? '[TEST] ' : ''}Celoris Daily Brief (${todayLabel}): ${jobsToSync.length} Verified Roles & ${inquiriesToSync.length} Student Leads`,
             htmlContent,
           })
           emailsSent += 1
