@@ -24,6 +24,40 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'bowers-wilkins-minimalist-luxury-headphone-poster',
+    title: 'Bowers & Wilkins — Minimalist All-White Luxury Headphone Ad Poster',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '3:4 · Luxury Ad Poster',
+    previewImage: '/api/social/media/promptbox_img12.png',
+    shortSummary:
+      'High-key all-white luxury 3:4 advertising poster for Bowers & Wilkins wireless over-ear headphones—pairing soft diffused studio lighting, subtle concentric silver sound-wave rings, and razor-sharp editorial typography with a calm close-up portrait.',
+    featured: true,
+    proTip:
+      'Attach your own reference portrait as [image1] to swap the model effortlessly while preserving the exact high-key white-on-white lighting separation, brushed-silver earcup detail, and exact poster typography.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `Create a luxury vertical 3:4 advertising poster for Bowers & Wilkins wireless over-ear headphones, clean all-white minimalist concept.
+
+BACKGROUND: Seamless pure white to soft ivory studio backdrop, lots of negative space, very subtle thin concentric sound-wave lines in pale silver around the headphones.
+
+MODEL: Mizuki Tsukishiro [image1] , an original fictional 18-year-old Japanese woman: small symmetrical oval face, large dark-brown almond eyes with long curled lashes, slim high nose, full rose-pink lips, translucent porcelain skin with realistic pores, shoulder-length layered silky black-brown hair with wispy bangs, near-zero makeup, quiet dreamy aura.
+
+SHOT & EXPRESSION: Extreme close-up, slight three-quarter angle. Eyes gently closed, enjoying the music, a soft warm smile, completely calm and peaceful. Fingertips lightly touching one earcup. A few fine strands of hair floating softly. White knit collar.
+
+PRODUCT: Premium white over-ear headphones, soft leather cushions, brushed silver metal arms, elegant oval earcup. The near earcup is large, fully visible and razor sharp, with accurate proportions.
+
+LIGHTING & STYLE: Soft high-key diffused light, gentle shadows that keep the white headphones clearly separated from the white background, warm natural skin tones, photorealistic, 85mm lens, airy, elegant, modern.
+
+TEXT (spelled exactly, no other text):
+- Top, large thin wide-spaced charcoal sans-serif: "HEAR EVERY DETAIL."
+- Below it, small gray: "Pure sound. Pure calm."
+- Bottom center, charcoal wordmark: "Bowers & Wilkins"
+- Under it, small: "CRYSTAL CLEAR. MADE TO LAST."
+
+AVOID: open eyes, wide grin, harsh shadows, overexposed skin, extra fingers, distorted headphones, clutter, misspelled text, watermark.`,
+  },
+  {
     id: 'bunnys-big-rescue-3d-animated-comedy-short',
     title: "The Bunny's Big Rescue — 28s Pixar-Style 3D Animated Comedy Short",
     category: '3D & Animation',
