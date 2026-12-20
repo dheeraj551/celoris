@@ -920,31 +920,23 @@ export function TrainerEnquiries() {
       </AnimatePresence>
 
       {/* Student Contact Protection Banner */}
-      <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-indigo-50 border border-emerald-200/80 rounded-2xl p-4 mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="bg-gradient-to-r from-emerald-50 via-teal-50 to-emerald-50 border border-emerald-200/80 rounded-2xl p-4 mb-6 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
           <div className="w-9 h-9 rounded-xl bg-emerald-100 text-emerald-800 flex items-center justify-center shrink-0 mt-0.5">
             <Shield className="h-5 w-5" />
           </div>
           <div>
             <p className="text-sm font-bold text-gray-900 flex items-center gap-2">
-              <span>Platform Safety: In-App Communication Only</span>
+              <span>Verified Trainer Applications Only</span>
               <span className="text-[10px] bg-emerald-100 text-emerald-800 font-extrabold uppercase px-2 py-0.5 rounded-full border border-emerald-200">
-                100% Protected
+                Max 3 Trainers / Enquiry
               </span>
             </p>
             <p className="text-xs text-gray-600 mt-0.5 leading-relaxed">
-              Student contact details are strictly shielded. You can connect with students via <strong className="text-emerald-700">Celoris Chat</strong> or host live 1-on-1 <strong className="text-indigo-700">Audio & Video Calls</strong> directly inside Celoris.
+              Student contact details are strictly shielded. Click <strong className="text-emerald-700">Apply</strong> on open enquiries to claim one of 3 trainer spots — each enquiry automatically closes once 3 trainers apply.
             </p>
           </div>
         </div>
-        {!isProTrainer && (
-          <button
-            onClick={() => setProModal({ show: true, feature: '1-on-1 Audio & Video Calling' })}
-            className="shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold px-3.5 py-2 rounded-xl text-xs transition-all shadow-sm"
-          >
-            <Sparkles className="w-3.5 h-3.5" /> Unlock PRO Audio/Video Calls
-          </button>
-        )}
       </div>
 
       {/* Enquiries List */}
@@ -1125,70 +1117,6 @@ export function TrainerEnquiries() {
                               </motion.button>
                             )}
 
-                            {/* Celoris Internal Messaging (Safe, direct, non-leaking) */}
-                            <motion.button
-                              whileHover={isLockedForTrainer ? undefined : { scale: 1.05 }}
-                              whileTap={isLockedForTrainer ? undefined : { scale: 0.95 }}
-                              disabled={isLockedForTrainer}
-                              onClick={() => openInternalChat(enquiry)}
-                              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${
-                                isLockedForTrainer
-                                  ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
-                                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
-                              }`}
-                              title={isLockedForTrainer ? "Enquiry closed (3/3 trainers applied)" : "Send Message via Celoris Chat (No Contact Sharing Needed)"}
-                            >
-                              <MessageSquare className="h-3.5 w-3.5" />
-                              <span className="hidden sm:inline">Celoris</span> Chat
-                            </motion.button>
-
-                            {/* Audio Call via Celoris */}
-                            <motion.button
-                              whileHover={isLockedForTrainer ? undefined : { scale: 1.05 }}
-                              whileTap={isLockedForTrainer ? undefined : { scale: 0.95 }}
-                              disabled={isLockedForTrainer}
-                              onClick={() => handleStartCall('audio', enquiry)}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                                isLockedForTrainer
-                                  ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
-                                  : isProTrainer
-                                  ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
-                                  : 'bg-gray-50 hover:bg-amber-50 text-gray-500 hover:text-amber-700 border border-gray-200'
-                              }`}
-                              title={isLockedForTrainer ? "Enquiry closed" : isProTrainer ? "Start Celoris Audio Call" : "Audio Call (PRO Feature)"}
-                            >
-                              <PhoneCall className="h-3.5 w-3.5" />
-                              <span className="hidden sm:inline">Audio</span>
-                              {!isProTrainer && !isLockedForTrainer && (
-                                <span className="text-[8px] bg-amber-200 text-amber-900 font-extrabold px-1 rounded">
-                                  PRO
-                                </span>
-                              )}
-                            </motion.button>
-
-                            {/* Video Call via Celoris */}
-                            <motion.button
-                              whileHover={isLockedForTrainer ? undefined : { scale: 1.05 }}
-                              whileTap={isLockedForTrainer ? undefined : { scale: 0.95 }}
-                              disabled={isLockedForTrainer}
-                              onClick={() => handleStartCall('video', enquiry)}
-                              className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                                isLockedForTrainer
-                                  ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
-                                  : isProTrainer
-                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'
-                                  : 'bg-gray-50 hover:bg-amber-50 text-gray-500 hover:text-amber-700 border border-gray-200'
-                              }`}
-                              title={isLockedForTrainer ? "Enquiry closed" : isProTrainer ? "Start Celoris Video Call" : "Video Call (PRO Feature)"}
-                            >
-                              <Video className="h-3.5 w-3.5" />
-                              <span className="hidden sm:inline">Video</span>
-                              {!isProTrainer && !isLockedForTrainer && (
-                                <span className="text-[8px] bg-amber-200 text-amber-900 font-extrabold px-1 rounded">
-                                  PRO
-                                </span>
-                              )}
-                            </motion.button>
                             <motion.button
                               whileHover={isLockedForTrainer ? undefined : { scale: 1.15 }}
                               whileTap={isLockedForTrainer ? undefined : { scale: 0.9 }}
