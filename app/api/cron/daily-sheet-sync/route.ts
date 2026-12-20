@@ -42,6 +42,8 @@ function cleanPersonName(val: unknown): string {
 
 function polishCopy(val: unknown): string {
   return cleanText(val)
+    .replace(/\bvide coding\b/gi, 'Vibe Coding')
+    .replace(/\bpython training\b/gi, 'Python Training')
     .replace(/\bphototshop\b/gi, 'Photoshop')
     .replace(/\bcrasting\b/gi, 'creating')
     .replace(/\bworflows\b/gi, 'workflows')
@@ -52,6 +54,43 @@ function polishCopy(val: unknown): string {
     .replace(/\bthe advance excel\b/gi, 'advanced Excel')
     .replace(/\bto advance\b/gi, 'to advanced')
     .replace(/\s+/g, ' ')
+}
+
+function titleWords(str: string): Set<string> {
+  const stop = new Set(['and', 'for', 'the', 'with', 'from', 'needed', 'need', 'video', 'social', 'media', 'content'])
+  return new Set(
+    polishCopy(str)
+      .toLowerCase()
+      .replace(/[^a-z0-9\s]/g, ' ')
+      .split(/\s+/)
+      .filter((w) => w.length >= 3 && !stop.has(w))
+  )
+}
+
+function isLikelySameJob(
+  incoming: { title: string; location: string; minSalary: number },
+  existing: { title: string; location: string; min_salary_num?: number | null }
+): boolean {
+  const a = polishCopy(incoming.title).toLowerCase()
+  const b = polishCopy(existing.title).toLowerCase()
+  if (a === b || a.includes(b) || b.includes(a)) return true
+
+  const sameCity =
+    incoming.location.toLowerCase().split('/')[0].trim() ===
+    cleanText(existing.location).toLowerCase().split('/')[0].trim()
+  const sameBudget =
+    incoming.minSalary > 0 && Number(existing.min_salary_num || 0) === incoming.minSalary
+
+  if (sameCity && sameBudget) {
+    const wa = titleWords(a)
+    const wb = titleWords(b)
+    let shared = 0
+    for (const w of Array.from(wa)) {
+      if (wb.has(w)) shared += 1
+    }
+    if (shared >= 1) return true
+  }
+  return false
 }
 
 function escapeHtml(str: string): string {
@@ -457,11 +496,11 @@ export async function GET(req: NextRequest) {
       ? XLSX.utils.sheet_to_json<Record<string, any>>(wb.Sheets['Email_Contacts'], { defval: '' })
       : []
 
-    // 2. Clean & filter rows (skip blank placeholder rows & =AI formulas)
+    // 2. Clean & filter rows (polish typos BEFORE DB sync so cron never inserts duplicates)
     const jobsToSync = rawJobs
       .map((r) => {
-        const title = cleanText(r.title)
-        const description = cleanText(r.description)
+        const title = polishCopy(r.title)
+        const description = polishCopy(r.description)
         const status = cleanText(r.status).toLowerCase()
         const skills = parseSkills(r.skills)
         const budget = cleanText(r.budget) || 'Project-Based'
@@ -485,45 +524,94 @@ export async function GET(req: NextRequest) {
     const inquiriesToSync = rawInquiries
       .map((r) => ({
         sheetId: cleanText(r.id),
-        name: cleanText(r.student_name),
-        course: cleanText(r.subject),
+        name: cleanPersonName(r.student_name),
+        course: polishCopy(r.subject),
         level: cleanText(r.level),
         mode: cleanText(r.mode) || 'Online',
         location: normalizeCity(r.location) || 'Remote',
         budget: cleanText(r.budget),
-        requirement: cleanText(r.requirement),
+        requirement: polishCopy(r.requirement),
         status: cleanText(r.status).toLowerCase(),
       }))
       .filter((s) => s.name.length >= 2 && s.course.length >= 2 && (!s.status || s.status === 'ready'))
 
-    const contacts = rawContacts
+    const sheetContacts = rawContacts
       .map((r) => ({
         email: cleanEmail(r.email),
-        name: cleanText(r.name),
+        name: cleanPersonName(r.name),
         segment: cleanText(r.segment).toLowerCase() || 'both',
         active: cleanText(r.active).toLowerCase() !== 'no',
       }))
       .filter((c) => c.active && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(c.email))
-      .slice(0, BREVO_DAILY_CAP)
 
     const admin: any = createSupabaseClientForServer()
+
+    // Auto-feed unique emails from registered trainers, lead applicants & platform profiles (capped at 300/day)
+    const contactMap = new Map<string, { email: string; name: string; segment: string; active: boolean }>()
+    for (const c of sheetContacts) {
+      if (!contactMap.has(c.email)) contactMap.set(c.email, c)
+    }
+    const sheetContactCount = contactMap.size
+
+    try {
+      const [leadAppsRes, trainerAppsRes, profilesRes] = await Promise.all([
+        admin.from('lead_applications').select('trainer_email, trainer_name').limit(300),
+        admin.from('trainer_applications').select('email, full_name').limit(300),
+        admin.from('profiles').select('email, full_name, name').not('email', 'is', null).limit(300),
+      ])
+
+      const addPlatformContact = (rawEmail: unknown, rawName: unknown, segment: string) => {
+        const email = cleanEmail(rawEmail)
+        if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return
+        if (contactMap.has(email) || contactMap.size >= BREVO_DAILY_CAP) return
+        contactMap.set(email, {
+          email,
+          name: cleanPersonName(rawName) || '',
+          segment,
+          active: true,
+        })
+      }
+
+      for (const r of leadAppsRes.data || []) addPlatformContact(r.trainer_email, r.trainer_name, 'both')
+      for (const r of trainerAppsRes.data || []) addPlatformContact(r.email, r.full_name, 'both')
+      for (const r of profilesRes.data || []) addPlatformContact(r.email, r.full_name || r.name, 'both')
+    } catch (autoErr) {
+      console.error('[daily-sheet-sync] auto-feed contact lookup failed:', autoErr)
+    }
+
+    const contacts = Array.from(contactMap.values()).slice(0, BREVO_DAILY_CAP)
+    const autoPlatformContacts = Math.max(0, contacts.length - sheetContactCount)
     let jobsInserted = 0
     let inquiriesInserted = 0
 
     if (!dryRun && !testEmail) {
-      // Upsert Jobs (deduplicate by lower(title))
-      const { data: existingJobs } = await admin.from('certified_jobs').select('title')
-      const existingJobTitles = new Set((existingJobs || []).map((j: any) => cleanText(j.title).toLowerCase()))
+      // Upsert Jobs (smart deduplication by normalized title OR same city + salary + shared keywords)
+      const { data: existingJobs } = await admin
+        .from('certified_jobs')
+        .select('title, location, min_salary_num')
+      const existingJobList: Array<{ title: string; location: string; min_salary_num?: number | null }> =
+        (existingJobs || []).map((j: any) => ({
+          title: cleanText(j.title),
+          location: cleanText(j.location),
+          min_salary_num: j.min_salary_num,
+        }))
 
       for (const j of jobsToSync) {
-        if (existingJobTitles.has(j.title.toLowerCase())) continue
+        const minSal = parseMinSalary(j.budget)
+        if (
+          existingJobList.some((ex) =>
+            isLikelySameJob({ title: j.title, location: j.location, minSalary: minSal }, ex)
+          )
+        ) {
+          continue
+        }
         const { error } = await admin.from('certified_jobs').insert({
           title: j.title,
           company: `${j.company} (${j.location})`,
           logo: '💼',
           location: `${j.location} / ${j.work_mode}`,
           salary_range: j.budget,
-          min_salary_num: parseMinSalary(j.budget),
+          min_salary_num: minSal,
           industry: 'Content & Creative Media',
           min_level_required: 1,
           required_badges: [inferBadge(j.title, j.skills)],
@@ -539,19 +627,20 @@ export async function GET(req: NextRequest) {
           source: 'sheet_sync',
         })
         if (!error) {
-          existingJobTitles.add(j.title.toLowerCase())
+          existingJobList.push({ title: j.title, location: j.location, min_salary_num: minSal })
           jobsInserted += 1
         }
       }
 
-      // Upsert Student Inquiries into public.leads (deduplicate by name + course + location)
+      // Upsert Student Inquiries into public.leads (deduplicate by polished name + course + city)
       const { data: existingLeads } = await admin
         .from('leads')
         .select('name, course, location')
         .eq('source', 'website_learn_page')
       const existingLeadKeys = new Set(
         (existingLeads || []).map(
-          (l: any) => `${cleanText(l.name).toLowerCase()}|${cleanText(l.course).toLowerCase()}|${cleanText(l.location).toLowerCase()}`
+          (l: any) =>
+            `${cleanPersonName(l.name).toLowerCase()}|${polishCopy(l.course).toLowerCase()}|${normalizeCity(l.location).toLowerCase()}`
         )
       )
 
@@ -622,6 +711,11 @@ export async function GET(req: NextRequest) {
         jobs: jobsToSync.length,
         inquiries: inquiriesToSync.length,
         contacts: contacts.length,
+        contactsSource: {
+          sheet: sheetContactCount,
+          autoPlatform: autoPlatformContacts,
+          cap: BREVO_DAILY_CAP,
+        },
       },
       synced: {
         jobsInserted,

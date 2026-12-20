@@ -23,6 +23,7 @@ import {
   Trash2,
   UserCheck,
   Loader2,
+  Send,
 } from "lucide-react"
 import { formatDistanceToNow } from "date-fns"
 
@@ -38,6 +39,7 @@ interface TrainerApplicant {
 interface AdminInquiry {
   id: string
   name: string | null
+  email?: string | null
   course: string | null
   mode: string | null
   location: string | null
@@ -71,6 +73,8 @@ export default function AdminInquiriesPage() {
   const [loading, setLoading] = useState(true)
   const [refreshing, setRefreshing] = useState(false)
   const [busyId, setBusyId] = useState<string | null>(null)
+  const [connectedIds, setConnectedIds] = useState<Set<string>>(new Set())
+  const [bannerMsg, setBannerMsg] = useState<{ type: "ok" | "err"; text: string } | null>(null)
   const [searchTerm, setSearchTerm] = useState("")
   const [filterStatus, setFilterStatus] = useState("all")
   const [filterApplicants, setFilterApplicants] = useState("all")
@@ -143,6 +147,49 @@ export default function AdminInquiriesPage() {
       if (res.ok) {
         await loadData(true)
       }
+    } finally {
+      setBusyId(null)
+    }
+  }
+
+  const handleConnectTrainer = async (inq: AdminInquiry, app: TrainerApplicant) => {
+    setBusyId(`connect-${app.id}`)
+    setBannerMsg(null)
+    try {
+      const res = await fetch("/api/admin/inquiries/connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          leadId: inq.id,
+          applicationId: app.id,
+          trainerName: app.trainer_name || "Celoris Trainer",
+          trainerEmail: app.trainer_email || "",
+          studentName: inq.name || "Student",
+          studentEmail: inq.email || "",
+          course: inq.course || "Training Inquiry",
+          mode: inq.mode || "Online",
+          location: inq.location || "Remote",
+          budget: inq.budget || "",
+          requirement: inq.requirement || "",
+        }),
+      })
+      const data = await res.json()
+      if (!res.ok || !data.ok) {
+        setBannerMsg({ type: "err", text: data.error || "Could not send connection email." })
+        return
+      }
+      setConnectedIds((prev) => {
+        const next = new Set(prev)
+        next.add(app.id)
+        return next
+      })
+      setBannerMsg({
+        type: "ok",
+        text: `Intro email sent via Brevo to ${(data.sentTo || []).join(" & ")}!`,
+      })
+      await loadData(true)
+    } catch (err: any) {
+      setBannerMsg({ type: "err", text: err?.message || "Failed to connect trainer." })
     } finally {
       setBusyId(null)
     }
@@ -284,6 +331,21 @@ export default function AdminInquiriesPage() {
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        {bannerMsg && (
+          <div
+            className={`mb-5 px-4 py-3 rounded-xl border text-sm font-medium flex items-center justify-between ${
+              bannerMsg.type === "ok"
+                ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-300"
+                : "bg-rose-500/10 border-rose-500/30 text-rose-300"
+            }`}
+          >
+            <span>{bannerMsg.text}</span>
+            <button onClick={() => setBannerMsg(null)} className="text-xs opacity-70 hover:opacity-100 ml-4">
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* Stats Overview */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
           <Card className="bg-[#0B1017] border-slate-800">
@@ -526,18 +588,47 @@ export default function AdminInquiriesPage() {
                                 </div>
                               </div>
 
-                              <button
-                                onClick={() => handleRemoveApplicant(app.id, inq.id)}
-                                disabled={busyId === app.id}
-                                title="Remove trainer application & free this slot"
-                                className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0"
-                              >
-                                {busyId === app.id ? (
-                                  <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                                ) : (
-                                  <Trash2 className="h-3.5 w-3.5" />
-                                )}
-                              </button>
+                              <div className="flex items-center gap-1 shrink-0">
+                                <button
+                                  onClick={() => handleConnectTrainer(inq, app)}
+                                  disabled={busyId === `connect-${app.id}` || !app.trainer_email}
+                                  title={
+                                    app.trainer_email
+                                      ? `Send shortlist intro email to ${app.trainer_email}`
+                                      : "No email available for this trainer"
+                                  }
+                                  className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-[11px] font-bold transition-colors ${
+                                    connectedIds.has(app.id)
+                                      ? "bg-emerald-500/20 text-emerald-300 border border-emerald-500/30"
+                                      : "bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-40"
+                                  }`}
+                                >
+                                  {busyId === `connect-${app.id}` ? (
+                                    <Loader2 className="h-3 w-3 animate-spin" />
+                                  ) : connectedIds.has(app.id) ? (
+                                    <>
+                                      <CheckCircle className="h-3 w-3" /> Sent
+                                    </>
+                                  ) : (
+                                    <>
+                                      <Send className="h-3 w-3" /> Connect
+                                    </>
+                                  )}
+                                </button>
+
+                                <button
+                                  onClick={() => handleRemoveApplicant(app.id, inq.id)}
+                                  disabled={busyId === app.id}
+                                  title="Remove trainer application & free this slot"
+                                  className="p-1.5 rounded-lg text-slate-500 hover:text-rose-400 hover:bg-rose-500/10 transition-colors shrink-0"
+                                >
+                                  {busyId === app.id ? (
+                                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                                  ) : (
+                                    <Trash2 className="h-3.5 w-3.5" />
+                                  )}
+                                </button>
+                              </div>
                             </div>
                           ))}
                         </div>
