@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Mail, Phone, Calendar, MoreVertical, CheckCircle, XCircle, Clock, RefreshCw, Loader2, ChevronLeft, ChevronRight, ClipboardCheck, X, PartyPopper, MessageSquare, Lock, Sparkles, Send, Shield, AlertCircle, PhoneCall, Video, Radio, ExternalLink } from 'lucide-react';
+import { Search, Filter, Mail, Phone, Calendar, MoreVertical, CheckCircle, XCircle, Clock, RefreshCw, Loader2, ChevronLeft, ChevronRight, ClipboardCheck, X, PartyPopper, MessageSquare, Lock, Sparkles, Send, Shield, AlertCircle, PhoneCall, Video, Radio, ExternalLink, Users } from 'lucide-react';
 import { createClient } from '@/lib/supabase-client';
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -26,7 +26,10 @@ export function TrainerEnquiries() {
   const [error, setError] = useState<string | null>(null);
   const [currentPage, setCurrentPage] = useState(1);
   const [totalCount, setTotalCount] = useState(0);
+  const [applicationCounts, setApplicationCounts] = useState<Record<string, number>>({});
+  const [appliedLeadIds, setAppliedLeadIds] = useState<Set<string>>(new Set());
   const PAGE_SIZE = 10;
+  const MAX_APPLICANTS = 3;
 
   // Success popup state
   const [successPopup, setSuccessPopup] = useState<{ show: boolean; action: string; studentName: string; detail?: string } | null>(null);
@@ -230,6 +233,26 @@ export function TrainerEnquiries() {
 
       setEnquiries(data || []);
       setTotalCount(count || 0);
+
+      // Fetch live trainer application counts (max 3 per enquiry)
+      const leadIds = (data || []).map((row: any) => row.id).filter(Boolean);
+      if (leadIds.length > 0) {
+        try {
+          const qs = new URLSearchParams({ leadIds: leadIds.join(',') });
+          if (profile?.id) qs.set('trainerId', profile.id);
+          const appRes = await fetch(`/api/leads/apply?${qs.toString()}`, { cache: 'no-store' });
+          if (appRes.ok) {
+            const appJson = await appRes.json();
+            setApplicationCounts(appJson.counts || {});
+            setAppliedLeadIds(new Set(appJson.appliedLeadIds || []));
+          }
+        } catch (appErr) {
+          console.error('Failed to fetch application counts:', appErr);
+        }
+      } else {
+        setApplicationCounts({});
+        setAppliedLeadIds(new Set());
+      }
     } catch (err: any) {
       console.error('Error fetching leads:', err);
       setError(err.message || 'Failed to fetch enquiries');
@@ -241,7 +264,7 @@ export function TrainerEnquiries() {
   useEffect(() => {
     fetchLeads(currentPage);
 
-    // Subscribe to realtime lead updates so student requests appear immediately
+    // Subscribe to realtime lead & application updates so counts & closures appear immediately
     const channel = supabase
       .channel('public:leads:enquiries')
       .on(
@@ -251,12 +274,19 @@ export function TrainerEnquiries() {
           fetchLeads(currentPage);
         }
       )
+      .on(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'lead_applications' },
+        () => {
+          fetchLeads(currentPage);
+        }
+      )
       .subscribe();
 
     return () => {
       supabase.removeChannel(channel);
     };
-  }, [currentPage]);
+  }, [currentPage, profile?.id]);
 
   const totalPages = Math.ceil(totalCount / PAGE_SIZE);
 
@@ -269,8 +299,107 @@ export function TrainerEnquiries() {
         return 'bg-amber-100 text-amber-700';
       case 'converted':
         return 'bg-emerald-100 text-emerald-700';
+      case 'closed':
+        return 'bg-rose-100 text-rose-700';
       default:
         return 'bg-gray-100 text-gray-700';
+    }
+  };
+
+  const handleApplyToLead = async (enquiry: any) => {
+    if (!profile?.id) {
+      toast({
+        title: 'Sign in required',
+        description: 'Please sign in as a trainer to apply for this enquiry.',
+        variant: 'destructive',
+      });
+      return;
+    }
+
+    const studentName = enquiry.name || 'Anonymous';
+    const course = enquiry.course || 'General Inquiry';
+
+    setActionLoading(enquiry.id);
+    try {
+      const res = await fetch('/api/leads/apply', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          leadId: enquiry.id,
+          trainerId: profile.id,
+          trainerName: profile.full_name || profile.username || 'Celoris Trainer',
+          trainerEmail: profile.email || '',
+        }),
+      });
+
+      const result = await res.json();
+
+      if (typeof result.appliedCount === 'number') {
+        setApplicationCounts((prev) => ({ ...prev, [enquiry.id]: result.appliedCount }));
+      }
+      if (result.status) {
+        setEnquiries((prev) =>
+          prev.map((e) => (e.id === enquiry.id ? { ...e, status: result.status } : e))
+        );
+      }
+
+      if (!res.ok || !result.ok) {
+        toast({
+          title: result.closed ? 'Enquiry Closed (3/3 Trainers)' : 'Could not apply',
+          description: result.error || 'This enquiry is no longer accepting applications.',
+          variant: 'destructive',
+        });
+        return;
+      }
+
+      setAppliedLeadIds((prev) => {
+        const next = new Set(prev);
+        next.add(enquiry.id);
+        return next;
+      });
+
+      if (!result.alreadyApplied) {
+        // Notify admin/system asynchronously
+        fetch('/api/leads/notify', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            action: `Apply to Lead (${result.appliedCount}/${result.maxApplicants || MAX_APPLICANTS})`,
+            trainerId: profile.id,
+            trainerName: profile.full_name || profile.username || 'Trainer',
+            trainerEmail: profile.email || '',
+            studentName,
+            studentEmail: enquiry.email || (enquiry.contact_info?.includes('@') ? enquiry.contact_info : '') || '',
+            studentPhone: enquiry.phone || enquiry.contact_info || '',
+            course,
+            leadId: enquiry.id,
+          }),
+        }).catch(() => {});
+      }
+
+      const appliedCount = result.appliedCount ?? 1;
+      const detail = result.alreadyApplied
+        ? `You have already applied to this enquiry (${appliedCount}/${MAX_APPLICANTS} trainers applied).`
+        : result.autoClosed
+        ? `You took the final spot (${appliedCount}/${MAX_APPLICANTS}). This enquiry is now automatically closed to other trainers.`
+        : `Application recorded (${appliedCount}/${MAX_APPLICANTS} trainers applied). ${MAX_APPLICANTS - appliedCount} spot${MAX_APPLICANTS - appliedCount === 1 ? '' : 's'} remaining.`;
+
+      setSuccessPopup({
+        show: true,
+        action: result.alreadyApplied ? 'Already Applied' : 'Applied to Enquiry',
+        studentName,
+        detail,
+      });
+      setTimeout(() => setSuccessPopup(null), 4500);
+    } catch (err: any) {
+      console.error('Apply to lead failed:', err);
+      toast({
+        title: 'Application failed',
+        description: err?.message || 'Please try again.',
+        variant: 'destructive',
+      });
+    } finally {
+      setActionLoading(null);
     }
   };
 
@@ -833,6 +962,7 @@ export function TrainerEnquiries() {
                 <th className="p-4 font-semibold text-gray-600 text-sm">Course Interest</th>
                 <th className="p-4 font-semibold text-gray-600 text-sm">Mode</th>
                 <th className="p-4 font-semibold text-gray-600 text-sm">Status</th>
+                <th className="p-4 font-semibold text-gray-600 text-sm">Applicants</th>
                 <th className="p-4 font-semibold text-gray-600 text-sm">Received</th>
                 <th className="p-4 font-semibold text-gray-600 text-sm text-right">Actions</th>
               </tr>
@@ -840,7 +970,7 @@ export function TrainerEnquiries() {
             {loading && enquiries.length === 0 ? (
               <tbody>
                 <tr>
-                  <td colSpan={6} className="p-12 text-center text-gray-500">
+                  <td colSpan={7} className="p-12 text-center text-gray-500">
                     <Loader2 className="h-8 w-8 animate-spin mx-auto mb-4 text-emerald-600" />
                     <p>Loading enquiries...</p>
                   </td>
@@ -849,7 +979,7 @@ export function TrainerEnquiries() {
             ) : enquiries.length === 0 ? (
               <tbody>
                 <tr>
-                  <td colSpan={6} className="p-12 text-center text-gray-500">
+                  <td colSpan={7} className="p-12 text-center text-gray-500">
                     No enquiries found.
                   </td>
                 </tr>
@@ -862,8 +992,20 @@ export function TrainerEnquiries() {
                 initial="hidden"
                 animate="visible"
               >
-                {enquiries.map((enquiry) => (
-                  <motion.tr key={enquiry.id} variants={rowVariants} className="hover:bg-gray-50 transition-colors">
+                {enquiries.map((enquiry) => {
+                  const appliedCount = applicationCounts[enquiry.id] || 0;
+                  const hasApplied = appliedLeadIds.has(enquiry.id);
+                  const isClosed =
+                    enquiry.status?.toLowerCase() === 'closed' || appliedCount >= MAX_APPLICANTS;
+                  const isLockedForTrainer = isClosed && !hasApplied;
+                  const displayStatus = isClosed ? 'closed' : enquiry.status || 'open';
+
+                  return (
+                  <motion.tr
+                    key={enquiry.id}
+                    variants={rowVariants}
+                    className={`transition-colors ${isLockedForTrainer ? 'bg-gray-50/70 opacity-75' : 'hover:bg-gray-50'}`}
+                  >
                     <td className="p-4">
                       <div className="flex items-center gap-3">
                         <StudentAvatar
@@ -901,18 +1043,48 @@ export function TrainerEnquiries() {
                     <td className="p-4">
                       <AnimatePresence mode="wait" initial={false}>
                         <motion.span
-                          key={enquiry.status || 'open'}
+                          key={displayStatus}
                           initial={{ opacity: 0, scale: 0.8 }}
                           animate={{ opacity: 1, scale: 1 }}
                           exit={{ opacity: 0, scale: 0.8 }}
                           transition={{ duration: 0.2 }}
-                          className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1 ${getStatusColor(enquiry.status)}`}
+                          className={`px-3 py-1 rounded-full text-xs font-medium inline-flex items-center gap-1 capitalize ${getStatusColor(displayStatus)}`}
                         >
-                          {enquiry.status?.toLowerCase() === 'open' || enquiry.status?.toLowerCase() === 'new' ? <Clock className="h-3 w-3" /> : null}
-                          {enquiry.status?.toLowerCase() === 'converted' ? <CheckCircle className="h-3 w-3" /> : null}
-                          {enquiry.status || 'Open'}
+                          {displayStatus.toLowerCase() === 'open' || displayStatus.toLowerCase() === 'new' ? <Clock className="h-3 w-3" /> : null}
+                          {displayStatus.toLowerCase() === 'converted' ? <CheckCircle className="h-3 w-3" /> : null}
+                          {displayStatus.toLowerCase() === 'closed' ? <Lock className="h-3 w-3" /> : null}
+                          {displayStatus}
                         </motion.span>
                       </AnimatePresence>
+                    </td>
+                    <td className="p-4">
+                      <div className="flex flex-col gap-1 min-w-[92px]">
+                        <div className="inline-flex items-center gap-1.5 text-xs font-bold">
+                          <Users className={`h-3.5 w-3.5 ${isClosed ? 'text-rose-500' : appliedCount === 2 ? 'text-amber-600' : 'text-emerald-600'}`} />
+                          <span className={isClosed ? 'text-rose-700' : appliedCount === 2 ? 'text-amber-700' : 'text-gray-800'}>
+                            {Math.min(appliedCount, MAX_APPLICANTS)}/{MAX_APPLICANTS}
+                          </span>
+                          <span className="text-[11px] font-medium text-gray-400">
+                            {isClosed ? 'Full' : 'Applied'}
+                          </span>
+                        </div>
+                        <div className="flex items-center gap-1">
+                          {[0, 1, 2].map((slot) => (
+                            <span
+                              key={slot}
+                              className={`h-1.5 w-6 rounded-full transition-colors ${
+                                slot < appliedCount
+                                  ? isClosed
+                                    ? 'bg-rose-500'
+                                    : appliedCount === 2
+                                    ? 'bg-amber-500'
+                                    : 'bg-emerald-500'
+                                  : 'bg-gray-200'
+                              }`}
+                            />
+                          ))}
+                        </div>
+                      </div>
                     </td>
                     <td className="p-4 text-sm text-gray-500">
                       {enquiry.created_at ? formatDistanceToNow(new Date(enquiry.created_at), { addSuffix: true }) : 'Unknown'}
@@ -923,13 +1095,48 @@ export function TrainerEnquiries() {
                           <Loader2 className="h-4 w-4 animate-spin text-emerald-500" />
                         ) : (
                           <>
+                            {/* Apply to Enquiry (max 3 trainers, auto-closes at 3) */}
+                            {hasApplied ? (
+                              <span
+                                className="inline-flex items-center gap-1 bg-emerald-600 text-white px-2.5 py-1.5 rounded-lg text-xs font-bold shadow-sm"
+                                title="You have applied to this enquiry"
+                              >
+                                <CheckCircle className="h-3.5 w-3.5" />
+                                Applied
+                              </span>
+                            ) : isClosed ? (
+                              <span
+                                className="inline-flex items-center gap-1 bg-rose-50 text-rose-600 border border-rose-200 px-2.5 py-1.5 rounded-lg text-xs font-bold cursor-not-allowed"
+                                title="Maximum of 3 trainers reached — enquiry closed"
+                              >
+                                <Lock className="h-3.5 w-3.5" />
+                                Closed
+                              </span>
+                            ) : (
+                              <motion.button
+                                whileHover={{ scale: 1.05 }}
+                                whileTap={{ scale: 0.95 }}
+                                onClick={() => handleApplyToLead(enquiry)}
+                                className="inline-flex items-center gap-1 bg-emerald-600 hover:bg-emerald-700 text-white px-3 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm"
+                                title={`Apply to this enquiry (${MAX_APPLICANTS - appliedCount} of ${MAX_APPLICANTS} spots left)`}
+                              >
+                                <ClipboardCheck className="h-3.5 w-3.5" />
+                                Apply
+                              </motion.button>
+                            )}
+
                             {/* Celoris Internal Messaging (Safe, direct, non-leaking) */}
                             <motion.button
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
+                              whileHover={isLockedForTrainer ? undefined : { scale: 1.05 }}
+                              whileTap={isLockedForTrainer ? undefined : { scale: 0.95 }}
+                              disabled={isLockedForTrainer}
                               onClick={() => openInternalChat(enquiry)}
-                              className="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm"
-                              title="Send Message via Celoris Chat (No Contact Sharing Needed)"
+                              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all shadow-sm ${
+                                isLockedForTrainer
+                                  ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
+                                  : 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
+                              }`}
+                              title={isLockedForTrainer ? "Enquiry closed (3/3 trainers applied)" : "Send Message via Celoris Chat (No Contact Sharing Needed)"}
                             >
                               <MessageSquare className="h-3.5 w-3.5" />
                               <span className="hidden sm:inline">Celoris</span> Chat
@@ -937,19 +1144,22 @@ export function TrainerEnquiries() {
 
                             {/* Audio Call via Celoris */}
                             <motion.button
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
+                              whileHover={isLockedForTrainer ? undefined : { scale: 1.05 }}
+                              whileTap={isLockedForTrainer ? undefined : { scale: 0.95 }}
+                              disabled={isLockedForTrainer}
                               onClick={() => handleStartCall('audio', enquiry)}
                               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                                isProTrainer
-                                  ? 'bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200'
+                                isLockedForTrainer
+                                  ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
+                                  : isProTrainer
+                                  ? 'bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200'
                                   : 'bg-gray-50 hover:bg-amber-50 text-gray-500 hover:text-amber-700 border border-gray-200'
                               }`}
-                              title={isProTrainer ? "Start Celoris Audio Call" : "Audio Call (PRO Feature)"}
+                              title={isLockedForTrainer ? "Enquiry closed" : isProTrainer ? "Start Celoris Audio Call" : "Audio Call (PRO Feature)"}
                             >
                               <PhoneCall className="h-3.5 w-3.5" />
                               <span className="hidden sm:inline">Audio</span>
-                              {!isProTrainer && (
+                              {!isProTrainer && !isLockedForTrainer && (
                                 <span className="text-[8px] bg-amber-200 text-amber-900 font-extrabold px-1 rounded">
                                   PRO
                                 </span>
@@ -958,38 +1168,33 @@ export function TrainerEnquiries() {
 
                             {/* Video Call via Celoris */}
                             <motion.button
-                              whileHover={{ scale: 1.05 }}
-                              whileTap={{ scale: 0.95 }}
+                              whileHover={isLockedForTrainer ? undefined : { scale: 1.05 }}
+                              whileTap={isLockedForTrainer ? undefined : { scale: 0.95 }}
+                              disabled={isLockedForTrainer}
                               onClick={() => handleStartCall('video', enquiry)}
                               className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-bold transition-all ${
-                                isProTrainer
-                                  ? 'bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200'
+                                isLockedForTrainer
+                                  ? 'bg-gray-100 text-gray-400 border border-gray-200 cursor-not-allowed'
+                                  : isProTrainer
+                                  ? 'bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200'
                                   : 'bg-gray-50 hover:bg-amber-50 text-gray-500 hover:text-amber-700 border border-gray-200'
                               }`}
-                              title={isProTrainer ? "Start Celoris Video Call" : "Video Call (PRO Feature)"}
+                              title={isLockedForTrainer ? "Enquiry closed" : isProTrainer ? "Start Celoris Video Call" : "Video Call (PRO Feature)"}
                             >
                               <Video className="h-3.5 w-3.5" />
                               <span className="hidden sm:inline">Video</span>
-                              {!isProTrainer && (
+                              {!isProTrainer && !isLockedForTrainer && (
                                 <span className="text-[8px] bg-amber-200 text-amber-900 font-extrabold px-1 rounded">
                                   PRO
                                 </span>
                               )}
                             </motion.button>
                             <motion.button
-                              whileHover={{ scale: 1.15 }}
-                              whileTap={{ scale: 0.9 }}
-                              className="p-2 text-gray-400 hover:text-emerald-600 transition-colors rounded-lg hover:bg-emerald-50"
-                              title="Apply to Lead"
-                              onClick={() => handleAction('Apply to Lead', enquiry)}
-                            >
-                              <ClipboardCheck className="h-4 w-4" />
-                            </motion.button>
-                            <motion.button
-                              whileHover={{ scale: 1.15 }}
-                              whileTap={{ scale: 0.9 }}
-                              className="p-2 text-gray-400 hover:text-emerald-600 transition-colors rounded-lg hover:bg-emerald-50"
-                              title="Mark Contacted"
+                              whileHover={isLockedForTrainer ? undefined : { scale: 1.15 }}
+                              whileTap={isLockedForTrainer ? undefined : { scale: 0.9 }}
+                              disabled={isLockedForTrainer}
+                              className={`p-2 transition-colors rounded-lg ${isLockedForTrainer ? 'text-gray-300 cursor-not-allowed' : 'text-gray-400 hover:text-emerald-600 hover:bg-emerald-50'}`}
+                              title={isLockedForTrainer ? "Enquiry closed" : "Mark Contacted"}
                               onClick={() => handleAction('Mark Contacted', enquiry)}
                             >
                               <CheckCircle className="h-4 w-4" />
@@ -997,7 +1202,7 @@ export function TrainerEnquiries() {
                             <motion.button
                               whileHover={{ scale: 1.15 }}
                               whileTap={{ scale: 0.9 }}
-                              className="p-2 text-gray-400 hover:text-indigo-600 transition-colors rounded-lg hover:bg-indigo-50"
+                              className="p-2 text-gray-400 hover:text-emerald-600 transition-colors rounded-lg hover:bg-emerald-50"
                               title="Schedule Demo"
                               onClick={() => navigate('/teach/dashboard/trainer/calendar')}
                             >
@@ -1008,7 +1213,8 @@ export function TrainerEnquiries() {
                       </div>
                     </td>
                   </motion.tr>
-                ))}
+                  );
+                })}
               </motion.tbody>
             )}
           </table>
