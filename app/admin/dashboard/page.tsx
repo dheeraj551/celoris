@@ -169,6 +169,15 @@ export default function AdminDashboard() {
       features: ["Create Notices", "Track Interests", "Manage Listings", "Student Requests"]
     },
     {
+      title: "Student Inquiries & Applicants",
+      description: "See every student inquiry and which trainers applied (max 3 per inquiry)",
+      icon: MessageSquare,
+      href: "/admin/inquiries",
+      color: "from-emerald-500 to-green-600",
+      stats: "Live Tracking",
+      features: ["Trainer Applicants (0/3)", "Auto-Close at 3", "Reopen / Free Slot", "Export CSV"]
+    },
+    {
       title: "Trainer Applications",
       description: "Review and approve trainer/tutor registrations",
       icon: GraduationCap,
