@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@supabase/supabase-js'
+import crypto from 'crypto'
 
 export const dynamic = 'force-dynamic'
 
@@ -79,6 +80,71 @@ export async function GET() {
     console.error('[GET /api/admin/inquiries]', err)
     return NextResponse.json(
       { error: err?.message || 'Failed to load inquiries' },
+      { status: 500 }
+    )
+  }
+}
+
+export async function POST(request: NextRequest) {
+  const admin = getAdminClient()
+  if (!admin) {
+    return NextResponse.json({ error: 'Server configuration error' }, { status: 500 })
+  }
+
+  try {
+    const body = await request.json()
+    const leadId = String(body?.leadId || '').trim()
+    const trainerName = String(body?.trainerName || '').trim() || 'Offline Trainer (Admin)'
+    const trainerEmail = String(body?.trainerEmail || '').trim().toLowerCase() || null
+
+    if (!leadId) {
+      return NextResponse.json({ error: 'leadId is required' }, { status: 400 })
+    }
+
+    // Check current count before inserting
+    const { count: currentCount } = await admin
+      .from('lead_applications')
+      .select('id', { count: 'exact', head: true })
+      .eq('lead_id', leadId)
+
+    if ((currentCount || 0) >= MAX_APPLICANTS) {
+      await admin.from('leads').update({ status: 'closed' }).eq('id', leadId)
+      return NextResponse.json(
+        { error: 'Maximum of 3 trainers already reached for this inquiry.' },
+        { status: 409 }
+      )
+    }
+
+    const offlineTrainerId = crypto.randomUUID()
+    const { data: inserted, error: insErr } = await admin
+      .from('lead_applications')
+      .insert({
+        lead_id: leadId,
+        trainer_id: offlineTrainerId,
+        trainer_name: trainerName,
+        trainer_email: trainerEmail,
+      })
+      .select('id, lead_id, trainer_id, trainer_name, trainer_email, created_at')
+      .single()
+
+    if (insErr) throw insErr
+
+    const newCount = (currentCount || 0) + 1
+    const autoClosed = newCount >= MAX_APPLICANTS
+    if (autoClosed) {
+      await admin.from('leads').update({ status: 'closed' }).eq('id', leadId)
+    }
+
+    return NextResponse.json({
+      ok: true,
+      application: inserted,
+      appliedCount: newCount,
+      autoClosed,
+    })
+  } catch (err: any) {
+    console.error('[POST /api/admin/inquiries]', err)
+    return NextResponse.json(
+      { error: err?.message || 'Failed to add offline trainer application' },
       { status: 500 }
     )
   }
