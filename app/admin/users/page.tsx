@@ -56,6 +56,8 @@ interface User {
     verification_status?: string
     subscription_status?: string
     role?: string
+    requested_role?: string | null
+    role_declared_at?: string | null
     wallet_balance?: number
     is_social_blocked?: boolean
     allow_ai_simulation?: boolean
@@ -70,6 +72,7 @@ export default function UserManagementPage() {
     const [deletingId, setDeletingId] = useState<string | null>(null)
     const [blockingId, setBlockingId] = useState<string | null>(null)
     const [togglingSimId, setTogglingSimId] = useState<string | null>(null)
+    const [updatingRoleId, setUpdatingRoleId] = useState<string | null>(null)
     const [rechargeModalOpen, setRechargeModalOpen] = useState(false)
     const [rechargeAmount, setRechargeAmount] = useState("")
     const [selectedUser, setSelectedUser] = useState<User | null>(null)
@@ -218,6 +221,41 @@ export default function UserManagementPage() {
             alert(error instanceof Error ? error.message : 'Failed to delete user')
         } finally {
             setDeletingId(null)
+        }
+    }
+
+    const handleUpdateUserRole = async (
+        userId: string,
+        payload: { role?: string; action?: 'approve_teacher' | 'reject_teacher' }
+    ) => {
+        setUpdatingRoleId(userId)
+        try {
+            const response = await fetch(`/api/admin/users/${userId}/role`, {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload),
+            })
+            const data = await response.json().catch(() => ({}))
+            if (!response.ok) {
+                throw new Error(data.error || 'Failed to update role')
+            }
+            setUsers((prev) =>
+                prev.map((u) =>
+                    u.id === userId
+                        ? {
+                              ...u,
+                              role: data.role,
+                              requested_role: data.requested_role,
+                              role_declared_at: data.role_declared_at,
+                          }
+                        : u
+                )
+            )
+        } catch (error: any) {
+            console.error('Error updating user role:', error)
+            alert(error?.message || 'Failed to update user role')
+        } finally {
+            setUpdatingRoleId(null)
         }
     }
 
@@ -531,9 +569,65 @@ export default function UserManagementPage() {
                                                         </div>
                                                     </TableCell>
                                                     <TableCell>
-                                                        <span className="text-slate-300 capitalize">
-                                                            {user.role || 'User'}
-                                                        </span>
+                                                        {(() => {
+                                                            const roleLower = (user.role || 'user').toLowerCase()
+                                                            const isUserAdmin = roleLower === 'admin' || roleLower === 'superadmin'
+                                                            const isUpdatingRole = updatingRoleId === user.id
+                                                            const normalizedSelectValue =
+                                                                roleLower === 'trainer' || roleLower === 'instructor'
+                                                                    ? 'tutor'
+                                                                    : ['student', 'tutor', 'creator'].includes(roleLower)
+                                                                        ? roleLower
+                                                                        : 'user'
+
+                                                            if (isUserAdmin) {
+                                                                return (
+                                                                    <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold bg-purple-500/20 text-purple-300 border border-purple-500/30 capitalize">
+                                                                        <Shield className="w-3 h-3" />
+                                                                        {user.role}
+                                                                    </span>
+                                                                )
+                                                            }
+
+                                                            return (
+                                                                <div className="flex flex-col gap-1.5">
+                                                                    <select
+                                                                        value={normalizedSelectValue}
+                                                                        disabled={isUpdatingRole}
+                                                                        onChange={(e) => handleUpdateUserRole(user.id, { role: e.target.value })}
+                                                                        className="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1 focus:outline-none focus:border-emerald-500 disabled:opacity-50"
+                                                                    >
+                                                                        <option value="user">User (Unset)</option>
+                                                                        <option value="student">Student</option>
+                                                                        <option value="tutor">Teacher (Tutor)</option>
+                                                                        <option value="creator">Creator</option>
+                                                                    </select>
+                                                                    {user.requested_role === 'teacher' && (
+                                                                        <div className="flex items-center gap-1 flex-wrap">
+                                                                            <span className="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                                                                Pending Teacher
+                                                                            </span>
+                                                                            <button
+                                                                                type="button"
+                                                                                disabled={isUpdatingRole}
+                                                                                onClick={() => handleUpdateUserRole(user.id, { action: 'approve_teacher' })}
+                                                                                className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-50"
+                                                                            >
+                                                                                Approve
+                                                                            </button>
+                                                                            <button
+                                                                                type="button"
+                                                                                disabled={isUpdatingRole}
+                                                                                onClick={() => handleUpdateUserRole(user.id, { action: 'reject_teacher' })}
+                                                                                className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-rose-600/80 hover:bg-rose-500 text-white disabled:opacity-50"
+                                                                            >
+                                                                                Reject
+                                                                            </button>
+                                                                        </div>
+                                                                    )}
+                                                                </div>
+                                                            )
+                                                        })()}
                                                     </TableCell>
                                                     <TableCell>
                                                         {(() => {

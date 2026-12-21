@@ -24,7 +24,12 @@ import {
   AlertCircle,
   Smartphone,
   Mail,
-  Phone
+  Phone,
+  GraduationCap,
+  Presentation,
+  Sparkles,
+  Lock,
+  Clock
 } from "lucide-react"
 import { useAuth } from "@/components/providers/AuthProvider"
 import { motion, AnimatePresence } from "framer-motion"
@@ -39,6 +44,8 @@ export default function SocialProfilePage() {
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState({ type: '', text: '' })
   const [uploadingPhoto, setUploadingPhoto] = useState(false)
+  const [selectedRole, setSelectedRole] = useState<'student' | 'teacher' | 'creator' | ''>('')
+  const [declaringRole, setDeclaringRole] = useState(false)
   const fileInputRef = useRef<HTMLInputElement>(null)
   const router = useRouter()
 
@@ -209,6 +216,38 @@ export default function SocialProfilePage() {
     }
   }
 
+  const handleDeclareRole = async () => {
+    if (!user || !selectedRole) return
+    const label = selectedRole === 'teacher' ? 'Teacher (requires admin approval)' : selectedRole === 'creator' ? 'Creator' : 'Student'
+    const confirmed = window.confirm(
+      `Declare your account role as "${label}"? Once locked, you cannot change it yourself — only an admin can update it.`
+    )
+    if (!confirmed) return
+
+    setDeclaringRole(true)
+    setMessage({ type: '', text: '' })
+    try {
+      const res = await fetch('/api/profile/declare-role', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ role: selectedRole }),
+      })
+      const data = await res.json().catch(() => ({}))
+      if (!res.ok) {
+        throw new Error(data.error || 'Failed to declare role.')
+      }
+      await loadProfile()
+      if (refreshProfile) await refreshProfile()
+      setSelectedRole('')
+      setMessage({ type: 'success', text: data.message || 'Account role updated and locked.' })
+      setTimeout(() => setMessage({ type: '', text: '' }), 6000)
+    } catch (error: any) {
+      setMessage({ type: 'error', text: error?.message || 'Failed to declare role.' })
+    } finally {
+      setDeclaringRole(false)
+    }
+  }
+
   const uploadProfilePhoto = async (file: File) => {
     try {
       setUploadingPhoto(true)
@@ -270,6 +309,18 @@ export default function SocialProfilePage() {
   }
 
   const isPremium = profile?.subscription_status === 'premium'
+  const currentRole = (profile?.role || authProfile?.role || '').toLowerCase()
+  const isAdminUser = currentRole === 'admin' || currentRole === 'superadmin'
+  const requestedRole = (profile?.requested_role || '').toLowerCase()
+  const isApprovedTeacher = currentRole === 'tutor' || currentRole === 'trainer' || currentRole === 'instructor'
+  const isPendingTeacher = requestedRole === 'teacher' && !isApprovedTeacher
+  const isRoleLocked = Boolean(
+    profile?.role_declared_at ||
+    requestedRole ||
+    currentRole === 'student' ||
+    currentRole === 'creator' ||
+    isApprovedTeacher
+  )
 
   return (
     <PageWrapper className="min-h-screen bg-[#050810] text-slate-200 selection:bg-blue-500/30 overflow-x-hidden font-sans py-16 px-6 relative">
@@ -550,6 +601,146 @@ export default function SocialProfilePage() {
                     </div>
                   </div>
                 </div>
+
+                {/* Role Declaration (Student / Teacher / Creator) — Hidden for Admins */}
+                {!isAdminUser && (
+                  <div className="space-y-4 pt-2 border-t border-white/10">
+                    <div className="flex flex-wrap items-center justify-between gap-2 px-1">
+                      <div>
+                        <label className="text-sm font-medium text-slate-200 flex items-center gap-2">
+                          Account Role
+                          {isRoleLocked && (
+                            <span className="inline-flex items-center gap-1 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-white/10 text-slate-300 border border-white/10">
+                              <Lock className="h-3 w-3" /> Locked
+                            </span>
+                          )}
+                        </label>
+                        <p className="text-xs text-slate-400 mt-0.5">
+                          {isRoleLocked
+                            ? 'Your role is locked. Only an admin can change it.'
+                            : 'Declare whether you are a Student, Teacher, or Creator. This can only be set once.'}
+                        </p>
+                      </div>
+                    </div>
+
+                    {isRoleLocked ? (
+                      <div className={`flex items-center justify-between gap-4 p-4 rounded-2xl border ${
+                        isPendingTeacher
+                          ? 'bg-amber-500/10 border-amber-500/30 text-amber-200'
+                          : 'bg-emerald-500/10 border-emerald-500/25 text-emerald-200'
+                      }`}>
+                        <div className="flex items-center gap-3">
+                          <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${
+                            isPendingTeacher ? 'bg-amber-500/20 text-amber-300' : 'bg-emerald-500/20 text-emerald-300'
+                          }`}>
+                            {isPendingTeacher ? (
+                              <Clock className="h-5 w-5" />
+                            ) : isApprovedTeacher ? (
+                              <Presentation className="h-5 w-5" />
+                            ) : currentRole === 'creator' ? (
+                              <Sparkles className="h-5 w-5" />
+                            ) : (
+                              <GraduationCap className="h-5 w-5" />
+                            )}
+                          </div>
+                          <div>
+                            <p className="text-sm font-bold text-white">
+                              {isPendingTeacher
+                                ? 'Teacher — Pending Admin Approval'
+                                : isApprovedTeacher
+                                  ? 'Teacher (Verified)'
+                                  : currentRole === 'creator'
+                                    ? 'Creator'
+                                    : 'Student'}
+                            </p>
+                            <p className="text-xs text-slate-300/80">
+                              {isPendingTeacher
+                                ? 'Your teacher declaration is submitted and awaiting admin review.'
+                                : 'Only an administrator can modify this role.'}
+                            </p>
+                          </div>
+                        </div>
+                        <Lock className="h-4 w-4 shrink-0 opacity-60" />
+                      </div>
+                    ) : (
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                          {[
+                            {
+                              id: 'student' as const,
+                              label: 'Student',
+                              desc: 'Learn courses & join live classrooms',
+                              icon: GraduationCap,
+                              badge: null,
+                            },
+                            {
+                              id: 'teacher' as const,
+                              label: 'Teacher',
+                              desc: 'Teach students & host batches',
+                              icon: Presentation,
+                              badge: 'Admin approval',
+                            },
+                            {
+                              id: 'creator' as const,
+                              label: 'Creator',
+                              desc: 'Create content & join contests',
+                              icon: Sparkles,
+                              badge: null,
+                            },
+                          ].map((option) => {
+                            const Icon = option.icon
+                            const active = selectedRole === option.id
+                            return (
+                              <button
+                                key={option.id}
+                                type="button"
+                                onClick={() => setSelectedRole(option.id)}
+                                className={`text-left p-4 rounded-2xl border transition-all ${
+                                  active
+                                    ? 'bg-teal-500/15 border-teal-400/70 shadow-lg shadow-teal-500/10'
+                                    : 'bg-white/5 border-white/10 hover:bg-white/[0.08] hover:border-white/20'
+                                }`}
+                              >
+                                <div className="flex items-center justify-between gap-2 mb-2">
+                                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center ${
+                                    active ? 'bg-teal-400/20 text-teal-300' : 'bg-white/10 text-slate-300'
+                                  }`}>
+                                    <Icon className="h-4 w-4" />
+                                  </div>
+                                  {option.badge && (
+                                    <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">
+                                      {option.badge}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-sm font-bold text-white">{option.label}</p>
+                                <p className="text-xs text-slate-400 mt-0.5 leading-snug">{option.desc}</p>
+                              </button>
+                            )
+                          })}
+                        </div>
+
+                        {selectedRole && (
+                          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-white/[0.04] border border-white/10">
+                            <p className="text-xs text-slate-300">
+                              {selectedRole === 'teacher'
+                                ? 'Teacher accounts require admin approval before trainer tools unlock. Once submitted, only an admin can change your role.'
+                                : `Confirming "${selectedRole === 'creator' ? 'Creator' : 'Student'}" will lock your role. Only an admin can change it later.`}
+                            </p>
+                            <Button
+                              type="button"
+                              onClick={handleDeclareRole}
+                              disabled={declaringRole}
+                              className="shrink-0 h-10 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-xs border-none"
+                            >
+                              {declaringRole ? 'Submitting...' : selectedRole === 'teacher' ? 'Request Teacher Role' : 'Confirm & Lock Role'}
+                            </Button>
+                          </div>
+                        )}
+                      </div>
+                    )}
+                  </div>
+                )}
 
                 <div className="flex items-center gap-3 bg-white/5 border border-white/10 rounded-2xl px-5 py-4">
                   <Lightbulb className="h-5 w-5 text-amber-300 flex-shrink-0" />
