@@ -10,6 +10,7 @@ import { useAuth } from '@/components/providers/AuthProvider';
 import { createClient } from '@/lib/supabase-client';
 import { scanContactShield } from '@/lib/contact-shield';
 import { INITIAL_TRAINER_PROGRESS } from '../../data/trainerProgressionData';
+import { TrainerAvatar } from '../../TrainerAvatar';
 
 const fadeUpItem = {
   hidden: { opacity: 0, y: 18 },
@@ -369,13 +370,12 @@ export function TrainerProfile() {
             <div className="absolute top-0 left-0 w-full h-24 bg-gradient-to-br from-emerald-50 to-teal-50 -z-0" />
 
             <div className="relative mt-4">
-              <div className="w-32 h-32 rounded-[2rem] bg-emerald-100 border-4 border-white shadow-lg overflow-hidden flex items-center justify-center">
-                {profile?.avatar_url || profile?.profile_pic_url ? (
-                  <img src={profile.avatar_url || profile.profile_pic_url} alt="Profile" className="w-full h-full object-cover" />
-                ) : (
-                  <User size={48} className="text-emerald-500" />
-                )}
-              </div>
+              <TrainerAvatar
+                src={profile?.avatar_url || profile?.profile_pic_url}
+                name={formData.full_name || profile?.full_name}
+                className="w-32 h-32 rounded-[2rem] border-4 border-white shadow-lg"
+                textClassName="text-3xl"
+              />
               <button
                 onClick={handleAvatarUpload}
                 className="absolute -bottom-2 -right-2 bg-emerald-600 p-3 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform cursor-pointer"

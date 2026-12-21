@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Search, MapPin, Star, Filter, Video, Users, ChevronDown } from 'lucide-react';
+import { TrainerAvatar } from '../TrainerAvatar';
 
 const TRAINERS = [
   {
@@ -11,7 +12,7 @@ const TRAINERS = [
     reviews: 342,
     location: 'Gurgaon',
     modes: ['Online', 'Offline'],
-    image: 'https://picsum.photos/seed/dheeraj/200/200',
+    image: '/images/trainer/dheeraj-kushwaha.jpg',
     hourlyRate: 800,
     experience: 13,
     bio: 'Data Analytics expert with 13+ years of corporate experience. I help professionals master Excel, PowerBI, and SQL to accelerate their careers.',
@@ -25,7 +26,7 @@ const TRAINERS = [
     reviews: 128,
     location: 'South Delhi',
     modes: ['Online', 'Offline'],
-    image: 'https://picsum.photos/seed/priya/200/200',
+    image: null as string | null,
     hourlyRate: 500,
     experience: 6,
     bio: 'Certified English trainer focusing on conversational fluency, interview preparation, and business communication.',
@@ -39,7 +40,7 @@ const TRAINERS = [
     reviews: 89,
     location: 'Noida',
     modes: ['Online', 'Offline'],
-    image: 'https://picsum.photos/seed/rahul/200/200',
+    image: null as string | null,
     hourlyRate: 1200,
     experience: 8,
     bio: 'Senior Software Engineer teaching React, Node.js, and Next.js. I focus on project-based learning to get you job-ready.',
@@ -53,7 +54,7 @@ const TRAINERS = [
     reviews: 215,
     location: 'Faridabad',
     modes: ['Offline'],
-    image: 'https://picsum.photos/seed/anjali/200/200',
+    image: null as string | null,
     hourlyRate: 600,
     experience: 10,
     bio: 'Professional Kathak dancer and choreographer. Offering structured classes for beginners to advanced levels.',
@@ -67,7 +68,7 @@ const TRAINERS = [
     reviews: 450,
     location: 'Ghaziabad',
     modes: ['Online'],
-    image: 'https://picsum.photos/seed/vikram/200/200',
+    image: null as string | null,
     hourlyRate: 1000,
     experience: 15,
     bio: 'Ex-faculty with a track record of producing top ranks in JEE and NEET. Concept-driven teaching methodology.',
@@ -188,11 +189,11 @@ export function Trainers() {
             {TRAINERS.map((trainer) => (
               <div key={trainer.id} className="bg-white rounded-2xl border border-gray-200 shadow-sm hover:shadow-md transition-shadow p-6 flex flex-col sm:flex-row gap-6">
                 <div className="sm:w-48 flex-shrink-0">
-                  <img 
-                    src={trainer.image} 
-                    alt={trainer.name} 
-                    className="w-full aspect-square object-cover rounded-xl"
-                    referrerPolicy="no-referrer"
+                  <TrainerAvatar
+                    src={trainer.image}
+                    name={trainer.name}
+                    className="w-full aspect-square rounded-xl"
+                    textClassName="text-4xl"
                   />
                 </div>
                 

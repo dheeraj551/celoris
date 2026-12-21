@@ -7,6 +7,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { createClient } from "@/lib/supabase-client"
 import { useToast } from "@/components/ui/use-toast"
+import { TrainerAvatar } from "@/components/teach-app/TrainerAvatar"
 
 interface Booth {
   id: string
@@ -232,13 +233,12 @@ export function CourseTrainerBooth({ courseId }: { courseId: string }) {
             <CardContent className="p-6 flex flex-col items-center text-center h-full justify-center">
               {booth ? (
                 <>
-                  <div className="w-20 h-20 rounded-full overflow-hidden border-2 border-emerald-500/50 mb-4 shadow-[0_0_15px_rgba(16,185,129,0.3)] relative">
-                    <img 
-                      src={booth.trainer.avatar_url || `https://ui-avatars.com/api/?name=${booth.trainer.first_name}+${booth.trainer.last_name}&background=10b981&color=fff`} 
-                      alt="Trainer" 
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
+                  <TrainerAvatar
+                    src={booth.trainer.avatar_url}
+                    name={`${booth.trainer.first_name || ''} ${booth.trainer.last_name || ''}`.trim()}
+                    className="w-20 h-20 rounded-full border-2 border-emerald-500/50 mb-4 shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+                    textClassName="text-2xl"
+                  />
                   <h4 className="text-white font-bold text-lg mb-1">{booth.trainer.first_name} {booth.trainer.last_name}</h4>
                   
                   {onlineTrainers.has(booth.trainer_id) ? (

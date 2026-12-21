@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
 import { BookOpen, Calendar, MessageSquare, Mail, LogOut, LayoutDashboard, User as UserIcon, Radio, Send, Volume2, VolumeX, Award, ShieldAlert, Lock, ArrowRight, GraduationCap, Briefcase, Loader2 } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { createClient } from '@/lib/supabase-client';
+import { TrainerAvatar } from '../../TrainerAvatar';
 
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -164,7 +165,7 @@ export function TrainerDashboard() {
         await channel.track({
           user_id: profile.id,
           name: profile.full_name || 'Expert Trainer',
-          avatar: profile.profile_pic_url || `https://api.dicebear.com/9.x/avataaars/svg?seed=${profile.id}&backgroundColor=10b981`,
+          avatar: profile.profile_pic_url || profile.avatar_url || null,
           role: boothTitle || 'Celoris Trainer', 
           online_at: new Date().toISOString(),
         });
@@ -266,13 +267,12 @@ export function TrainerDashboard() {
       <aside className="w-64 bg-white border-r border-gray-200 hidden md:flex flex-col">
         <div className="p-4 pt-5">
           <div className="flex items-center gap-3 mb-5 px-2 py-2 rounded-xl bg-gray-50 border border-gray-100">
-            {profile?.profile_pic_url ? (
-              <img src={profile.profile_pic_url} alt="Profile" className="w-10 h-10 rounded-full object-cover" />
-            ) : (
-              <div className="w-10 h-10 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
-                <UserIcon className="h-5 w-5" />
-              </div>
-            )}
+            <TrainerAvatar
+              src={profile?.profile_pic_url || profile?.avatar_url}
+              name={profile?.full_name || 'Trainer Account'}
+              className="w-10 h-10 rounded-full"
+              textClassName="text-sm"
+            />
             <div className="min-w-0">
               <p className="text-sm font-bold text-gray-900 line-clamp-1">{profile?.full_name || 'Trainer Account'}</p>
               <p className="text-[11px] font-medium text-emerald-700">Trainer Studio</p>

@@ -1,6 +1,7 @@
 "use client"
 
 import React from 'react';
+import { isValidTrainerAvatar } from '@/components/teach-app/TrainerAvatar';
 
 const css = `
   @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Space+Mono:wght@400;700&display=swap');
@@ -344,7 +345,7 @@ export function CourseNoticeBoardMini({ course, durationDisplay, batch, onBatchC
             <div className="mnb-trainers-k">{trainers.length === 1 ? 'Trainer' : `${trainers.length} Trainers`}</div>
             <div className="mnb-avs">
               {trainers.slice(0, 6).map((t) =>
-                t.avatarUrl ? (
+                isValidTrainerAvatar(t.avatarUrl) ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img key={t.name} src={t.avatarUrl} alt={t.name} title={t.name} className="mnb-av" loading="lazy" />
                 ) : (

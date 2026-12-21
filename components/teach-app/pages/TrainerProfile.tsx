@@ -11,6 +11,7 @@ import { useAuth } from '@/components/providers/AuthProvider';
 import { maskContactInfo, scanContactShield } from '@/lib/contact-shield';
 import { TrainerTierLevel } from '../types';
 import { TRAINER_LEVEL_TIERS, INITIAL_TRAINER_PROGRESS } from '../data/trainerProgressionData';
+import { TrainerAvatar } from '../TrainerAvatar';
 
 const fadeInUp = {
   hidden: { opacity: 0, y: 24 },
@@ -366,18 +367,12 @@ export function TrainerProfile() {
               transition={{ duration: 0.4, delay: 0.1, ease: 'easeOut' as const }}
               className="w-32 h-32 md:w-40 md:h-40 flex-shrink-0 relative"
             >
-              {trainer.avatar_url ? (
-                <img
-                  src={trainer.avatar_url}
-                  alt={trainer.full_name}
-                  className="w-full h-full object-cover rounded-2xl shadow-md"
-                  referrerPolicy="no-referrer"
-                />
-              ) : (
-                <div className="w-full h-full rounded-2xl bg-emerald-100 flex items-center justify-center shadow-md">
-                  <UserRound className="h-14 w-14 text-emerald-500" />
-                </div>
-              )}
+              <TrainerAvatar
+                src={trainer.avatar_url}
+                name={trainer.full_name}
+                className="w-full h-full rounded-2xl shadow-md"
+                textClassName="text-4xl"
+              />
               <div className="absolute -bottom-3 -right-3 bg-emerald-100 text-emerald-700 p-2 rounded-full border-4 border-white" title="Verified Profile">
                 <CheckCircle2 className="h-6 w-6" />
               </div>

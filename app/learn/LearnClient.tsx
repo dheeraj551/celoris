@@ -16,6 +16,7 @@ import { useToast } from "@/components/ui/use-toast"
 import { createClient } from "@/lib/supabase-client"
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { PostLearningNeedModal } from "@/components/learn/PostLearningNeedModal"
+import { TrainerAvatar } from "@/components/teach-app/TrainerAvatar"
 
 
 
@@ -165,9 +166,12 @@ function BoothChatDrawer({ trainer, onClose }: { trainer: any; onClose: () => vo
       {/* Header */}
       <div className="p-6 border-b border-white/5 flex items-center justify-between bg-[#050810]/50 backdrop-blur-xl">
         <div className="flex items-center gap-4">
-          <div className="w-12 h-12 rounded-full border-2 border-emerald-500/30 overflow-hidden">
-            <img src={trainer.avatar} alt={trainer.name} className="w-full h-full object-cover" />
-          </div>
+          <TrainerAvatar
+            src={trainer.avatar}
+            name={trainer.name}
+            className="w-12 h-12 rounded-full border-2 border-emerald-500/30"
+            textClassName="text-sm"
+          />
           <div>
             <h3 className="text-white font-bold leading-none mb-1">{trainer.name}</h3>
             <div className="flex items-center gap-1.5">
@@ -294,9 +298,12 @@ function OnlineTrainersList({ onConnect }: { onConnect: (trainer: any) => void }
             <div className="relative -mt-12 mb-8">
               <div className="absolute inset-0 bg-emerald-500 rounded-full blur-[24px] opacity-20 group-hover:opacity-50 transition-opacity duration-500" />
               <div className="w-32 h-32 rounded-full p-1 bg-gradient-to-br from-emerald-400 to-emerald-900 shadow-2xl relative z-10 transform group-hover:-translate-y-2 group-hover:scale-105 transition-all duration-500">
-                <div className="w-full h-full rounded-full border-4 border-[#0d1321] overflow-hidden bg-neutral-800">
-                  <img src={trainer.avatar} alt={trainer.name} className="w-full h-full object-cover" />
-                </div>
+                <TrainerAvatar
+                  src={trainer.avatar}
+                  name={trainer.name}
+                  className="w-full h-full rounded-full border-4 border-[#0d1321]"
+                  textClassName="text-3xl"
+                />
               </div>
               <div className="absolute -bottom-3 left-1/2 -translate-x-1/2 bg-[#0d1321] border border-emerald-500/30 rounded-full px-4 py-2 flex items-center gap-2 z-20 shadow-xl group-hover:-translate-y-2 transition-transform duration-500">
                 <div className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
