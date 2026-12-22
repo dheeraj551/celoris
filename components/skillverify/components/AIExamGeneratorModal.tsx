@@ -15,18 +15,18 @@ export const AIExamGeneratorModal: React.FC<AIExamGeneratorModalProps> = ({
   onExamGenerated,
 }) => {
   const [skillName, setSkillName] = useState('');
-  const [industry, setIndustry] = useState('AI / Machine Learning');
-  const [difficulty, setDifficulty] = useState<'Beginner' | 'Intermediate' | 'Advanced' | 'Expert'>('Advanced');
+  const [industry, setIndustry] = useState('Content & Creative Media');
+  const [difficulty, setDifficulty] = useState<'Beginner' | 'Intermediate' | 'Advanced' | 'Expert'>('Intermediate');
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
 
   const sampleSkills = [
-    'Kubernetes Cluster Orchestration',
-    'Solidity Smart Contract Audit',
-    'Rust High-Performance Systems',
-    'LLM RAG & Vector Embeddings',
-    'FinTech Payment Idempotency',
-    'Healthcare HIPAA Cloud Compliance',
+    'Instagram Reels & YouTube Shorts Editing',
+    'Adobe Premiere Pro & After Effects',
+    'Graphic Design & Canva Branding',
+    'YouTube Channel Growth & Thumbnails',
+    'Digital Marketing & Meta Ads',
+    'Python & AI Workflows',
   ];
 
   const handleGenerate = async (e: React.FormEvent) => {
@@ -115,7 +115,7 @@ export const AIExamGeneratorModal: React.FC<AIExamGeneratorModalProps> = ({
               required
               value={skillName}
               onChange={(e) => setSkillName(e.target.value)}
-              placeholder="e.g. Distributed Cassandra Databases, PyTorch, React 19 Compiler..."
+              placeholder="e.g. Instagram Reels Editing, CapCut, Graphic Design, Meta Ads..."
               className="w-full px-3.5 py-2.5 rounded-xl bg-[#131622] border border-white/[0.1] text-white text-xs sm:text-sm focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 placeholder:text-slate-500"
             />
           </div>
@@ -146,11 +146,10 @@ export const AIExamGeneratorModal: React.FC<AIExamGeneratorModalProps> = ({
                 onChange={(e) => setIndustry(e.target.value)}
                 className="w-full px-3 py-2 rounded-xl bg-[#131622] border border-white/[0.1] text-white text-xs focus:outline-none focus:border-emerald-500"
               >
-                <option value="Machine Learning / Systems" className="bg-[#131622] text-white">Machine Learning / Systems</option>
-                <option value="Cloud & Infrastructure" className="bg-[#131622] text-white">Cloud & Infrastructure</option>
-                <option value="FinTech" className="bg-[#131622] text-white">FinTech</option>
-                <option value="Cybersecurity" className="bg-[#131622] text-white">Cybersecurity</option>
-                <option value="HealthTech" className="bg-[#131622] text-white">HealthTech</option>
+                <option value="Content & Creative Media" className="bg-[#131622] text-white">Content &amp; Creative Media</option>
+                <option value="Graphic Design & Branding" className="bg-[#131622] text-white">Graphic Design &amp; Branding</option>
+                <option value="Digital Marketing & Growth" className="bg-[#131622] text-white">Digital Marketing &amp; Growth</option>
+                <option value="AI & Automation" className="bg-[#131622] text-white">AI &amp; Automation</option>
                 <option value="SaaS / Web Platforms" className="bg-[#131622] text-white">SaaS / Web Platforms</option>
               </select>
             </div>

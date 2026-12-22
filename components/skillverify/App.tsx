@@ -459,11 +459,27 @@ export default function App() {
     }
   };
 
-  // Launch Exam for Badge from Job card
+  // Launch Exam for Badge from Job card (with smart keyword fallback so creative roles never drop into custom builder)
   const handleLaunchExamForBadge = (badgeTitle: string) => {
-    const matchingExam = exams.find(
-      (e) => e.badgeTitle.toLowerCase() === badgeTitle.toLowerCase() || e.skillName.toLowerCase().includes(badgeTitle.toLowerCase())
+    const target = badgeTitle.toLowerCase().trim();
+    let matchingExam = exams.find(
+      (e) =>
+        e.badgeTitle.toLowerCase() === target ||
+        e.title.toLowerCase().includes(target) ||
+        e.skillName.toLowerCase().includes(target)
     );
+
+    if (!matchingExam) {
+      if (target.includes('short-form') || target.includes('reel') || target.includes('motion') || target.includes('video editor')) {
+        matchingExam = exams.find((e) => e.badgeTitle === 'Short-Form Video Editor (Instagram Reels)')
+          || exams.find((e) => e.badgeTitle === 'Short-Form Video & Template Systems Designer');
+      } else if (target.includes('graphic') || target.includes('canva') || target.includes('design') || target.includes('thumbnail') || target.includes('branding')) {
+        matchingExam = exams.find((e) => e.badgeTitle === 'Graphic Designer (Branding & Marketing Materials)');
+      } else if (target.includes('content') || target.includes('social') || target.includes('marketing') || target.includes('youtube')) {
+        matchingExam = exams.find((e) => e.badgeTitle === 'Social Media Content Creator & Video Editor');
+      }
+    }
+
     if (matchingExam) {
       if (selectedJob) setSelectedJob(null);
       setActiveExam(matchingExam);

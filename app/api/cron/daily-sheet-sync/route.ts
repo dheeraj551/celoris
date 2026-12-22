@@ -115,13 +115,13 @@ function parseMinSalary(budget: string): number {
 
 function inferBadge(title: string, skills: string[]): string {
   const hay = `${title} ${skills.join(' ')}`.toLowerCase()
-  if (hay.includes('canva') || hay.includes('graphic') || hay.includes('illustrator') || hay.includes('photoshop') || hay.includes('branding')) {
+  if (hay.includes('canva') || hay.includes('graphic') || hay.includes('illustrator') || hay.includes('photoshop') || hay.includes('branding') || hay.includes('thumbnail')) {
     return 'Graphic Designer (Branding & Marketing Materials)'
   }
-  if (hay.includes('content') || hay.includes('social') || hay.includes('instagram') || hay.includes('marketing')) {
+  if (hay.includes('content') || hay.includes('social') || hay.includes('marketing') || hay.includes('youtube')) {
     return 'Social Media Content Creator & Video Editor'
   }
-  return 'Short-Form Video Editor & Motion Graphics Designer'
+  return 'Short-Form Video Editor (Instagram Reels)'
 }
 
 function buildDigestHtml(opts: {
