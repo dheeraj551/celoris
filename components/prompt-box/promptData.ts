@@ -24,6 +24,22 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'avant-garde-sculptural-mustard-teal-couture-portrait',
+    title: 'Avant-Garde Sculptural Couture Gown — Mustard & Deep Teal Editorial Portrait',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '9:16 · 8K High-Fashion',
+    previewImage: '/api/social/media/promptbox_img13.jpg',
+    shortSummary:
+      'High-fashion 8K studio editorial portrait showcasing an avant-garde sculptural gown crafted from mustard-yellow pleated fabric with dark teal beaded trim and a dramatic spiraling fan collar against a moody deep-teal backdrop.',
+    featured: true,
+    proTip:
+      'Attach your own portrait photo as a face reference to keep the exact sculptural mustard-and-teal pleated couture gown, graceful raised-arm pose, and warm cinematic studio rim lighting.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `High-fashion studio portrait of a woman wearing an avant-garde sculptural gown crafted from mustard-yellow pleated fabric with dark teal beaded textured trim. The dress features a fitted V-neck bodice extending into a dramatic, spiraling circular fan frame behind her like a giant ribbon floral sculpture. Her posture is graceful with one arm raised overhead and the other on her hip. Set against a moody, deep teal seamless studio background with warm cinematic lighting highlighting the fine ribbed fabric textures and deep shadows. Elegant, high-fashion editorial aesthetic, 8k resolution, ultra-detailed texture.`,
+  },
+  {
     id: 'bowers-wilkins-minimalist-luxury-headphone-poster',
     title: 'Bowers & Wilkins — Minimalist All-White Luxury Headphone Ad Poster',
     category: 'Image Prompts',
