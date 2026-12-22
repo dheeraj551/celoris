@@ -78,16 +78,19 @@ export async function GET() {
       })
       .filter((i: any) => i.appliedCount < 3)
 
-    const promptDrops = PROMPT_ITEMS.filter((p) => p.previewImage && !p.previewImage.includes('videoediting.png'))
-      .slice(0, 6)
-      .map((p) => ({
-        id: p.id,
-        title: p.title,
-        category: p.category,
-        modelTag: p.modelTag,
-        previewImage: p.previewImage,
-        shortSummary: p.shortSummary,
-      }))
+    const promptDrops = PROMPT_ITEMS.slice(0, 6).map((p) => ({
+      id: p.id,
+      title: p.title,
+      category: p.category,
+      modelTag: p.modelTag,
+      previewImage: p.previewImage,
+      videoUrl: p.videoUrl || null,
+      shortSummary: p.shortSummary,
+    }))
+
+    const ambientVideos = PROMPT_ITEMS.filter((p) => Boolean(p.videoUrl))
+      .slice(0, 5)
+      .map((p) => p.videoUrl as string)
 
     return NextResponse.json({
       updatedAt: new Date().toISOString(),
@@ -99,6 +102,7 @@ export async function GET() {
       jobs,
       inquiries,
       promptDrops,
+      ambientVideos,
     })
   } catch (err: any) {
     console.error('[GET /api/live-monitor]', err)
