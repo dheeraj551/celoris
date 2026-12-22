@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useMemo, useCallback } from 'react'
+import { useState, useEffect, useMemo, useCallback, useRef } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import {
   Briefcase,
@@ -13,7 +13,6 @@ import {
   Play,
   SkipForward,
   RefreshCw,
-  ArrowUpRight,
 } from 'lucide-react'
 
 interface LiveJob {
@@ -23,7 +22,8 @@ interface LiveJob {
   budget: string
   workMode: string
   skills: string[]
-  description: string
+  image: string
+  video?: string | null
 }
 
 interface LiveInquiry {
@@ -36,6 +36,7 @@ interface LiveInquiry {
   requirement: string
   appliedCount: number
   maxApplicants: number
+  image: string
 }
 
 interface LivePromptDrop {
@@ -58,7 +59,6 @@ interface LiveMonitorPayload {
   jobs: LiveJob[]
   inquiries: LiveInquiry[]
   promptDrops: LivePromptDrop[]
-  ambientVideos?: string[]
 }
 
 type Slide =
@@ -67,12 +67,94 @@ type Slide =
   | { kind: 'contest' }
   | { kind: 'prompt'; item: LivePromptDrop }
 
-const SLIDE_DURATION_MS = 8500
-const FALLBACK_AMBIENT_VIDEOS = [
-  '/api/social/media/promptbox_clip21.mp4',
-  '/api/social/media/promptbox_clip20.mp4',
-  '/api/social/media/promptbox_clip22.mp4',
-]
+const SLIDE_DURATION_MS = 7500
+const TOTAL_HOME_FRAMES = 240
+
+function getHomeFramePath(idx: number) {
+  return `/animation-frames/optimized/frame-${String(idx + 1).padStart(4, '0')}.jpg`
+}
+
+/**
+ * Plays the exact 240-frame Celoris Homepage living animation in a smooth ping-pong loop.
+ */
+function HomepageLivingCanvas() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const imgsRef = useRef<(HTMLImageElement | null)[]>(new Array(TOTAL_HOME_FRAMES).fill(null))
+
+  useEffect(() => {
+    let active = true
+    // Preload every 3rd frame first for instant smooth playback, then fill the rest
+    const loadFrame = (i: number) => {
+      if (imgsRef.current[i]) return
+      const img = new Image()
+      img.src = getHomeFramePath(i)
+      imgsRef.current[i] = img
+    }
+    for (let i = 0; i < TOTAL_HOME_FRAMES; i += 3) loadFrame(i)
+    const timer = setTimeout(() => {
+      if (!active) return
+      for (let i = 0; i < TOTAL_HOME_FRAMES; i++) loadFrame(i)
+    }, 1200)
+
+    let frame = 0
+    let dir = 1
+    let lastTs = 0
+    let raf = 0
+
+    const draw = (ts: number) => {
+      if (!active) return
+      if (ts - lastTs >= 42) {
+        lastTs = ts
+        frame += dir
+        if (frame >= TOTAL_HOME_FRAMES - 1) {
+          frame = TOTAL_HOME_FRAMES - 1
+          dir = -1
+        } else if (frame <= 0) {
+          frame = 0
+          dir = 1
+        }
+
+        const canvas = canvasRef.current
+        const ctx = canvas?.getContext('2d')
+        if (canvas && ctx) {
+          const rect = canvas.getBoundingClientRect()
+          if (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height)) {
+            canvas.width = Math.max(1, Math.round(rect.width))
+            canvas.height = Math.max(1, Math.round(rect.height))
+          }
+          // Find nearest loaded frame
+          let img = imgsRef.current[frame]
+          if (!img || !img.complete || img.naturalWidth === 0) {
+            for (let off = 1; off < 30; off++) {
+              const cand = imgsRef.current[Math.min(TOTAL_HOME_FRAMES - 1, frame + off)]
+                || imgsRef.current[Math.max(0, frame - off)]
+              if (cand && cand.complete && cand.naturalWidth > 0) {
+                img = cand
+                break
+              }
+            }
+          }
+          if (img && img.complete && img.naturalWidth > 0) {
+            const scale = Math.max(canvas.width / img.naturalWidth, canvas.height / img.naturalHeight)
+            const w = img.naturalWidth * scale
+            const h = img.naturalHeight * scale
+            const focalX = 0.62 - (frame / TOTAL_HOME_FRAMES) * 0.14
+            ctx.drawImage(img, (canvas.width - w) * focalX, (canvas.height - h) / 2, w, h)
+          }
+        }
+      }
+      raf = requestAnimationFrame(draw)
+    }
+    raf = requestAnimationFrame(draw)
+    return () => {
+      active = false
+      clearTimeout(timer)
+      cancelAnimationFrame(raf)
+    }
+  }, [])
+
+  return <canvas ref={canvasRef} className="w-full h-full block" />
+}
 
 function getNextSundayCountdown(now: Date) {
   const target = new Date(now)
@@ -92,7 +174,6 @@ function getNextSundayCountdown(now: Date) {
 export function LiveMonitorClient() {
   const [data, setData] = useState<LiveMonitorPayload | null>(null)
   const [slideIndex, setSlideIndex] = useState(0)
-  const [bgVideoIdx, setBgVideoIdx] = useState(0)
   const [paused, setPaused] = useState(false)
   const [progress, setProgress] = useState(0)
   const [now, setNow] = useState<Date>(() => new Date())
@@ -119,12 +200,6 @@ export function LiveMonitorClient() {
     return () => clearInterval(timer)
   }, [])
 
-  const ambientVideos = useMemo(() => {
-    return data?.ambientVideos && data.ambientVideos.length > 0
-      ? data.ambientVideos
-      : FALLBACK_AMBIENT_VIDEOS
-  }, [data])
-
   const slides = useMemo<Slide[]>(() => {
     if (!data) return [{ kind: 'contest' }]
     const list: Slide[] = []
@@ -132,21 +207,19 @@ export function LiveMonitorClient() {
     let promptPtr = 0
     for (let i = 0; i < Math.min(maxLoops, 10); i++) {
       if (data.jobs[i]) list.push({ kind: 'job', item: data.jobs[i] })
-      if (data.inquiries[i]) list.push({ kind: 'inquiry', item: data.inquiries[i] })
-      if (i % 2 === 0 && data.promptDrops[promptPtr]) {
+      if (data.promptDrops[promptPtr]) {
         list.push({ kind: 'prompt', item: data.promptDrops[promptPtr] })
-        promptPtr += 1
+        promptPtr = (promptPtr + 1) % Math.max(1, data.promptDrops.length)
       }
-      if (i % 3 === 1) {
-        list.push({ kind: 'contest' })
-      }
+      if (data.inquiries[i]) list.push({ kind: 'inquiry', item: data.inquiries[i] })
+      if (i % 2 === 1) list.push({ kind: 'contest' })
     }
     return list.length > 0 ? list : [{ kind: 'contest' }]
   }, [data])
 
   useEffect(() => {
     if (paused) return
-    const tickMs = 80
+    const tickMs = 75
     let elapsed = 0
     setProgress(0)
     const id = setInterval(() => {
@@ -183,68 +256,120 @@ export function LiveMonitorClient() {
     return parts.join('   ◆   ')
   }, [data])
 
-  const activePromptVideo =
-    activeSlide?.kind === 'prompt' && activeSlide.item.videoUrl ? activeSlide.item.videoUrl : null
-  const activePromptImage =
-    activeSlide?.kind === 'prompt' && !activeSlide.item.videoUrl ? activeSlide.item.previewImage : null
-
   return (
-    <div className="fixed inset-0 z-[9999] bg-[#020305] flex items-center justify-center overflow-hidden select-none">
+    <div className="fixed inset-0 z-[9999] bg-black flex items-center justify-center overflow-hidden select-none">
       <style>{`
         @keyframes celorisBroadcastMarquee {
           0% { transform: translateX(0%); }
           100% { transform: translateX(-50%); }
         }
+        @keyframes eqBar {
+          0%, 100% { transform: scaleY(0.3); }
+          50% { transform: scaleY(1); }
+        }
         .celoris-broadcast-marquee {
           display: inline-flex;
           white-space: nowrap;
-          animation: celorisBroadcastMarquee 38s linear infinite;
+          animation: celorisBroadcastMarquee 36s linear infinite;
         }
       `}</style>
 
-      {/* Pure 9:16 Cinematic Canvas (1080x1920 native in OBS Browser Source) */}
-      <div className="relative h-full aspect-[9/16] max-w-full bg-[#050608] text-white flex flex-col overflow-hidden shadow-[0_0_120px_rgba(0,0,0,0.9)] group">
-        {/* LIVING CINEMATIC VIDEO / ARTWORK BACKGROUND (Matches Celoris Homepage Living Canvas) */}
+      {/* Pure 9:16 Full-Bleed Broadcast Canvas (1080x1920 native in OBS Browser Source) */}
+      <div className="relative h-full aspect-[9/16] max-w-full bg-[#050608] text-white flex flex-col overflow-hidden shadow-[0_0_120px_rgba(0,0,0,0.95)] group">
+        {/* FULL-BLEED UNBLURRED LIVING VISUAL STAGE (100% Full-Color, Zero Blur!) */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-[#050608]">
-          {activePromptImage ? (
-            <motion.img
-              key={activePromptImage}
-              src={activePromptImage}
-              alt="Celoris Studio Showcase"
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 0.72, scale: 1.0 }}
-              transition={{ duration: 1.4, ease: 'easeOut' }}
-              className="w-full h-full object-cover object-top"
-            />
-          ) : (
-            <video
-              key={activePromptVideo || ambientVideos[bgVideoIdx % ambientVideos.length]}
-              src={activePromptVideo || ambientVideos[bgVideoIdx % ambientVideos.length]}
-              autoPlay
-              muted
-              playsInline
-              loop={Boolean(activePromptVideo)}
-              onEnded={() => setBgVideoIdx((i) => (i + 1) % ambientVideos.length)}
-              className={`w-full h-full object-cover transition-all duration-1000 ${
-                activePromptVideo ? 'opacity-80 scale-100' : 'opacity-40 scale-105 blur-[2px]'
-              }`}
-            />
-          )}
+          <AnimatePresence mode="wait">
+            {activeSlide?.kind === 'contest' && (
+              <motion.div
+                key="bg-homepage-canvas"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.7 }}
+                className="w-full h-full"
+              >
+                <HomepageLivingCanvas />
+              </motion.div>
+            )}
 
-          {/* Editorial Film Vignette & Atmospheric Depth (No flat black boxes!) */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: activePromptVideo || activePromptImage
-                ? 'linear-gradient(180deg, rgba(5,6,8,0.82) 0%, rgba(5,6,8,0.18) 38%, rgba(5,6,8,0.35) 62%, rgba(5,6,8,0.96) 92%)'
-                : 'linear-gradient(180deg, rgba(5,6,8,0.88) 0%, rgba(5,6,8,0.52) 45%, rgba(5,6,8,0.94) 92%)',
-            }}
-          />
+            {activeSlide?.kind === 'job' && activeSlide.item.video && (
+              <motion.video
+                key={`bg-job-vid-${activeSlide.item.id}`}
+                src={activeSlide.item.video}
+                autoPlay
+                muted
+                loop
+                playsInline
+                initial={{ opacity: 0, scale: 1.06 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.8 }}
+                className="w-full h-full object-cover"
+              />
+            )}
+
+            {activeSlide?.kind === 'job' && !activeSlide.item.video && (
+              <motion.img
+                key={`bg-job-img-${activeSlide.item.id}`}
+                src={activeSlide.item.image}
+                alt={activeSlide.item.title}
+                initial={{ opacity: 0, scale: 1.12 }}
+                animate={{ opacity: 1, scale: 1.0 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 7.5, ease: 'easeOut' }}
+                className="w-full h-full object-cover object-top"
+              />
+            )}
+
+            {activeSlide?.kind === 'inquiry' && (
+              <motion.img
+                key={`bg-inq-img-${activeSlide.item.id}`}
+                src={activeSlide.item.image}
+                alt={activeSlide.item.course}
+                initial={{ opacity: 0, scale: 1.14 }}
+                animate={{ opacity: 1, scale: 1.02 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 7.5, ease: 'easeOut' }}
+                className="w-full h-full object-cover object-center"
+              />
+            )}
+
+            {activeSlide?.kind === 'prompt' && activeSlide.item.videoUrl && (
+              <motion.video
+                key={`bg-prompt-vid-${activeSlide.item.id}`}
+                src={activeSlide.item.videoUrl}
+                autoPlay
+                muted
+                loop
+                playsInline
+                initial={{ opacity: 0, scale: 1.05 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.7 }}
+                className="w-full h-full object-cover"
+              />
+            )}
+
+            {activeSlide?.kind === 'prompt' && !activeSlide.item.videoUrl && (
+              <motion.img
+                key={`bg-prompt-img-${activeSlide.item.id}`}
+                src={activeSlide.item.previewImage}
+                alt={activeSlide.item.title}
+                initial={{ opacity: 0, scale: 1.1 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 7.5, ease: 'easeOut' }}
+                className="w-full h-full object-cover object-top"
+              />
+            )}
+          </AnimatePresence>
+
+          {/* Clean Cinema Vignette: Top 18% subtle shadow for logo, Middle 100% CLEAR, Bottom 48% rich dark gradient for crisp typography */}
           <div
             className="absolute inset-0 pointer-events-none"
             style={{
               background:
-                'radial-gradient(circle at 20% 20%, rgba(16,185,129,0.18) 0%, transparent 50%), radial-gradient(circle at 85% 75%, rgba(250,204,21,0.12) 0%, transparent 45%)',
+                'linear-gradient(180deg, rgba(5,6,8,0.72) 0%, rgba(5,6,8,0.08) 22%, rgba(5,6,8,0.04) 44%, rgba(5,6,8,0.78) 64%, rgba(5,6,8,0.97) 84%, rgba(5,6,8,1) 100%)',
             }}
           />
         </div>
@@ -274,338 +399,221 @@ export function LiveMonitorClient() {
           </button>
         </div>
 
-        {/* TOP BAR (Below IG/YT top safe margin) */}
-        <header className="relative z-10 pt-[7.5%] px-[6%] flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <img
-              src="/celoris-logo.png"
-              alt="Celoris Designs LLP"
-              className="h-8 w-auto object-contain drop-shadow-[0_2px_12px_rgba(0,0,0,0.8)]"
-            />
-          </div>
+        {/* TOP BAR (Sleek floating broadcast bug over full-bleed video) */}
+        <header className="relative z-10 pt-[7%] px-[5.5%] flex items-center justify-between">
+          <img
+            src="/celoris-logo.png"
+            alt="Celoris Designs LLP"
+            className="h-8 w-auto object-contain drop-shadow-[0_3px_14px_rgba(0,0,0,0.9)]"
+          />
 
           <div className="flex items-center gap-2">
-            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/55 backdrop-blur-xl border border-white/15 text-[10px] font-bold tracking-[0.16em] uppercase text-white">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_10px_#10b981] animate-pulse" />
-              ON AIR
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-[10px] font-black tracking-[0.16em] uppercase text-white">
+              <span className="flex items-end gap-[2px] h-2.5">
+                <span className="w-[2px] h-full bg-emerald-400 rounded-full origin-bottom" style={{ animation: 'eqBar 0.7s ease-in-out infinite' }} />
+                <span className="w-[2px] h-full bg-[#FACC15] rounded-full origin-bottom" style={{ animation: 'eqBar 0.55s ease-in-out 0.15s infinite' }} />
+                <span className="w-[2px] h-full bg-emerald-400 rounded-full origin-bottom" style={{ animation: 'eqBar 0.8s ease-in-out 0.3s infinite' }} />
+              </span>
+              LIVE
             </div>
-            <div className="font-mono text-[10px] font-semibold text-white/80 bg-black/45 backdrop-blur-xl border border-white/10 px-2.5 py-1 rounded-full">
-              {istTime} IST
+            <div className="font-mono text-[10px] font-bold text-white bg-black/55 backdrop-blur-md border border-white/15 px-2.5 py-1 rounded-full">
+              {istTime}
             </div>
           </div>
         </header>
 
-        {/* SUBTLE ECOSYSTEM TELEMETRY LINE (Hairline editorial bar, not clunky stat boxes) */}
-        <div className="relative z-10 px-[6%] mt-3.5">
-          <div className="flex items-center justify-between text-[10px] font-semibold tracking-[0.12em] uppercase text-white/75 border-y border-white/10 py-2 backdrop-blur-sm">
-            <span>
-              <strong className="text-[#FACC15] font-black">{data?.stats.openJobs ?? '—'}</strong> Verified Roles
-            </span>
-            <span className="text-white/25">/</span>
-            <span>
-              <strong className="text-emerald-400 font-black">{data?.stats.openInquiries ?? '—'}</strong> Student Leads
-            </span>
-            <span className="text-white/25">/</span>
-            <span>
-              <strong className="text-white font-black">0%</strong> Commission
-            </span>
-          </div>
+        {/* FLOATING TOP-LEFT STATUS HOOK BADGE (Stops the scroll in 0.5 seconds!) */}
+        <div className="relative z-10 px-[5.5%] mt-3 flex items-center justify-between">
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={`pill-${slideIndex}`}
+              initial={{ opacity: 0, x: -16 }}
+              animate={{ opacity: 1, x: 0 }}
+              exit={{ opacity: 0, x: 16 }}
+              transition={{ duration: 0.35 }}
+              className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/65 backdrop-blur-md border border-white/20 text-[11px] font-black uppercase tracking-[0.14em]"
+            >
+              {activeSlide?.kind === 'job' && (
+                <>
+                  <Briefcase className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <span className="text-[#FACC15]">Hiring Now</span>
+                  <span className="text-white/40">·</span>
+                  <span className="text-white">{data?.stats.openJobs ?? 16} Remote Roles</span>
+                </>
+              )}
+              {activeSlide?.kind === 'inquiry' && (
+                <>
+                  <GraduationCap className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Teach &amp; Earn</span>
+                  <span className="text-white/40">·</span>
+                  <span className="text-white">0% Commission</span>
+                </>
+              )}
+              {activeSlide?.kind === 'contest' && (
+                <>
+                  <Trophy className="w-3.5 h-3.5 text-[#FACC15]" />
+                  <span className="text-[#FACC15]">Sunday Contest</span>
+                  <span className="text-white/40">·</span>
+                  <span className="text-white">Win 5,000 Cr</span>
+                </>
+              )}
+              {activeSlide?.kind === 'prompt' && (
+                <>
+                  <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                  <span className="text-emerald-400">Free AI Prompt</span>
+                  <span className="text-white/40">·</span>
+                  <span className="text-white">{activeSlide.item.modelTag}</span>
+                </>
+              )}
+            </motion.div>
+          </AnimatePresence>
         </div>
 
-        {/* MAIN CINEMATIC STAGE */}
-        <main className="relative z-10 flex-1 px-[6%] flex flex-col justify-center min-h-0">
-          <AnimatePresence mode="wait">
-            {/* SCENE 1: VERIFIED REMOTE ROLE */}
-            {activeSlide?.kind === 'job' && (
-              <motion.section
-                key={`job-${activeSlide.item.id}`}
-                initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-[28px] bg-[#070B10]/65 backdrop-blur-2xl border border-white/15 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10">
-                  <div
-                    className="h-full bg-gradient-to-r from-emerald-400 via-[#FACC15] to-emerald-400"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
+        {/* OPEN VISUAL WINDOW (Top/Middle 42% completely clear so viewers see the live moving animation & imagery!) */}
+        <div className="flex-1" />
 
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">
-                    <Briefcase className="w-3.5 h-3.5" />
-                    Celoris Job Center
-                  </span>
-                  <span className="inline-flex items-center gap-1 text-[10px] font-bold text-white/80 bg-white/10 px-2.5 py-0.5 rounded-full">
-                    <MapPin className="w-3 h-3 text-[#FACC15]" />
-                    {activeSlide.item.location}
-                  </span>
-                </div>
-
-                <h2 className="text-[26px] font-extrabold text-white leading-[1.15] tracking-tight mb-4">
-                  {activeSlide.item.title}
-                </h2>
-
-                <div className="flex items-baseline justify-between border-y border-white/10 py-3.5 mb-4">
-                  <div>
-                    <div className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-white/50">
-                      Verified Budget
-                    </div>
-                    <div className="text-2xl font-black text-[#FACC15] tracking-tight mt-0.5">
-                      {activeSlide.item.budget}
-                    </div>
-                  </div>
-                  <div className="text-right">
-                    <div className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-white/50">
-                      Format
-                    </div>
-                    <div className="text-xs font-bold text-emerald-300 mt-1">
-                      100% {activeSlide.item.workMode}
-                    </div>
-                  </div>
-                </div>
-
-                {activeSlide.item.description && (
-                  <p className="text-[12.5px] text-white/75 leading-relaxed line-clamp-3 mb-4">
-                    {activeSlide.item.description}
-                  </p>
-                )}
-
-                {activeSlide.item.skills.length > 0 && (
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {activeSlide.item.skills.map((sk) => (
-                      <span
-                        key={sk}
-                        className="text-[10px] font-semibold px-2.5 py-1 rounded-full bg-white/[0.06] border border-white/10 text-white/85"
-                      >
-                        {sk}
-                      </span>
-                    ))}
-                  </div>
-                )}
-
-                <div className="flex items-center justify-between text-[11px] font-bold">
-                  <span className="text-white/55">Pass Skill Exam → Direct Interview</span>
-                  <span className="inline-flex items-center gap-1 text-[#FACC15]">
-                    celorisdesigns.com/job-center <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </motion.section>
-            )}
-
-            {/* SCENE 2: LIVE STUDENT INQUIRY (0/3 CAP) */}
-            {activeSlide?.kind === 'inquiry' && (
-              <motion.section
-                key={`inq-${activeSlide.item.id}`}
-                initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-[28px] bg-[#070B10]/65 backdrop-blur-2xl border border-white/15 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10">
-                  <div
-                    className="h-full bg-gradient-to-r from-emerald-400 via-[#FACC15] to-emerald-400"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-
-                <div className="flex items-center justify-between mb-4">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">
-                    <GraduationCap className="w-4 h-4" />
-                    Teach &amp; Earn · Live Inquiry
-                  </span>
-                  <span
-                    className={`text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                      activeSlide.item.appliedCount >= 2
-                        ? 'bg-[#FACC15] text-[#050608]'
-                        : 'bg-emerald-500/20 text-emerald-300 border border-emerald-400/40'
-                    }`}
-                  >
-                    {activeSlide.item.appliedCount >= 2
-                      ? '1 Spot Left'
-                      : `${3 - activeSlide.item.appliedCount} of 3 Spots Open`}
-                  </span>
-                </div>
-
-                <h2 className="text-[26px] font-extrabold text-white leading-[1.15] tracking-tight">
-                  {activeSlide.item.course}
-                </h2>
-                <p className="text-xs text-white/65 font-medium mt-1.5 mb-4">
-                  Learner: <span className="text-white font-semibold">{activeSlide.item.studentName}</span> ·{' '}
-                  {activeSlide.item.mode} · {activeSlide.item.location}
-                </p>
-
-                <div className="flex items-center justify-between border-y border-white/10 py-3.5 mb-4">
-                  <div>
-                    <div className="text-[9.5px] font-bold uppercase tracking-[0.18em] text-white/50">
-                      Monthly Budget
-                    </div>
-                    <div className="text-2xl font-black text-[#FACC15] mt-0.5">
-                      {activeSlide.item.budget}
-                    </div>
-                  </div>
-                  <div className="w-32">
-                    <div className="flex items-center justify-between text-[10px] font-bold text-white/70 mb-1.5">
-                      <span>Trainer Slots</span>
-                      <span className="text-white">{activeSlide.item.appliedCount}/3</span>
-                    </div>
-                    <div className="flex gap-1.5">
-                      {[0, 1, 2].map((slot) => (
-                        <span
-                          key={slot}
-                          className={`h-1.5 flex-1 rounded-full ${
-                            slot < activeSlide.item.appliedCount
-                              ? activeSlide.item.appliedCount === 2
-                                ? 'bg-[#FACC15]'
-                                : 'bg-emerald-400'
-                              : 'bg-white/15'
-                          }`}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-[13px] text-white/80 leading-relaxed italic mb-5">
-                  “{activeSlide.item.requirement}”
-                </p>
-
-                <div className="flex items-center justify-between text-[11px] font-bold">
-                  <span className="text-white/55">Apply Free · Keep 100% of Fees</span>
-                  <span className="inline-flex items-center gap-1 text-emerald-400">
-                    celorisdesigns.com/teach <ArrowUpRight className="w-3.5 h-3.5" />
-                  </span>
-                </div>
-              </motion.section>
-            )}
-
-            {/* SCENE 3: SUNDAY CREATIVE REEL CONTEST */}
-            {activeSlide?.kind === 'contest' && (
-              <motion.section
-                key="contest"
-                initial={{ opacity: 0, y: 24, filter: 'blur(6px)' }}
-                animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-                exit={{ opacity: 0, y: -18, filter: 'blur(6px)' }}
-                transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-                className="relative rounded-[28px] bg-[#070B10]/65 backdrop-blur-2xl border border-white/15 p-6 shadow-[0_24px_80px_rgba(0,0,0,0.65)] text-center overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10">
-                  <div
-                    className="h-full bg-gradient-to-r from-[#FACC15] to-emerald-400"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-
-                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.22em] text-[#FACC15] mb-3">
-                  <Trophy className="w-3.5 h-3.5" />
-                  Sunday Creative Reel Contest
-                </div>
-
-                <div className="text-5xl font-black tracking-tight text-white">
-                  5,000 <span className="text-[#FACC15]">Cr</span>
-                </div>
-                <p className="text-xs text-white/70 mt-1.5 mb-5">
-                  Weekly Prize Pool · Top 3 Creators Win Every Sunday
-                </p>
-
-                <div className="flex items-center justify-center gap-6 border-y border-white/10 py-3.5 mb-5 text-xs">
-                  <div>
-                    <div className="text-[9.5px] uppercase tracking-widest text-[#FACC15] font-bold">1st</div>
-                    <div className="text-base font-black text-white mt-0.5">3,000 Cr</div>
-                  </div>
-                  <div className="h-7 w-px bg-white/10" />
-                  <div>
-                    <div className="text-[9.5px] uppercase tracking-widest text-white/50 font-bold">2nd</div>
-                    <div className="text-base font-black text-white mt-0.5">1,250 Cr</div>
-                  </div>
-                  <div className="h-7 w-px bg-white/10" />
-                  <div>
-                    <div className="text-[9.5px] uppercase tracking-widest text-white/50 font-bold">3rd</div>
-                    <div className="text-base font-black text-white mt-0.5">750 Cr</div>
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-4 gap-2 font-mono mb-5">
-                  {[
-                    { v: countdown.days, l: 'DAYS' },
-                    { v: countdown.hours, l: 'HRS' },
-                    { v: countdown.mins, l: 'MIN' },
-                    { v: countdown.secs, l: 'SEC' },
-                  ].map((u) => (
-                    <div key={u.l} className="bg-black/45 border border-white/10 rounded-xl py-2.5">
-                      <div className="text-xl font-black text-white leading-none">{u.v}</div>
-                      <div className="text-[9px] text-emerald-400 font-bold tracking-widest mt-1">{u.l}</div>
-                    </div>
-                  ))}
-                </div>
-
-                <div className="text-[11px] font-bold text-emerald-400">
-                  celorisdesigns.com/community/contests
-                </div>
-              </motion.section>
-            )}
-
-            {/* SCENE 4: FULL-BLEED CINEMATIC PROMPT BOX SHOWCASE */}
-            {activeSlide?.kind === 'prompt' && (
-              <motion.section
-                key={`prompt-${activeSlide.item.id}`}
-                initial={{ opacity: 0, y: 28 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -16 }}
-                transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="mt-auto mb-3 rounded-[26px] bg-[#070B10]/70 backdrop-blur-2xl border border-white/15 p-5 shadow-[0_24px_80px_rgba(0,0,0,0.7)] relative overflow-hidden"
-              >
-                <div className="absolute top-0 left-0 right-0 h-[2px] bg-white/10">
-                  <div
-                    className="h-full bg-gradient-to-r from-emerald-400 to-[#FACC15]"
-                    style={{ width: `${progress}%` }}
-                  />
-                </div>
-                <div className="flex items-center justify-between mb-2">
-                  <span className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.2em] text-emerald-300">
-                    <Sparkles className="w-3.5 h-3.5" />
-                    Prompt Box · Free Copy-Paste
-                  </span>
-                  <span className="text-[10px] font-bold text-[#FACC15]">{activeSlide.item.modelTag}</span>
-                </div>
-                <h2 className="text-xl font-extrabold text-white leading-snug mb-1.5">
-                  {activeSlide.item.title}
-                </h2>
-                <p className="text-xs text-white/75 line-clamp-2 leading-relaxed mb-3">
-                  {activeSlide.item.shortSummary}
-                </p>
-                <div className="text-[11px] font-bold text-emerald-400 flex items-center justify-between">
-                  <span className="text-white/55">Full Prompt Available Free</span>
-                  <span>celorisdesigns.com/prompt-box</span>
-                </div>
-              </motion.section>
-            )}
-          </AnimatePresence>
-        </main>
-
-        {/* FOLLOW BONUS PILL + MINIMALIST TICKER (Safely above IG/YT bottom chat!) */}
-        <footer className="relative z-10 px-[6%] pb-[15.5%] flex flex-col gap-2.5">
-          <div className="rounded-2xl bg-black/60 backdrop-blur-2xl border border-[#FACC15]/40 px-4 py-3 flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-[#FACC15] text-[#050608] flex items-center justify-center shrink-0">
-              <Gift className="w-4 h-4" />
-            </div>
-            <div className="min-w-0">
-              <div className="text-[9.5px] font-black uppercase tracking-[0.18em] text-[#FACC15]">
-                Follower Bonus
-              </div>
-              <div className="text-xs font-bold text-white leading-snug">
-                Follow &amp; Comment <span className="text-[#FACC15]">&quot;START&quot;</span> for{' '}
-                <span className="text-emerald-400">100 Free Celoris Credits</span>
-              </div>
-            </div>
+        {/* KINETIC BROADCAST LOWER-THIRD OVERLAY (Anchored seamlessly into the bottom gradient — NO floating dark box!) */}
+        <section className="relative z-10 px-[6%] pb-3">
+          {/* Thin slide progress line */}
+          <div className="h-[2px] w-full bg-white/15 rounded-full overflow-hidden mb-4">
+            <div
+              className="h-full bg-gradient-to-r from-emerald-400 to-[#FACC15]"
+              style={{ width: `${progress}%` }}
+            />
           </div>
 
-          <div className="rounded-full bg-black/55 backdrop-blur-xl border border-white/10 py-1.5 px-3 overflow-hidden flex items-center gap-2.5">
+          <AnimatePresence mode="wait">
+            {/* JOB LOWER-THIRD */}
+            {activeSlide?.kind === 'job' && (
+              <motion.div
+                key={`lt-job-${activeSlide.item.id}`}
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-[0.16em] text-emerald-400 mb-1.5">
+                  <MapPin className="w-3.5 h-3.5" />
+                  {activeSlide.item.location} · 100% {activeSlide.item.workMode}
+                </div>
+                <h2 className="text-[28px] font-black text-white leading-[1.1] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                  {activeSlide.item.title}
+                </h2>
+                <div className="flex items-center justify-between mt-3">
+                  <div className="inline-flex items-center bg-[#FACC15] text-[#050608] font-black text-lg px-3.5 py-1 rounded-lg tracking-tight shadow-lg">
+                    {activeSlide.item.budget}
+                  </div>
+                  <span className="text-xs font-extrabold text-emerald-400">
+                    celorisdesigns.com/job-center
+                  </span>
+                </div>
+              </motion.div>
+            )}
+
+            {/* STUDENT INQUIRY LOWER-THIRD */}
+            {activeSlide?.kind === 'inquiry' && (
+              <motion.div
+                key={`lt-inq-${activeSlide.item.id}`}
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="flex items-center justify-between mb-1.5">
+                  <span className="text-[11px] font-black uppercase tracking-[0.16em] text-emerald-400">
+                    {activeSlide.item.studentName} · {activeSlide.item.mode} ({activeSlide.item.location})
+                  </span>
+                  <span className="text-[10px] font-black uppercase px-2.5 py-0.5 rounded-full bg-[#FACC15] text-[#050608]">
+                    {activeSlide.item.appliedCount}/3 Applied · {3 - activeSlide.item.appliedCount} Left
+                  </span>
+                </div>
+                <h2 className="text-[28px] font-black text-white leading-[1.1] tracking-tight drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                  {activeSlide.item.course}
+                </h2>
+                <div className="flex items-center justify-between mt-3">
+                  <div className="inline-flex items-center bg-emerald-400 text-[#050608] font-black text-lg px-3.5 py-1 rounded-lg tracking-tight shadow-lg">
+                    {activeSlide.item.budget}
+                  </div>
+                  <span className="text-xs font-extrabold text-[#FACC15]">
+                    Apply Free · celorisdesigns.com/teach
+                  </span>
+                </div>
+              </motion.div>
+            )}
+
+            {/* SUNDAY CONTEST LOWER-THIRD */}
+            {activeSlide?.kind === 'contest' && (
+              <motion.div
+                key="lt-contest"
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="text-[11px] font-black uppercase tracking-[0.18em] text-[#FACC15] mb-1">
+                  Weekly AI &amp; Short-Form Creator Battle
+                </div>
+                <h2 className="text-[32px] font-black text-white leading-[1.08] tracking-tight">
+                  Win <span className="text-[#FACC15]">5,000 Credits</span> This Sunday
+                </h2>
+                <div className="flex items-center justify-between mt-3">
+                  <div className="flex items-center gap-2 font-mono text-sm font-black">
+                    <span className="bg-white/10 border border-white/15 px-2 py-1 rounded">{countdown.days}d</span>
+                    <span className="bg-white/10 border border-white/15 px-2 py-1 rounded">{countdown.hours}h</span>
+                    <span className="bg-white/10 border border-white/15 px-2 py-1 rounded">{countdown.mins}m</span>
+                    <span className="bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 px-2 py-1 rounded">{countdown.secs}s</span>
+                  </div>
+                  <span className="text-xs font-extrabold text-emerald-400">
+                    /community/contests
+                  </span>
+                </div>
+              </motion.div>
+            )}
+
+            {/* PROMPT BOX LOWER-THIRD */}
+            {activeSlide?.kind === 'prompt' && (
+              <motion.div
+                key={`lt-prompt-${activeSlide.item.id}`}
+                initial={{ opacity: 0, y: 22 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -14 }}
+                transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <div className="text-[11px] font-black uppercase tracking-[0.16em] text-emerald-400 mb-1">
+                  Copy-Paste This Exact Prompt Free
+                </div>
+                <h2 className="text-[24px] font-black text-white leading-[1.15] tracking-tight line-clamp-2 drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)]">
+                  {activeSlide.item.title}
+                </h2>
+                <div className="flex items-center justify-between mt-2.5">
+                  <span className="text-xs font-bold text-white/75">{activeSlide.item.category}</span>
+                  <span className="text-xs font-extrabold text-[#FACC15]">
+                    celorisdesigns.com/prompt-box
+                  </span>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </section>
+
+        {/* FOLLOW BONUS STRIP + LIVE TICKER (Cleanly above IG/YT bottom chat!) */}
+        <footer className="relative z-10 px-[6%] pb-[15%] flex flex-col gap-2">
+          <div className="rounded-xl bg-[#FACC15] text-[#050608] px-3.5 py-2.5 flex items-center justify-between shadow-lg">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <Gift className="w-5 h-5 shrink-0" />
+              <div className="text-xs font-black tracking-tight truncate">
+                Follow &amp; Comment &quot;START&quot; → 100 Free Credits
+              </div>
+            </div>
+            <span className="text-[10px] font-black uppercase tracking-wider bg-black text-[#FACC15] px-2 py-0.5 rounded-full shrink-0">
+              LIVE PERK
+            </span>
+          </div>
+
+          <div className="rounded-full bg-white/[0.08] backdrop-blur-md border border-white/10 py-1.5 px-3 overflow-hidden flex items-center gap-2">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0 animate-pulse" />
             <div className="overflow-hidden flex-1">
-              <div className="celoris-broadcast-marquee text-[10.5px] font-semibold tracking-wider text-white/85">
+              <div className="celoris-broadcast-marquee text-[10.5px] font-bold tracking-wider text-white/90">
                 <span className="pr-10">{tickerText}</span>
                 <span className="pr-10">{tickerText}</span>
               </div>
