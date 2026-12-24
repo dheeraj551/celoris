@@ -18,7 +18,9 @@ import {
   ChevronRight,
   Info,
   Zap,
-  Volume2
+  Volume2,
+  Copy,
+  Check
 } from 'lucide-react';
 import { ExamDefinition, ExamResult } from '../types';
 import { soundFx } from '../utils/audio';
@@ -71,6 +73,7 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
   // Evaluation & Results
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [finalResult, setFinalResult] = useState<ExamResult | null>(null);
+  const [codeCopied, setCodeCopied] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
   // A submission the server refused for good (attempt closed / time ran out).
   const [fatalError, setFatalError] = useState<string | null>(null);
@@ -964,6 +967,46 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
                   </div>
                 </div>
               )}
+
+              {/* Instant Priority Interview Code Card */}
+              {finalResult.passed && (finalResult.interviewCode || finalResult.badgeEarned?.interviewCode) && (() => {
+                const code = finalResult.interviewCode || finalResult.badgeEarned?.interviewCode || '';
+                return (
+                  <div className="p-4 rounded-2xl bg-[#0B0F14] border-2 border-[#FACC15]/50 shadow-xl space-y-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-[#34D399]">
+                        Instant Interview Code Unlocked
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-[#FACC15]/15 text-[#FACC15] border border-[#FACC15]/30 text-[10px] font-bold">
+                        SENT TO YOUR EMAIL
+                      </span>
+                    </div>
+
+                    <div className="flex items-center justify-between gap-3 bg-[#141A23] border border-white/10 rounded-xl px-4 py-3">
+                      <span className="font-mono text-xl sm:text-2xl font-extrabold tracking-widest text-[#FACC15] select-all">
+                        {code}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => {
+                          navigator.clipboard?.writeText(code);
+                          setCodeCopied(true);
+                          soundFx.playClick();
+                          setTimeout(() => setCodeCopied(false), 2000);
+                        }}
+                        className="px-3.5 py-2 rounded-lg bg-[#FACC15] hover:bg-[#fde047] text-[#0B0F14] font-extrabold text-xs flex items-center gap-1.5 transition-colors shrink-0"
+                      >
+                        {codeCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                        <span>{codeCopied ? 'Copied!' : 'Copy Code'}</span>
+                      </button>
+                    </div>
+
+                    <p className="text-[11.5px] text-[#D1D5DB] leading-relaxed">
+                      Share <strong className="text-white font-mono">{code}</strong> on WhatsApp, email, or in the Celoris Interview Room to claim your priority interview slot.
+                    </p>
+                  </div>
+                );
+              })()}
 
               {finalResult.passed && finalResult.alreadyCertified && (
                 <p className="text-center text-[11px] text-[#A3968C]">

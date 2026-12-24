@@ -10,7 +10,9 @@ import {
   Send,
   Clock,
   Award,
-  Loader2
+  Loader2,
+  Copy,
+  Check
 } from 'lucide-react';
 import { JobListing, UserProfile, UserTierLevel } from '../types';
 import { LEVEL_TIERS } from '../data/mockData';
@@ -39,10 +41,15 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   const [hasAppliedLocally, setHasAppliedLocally] = useState(false);
   const [aiMatchLoading, setAiMatchLoading] = useState(false);
   const [aiMatchAnalysis, setAiMatchAnalysis] = useState<any>(null);
+  const [codeCopied, setCodeCopied] = useState(false);
 
   if (!isOpen || !job) return null;
 
   const isApplied = user.appliedJobIds.includes(job.id) || hasAppliedLocally;
+  const matchingBadgeCode = user.verifiedBadges.find((ub) =>
+    job.requiredBadges.some((rb) => rb.toLowerCase() === ub.badgeTitle.toLowerCase()) && ub.interviewCode
+  )?.interviewCode || user.verifiedBadges.find((ub) => ub.interviewCode)?.interviewCode;
+  const interviewCode = user.appliedInterviewCodes?.[job.id] || matchingBadgeCode;
   
   // Check certification unlock criteria
   const userHasRequiredLevel = user.level >= job.minLevelRequired;
@@ -311,9 +318,27 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
             </button>
 
             {isApplied ? (
-              <div className="px-5 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5">
-                <CheckCircle2 className="w-4 h-4 text-emerald-400" />
-                <span>Application Submitted (+25 XP)</span>
+              <div className="flex flex-wrap items-center gap-2">
+                <div className="px-4 py-2 rounded-xl bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 text-xs font-bold flex items-center gap-1.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                  <span>Applied (+25 XP)</span>
+                </div>
+                {interviewCode && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      navigator.clipboard?.writeText(interviewCode);
+                      setCodeCopied(true);
+                      soundFx.playClick();
+                      setTimeout(() => setCodeCopied(false), 2000);
+                    }}
+                    title="Copy your Interview Code to share on WhatsApp, email, or Celoris Interview Room"
+                    className="px-3.5 py-2 rounded-xl bg-[#FACC15]/15 hover:bg-[#FACC15]/25 text-[#FACC15] border border-[#FACC15]/40 text-xs font-mono font-extrabold flex items-center gap-1.5 transition-colors"
+                  >
+                    <span>Code: {interviewCode}</span>
+                    {codeCopied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
+                  </button>
+                )}
               </div>
             ) : isUnlocked ? (
               <button

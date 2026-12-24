@@ -1,9 +1,11 @@
-import { NextResponse } from 'next/server'
+import { NextResponse, after } from 'next/server'
 import { GoogleGenAI, Type } from '@google/genai'
 import { createRouteClient } from '@/lib/supabase-server'
 import { createSupabaseClientForServer } from '@/lib/supabase-client'
 import { PREBUILT_EXAMS } from '@/components/skillverify/data/mockData'
 import { getEntitlements } from '@/lib/plans'
+import { generateInterviewCode, sendCandidateInterviewCodeEmail } from '@/lib/interview-code'
+import { emailLayout, fieldRows, sendSupportEmail } from '@/lib/support-mail'
 
 // Authoritative, server-side grading + XP/badge issuance for the Job
 // Center's in-app anti-cheat exams (components/skillverify/*).
@@ -207,7 +209,7 @@ export async function POST(request: Request) {
     // Already certified for this exam? Then a retake doesn't pay the XP again.
     const { data: existingBadge } = await supabase
       .from('job_center_badges')
-      .select('id, score')
+      .select('id, score, interview_code, verification_hash')
       .eq('user_id', user.id)
       .eq('badge_title', exam.badgeTitle)
       .maybeSingle()
@@ -247,19 +249,43 @@ export async function POST(request: Request) {
     })
 
     let badgeEarned: any = undefined
-    if (passed && (!existingBadge || finalScore > (existingBadge.score ?? 0))) {
+    let interviewCode: string | undefined = existingBadge?.interview_code || undefined
+
+    if (passed) {
+      if (!interviewCode) {
+        interviewCode = generateInterviewCode()
+      }
+
       let badgeRow: any = null
       let badgeError: any = null
       if (existingBadge) {
-        // Better score on a retake — keep the same badge and verification code.
-        const res = await supabase
-          .from('job_center_badges')
-          .update({ score: finalScore, proctor_score: honorScore, earned_date: new Date().toISOString() })
-          .eq('id', existingBadge.id)
-          .select('*')
-          .single()
-        badgeRow = res.data
-        badgeError = res.error
+        const updatePayload: Record<string, any> = {}
+        if (finalScore > (existingBadge.score ?? 0)) {
+          updatePayload.score = finalScore
+          updatePayload.proctor_score = honorScore
+          updatePayload.earned_date = new Date().toISOString()
+        }
+        if (!existingBadge.interview_code) {
+          updatePayload.interview_code = interviewCode
+        }
+        if (Object.keys(updatePayload).length > 0) {
+          const res = await supabase
+            .from('job_center_badges')
+            .update(updatePayload)
+            .eq('id', existingBadge.id)
+            .select('*')
+            .single()
+          badgeRow = res.data
+          badgeError = res.error
+        } else {
+          const res = await supabase
+            .from('job_center_badges')
+            .select('*')
+            .eq('id', existingBadge.id)
+            .single()
+          badgeRow = res.data
+          badgeError = res.error
+        }
       } else {
         const randomHash = Math.random().toString(36).substring(2, 6).toUpperCase()
         const verificationHash = `SV-2026-${exam.skillName.substring(0, 4).toUpperCase()}-${randomHash}`
@@ -272,6 +298,7 @@ export async function POST(request: Request) {
               skill_name: exam.skillName,
               industry: exam.industry,
               verification_hash: verificationHash,
+              interview_code: interviewCode,
               score: finalScore,
               proctor_score: honorScore,
               badge_color: exam.badgeColor,
@@ -290,18 +317,69 @@ export async function POST(request: Request) {
       }
 
       if (badgeRow) {
+        interviewCode = badgeRow.interview_code || interviewCode
         badgeEarned = {
           id: badgeRow.id,
           badgeTitle: badgeRow.badge_title,
           skillName: badgeRow.skill_name,
           industry: badgeRow.industry,
           verificationHash: badgeRow.verification_hash,
+          interviewCode,
           earnedDate: 'Just now',
           score: badgeRow.score,
           proctorScore: badgeRow.proctor_score,
           badgeColor: badgeRow.badge_color,
         }
       }
+
+      // Send the candidate their instant Interview Code via Brevo + notify support@celorisdesigns.com
+      const issuedCode = interviewCode
+      const issuedHash = badgeRow?.verification_hash || existingBadge?.verification_hash || ''
+      after(async () => {
+        try {
+          const [{ data: u }, { data: p }] = await Promise.all([
+            supabase.from('users').select('full_name, email').eq('id', user.id).maybeSingle(),
+            supabase.from('profiles').select('full_name, name, contact').eq('id', user.id).maybeSingle(),
+          ])
+          const candidateName = u?.full_name || p?.full_name || p?.name || user.user_metadata?.full_name || 'Celoris Candidate'
+          const candidateEmail = u?.email || user.email || ''
+
+          if (candidateEmail && issuedCode) {
+            await sendCandidateInterviewCodeEmail({
+              toEmail: candidateEmail,
+              toName: candidateName,
+              interviewCode: issuedCode,
+              contextTitle: `You Passed: ${exam.badgeTitle}`,
+              contextSubtitle: `Congratulations! Your proctored skill assessment (${exam.title}) is verified and Certified Roles in ${exam.industry} are now unlocked.`,
+              score: finalScore,
+              verificationHash: issuedHash,
+              ctaLabel: 'Apply to Unlocked Roles →',
+            })
+          }
+
+          const rows = fieldRows([
+            ['Interview Code', issuedCode],
+            ['Exam Passed', exam.title],
+            ['Verified Badge', exam.badgeTitle],
+            ['Score / Honor', `${finalScore}% · Honor ${honorScore}%`],
+            ['Verification Hash', issuedHash],
+            ['Candidate', candidateName],
+            ['Email', candidateEmail, { href: candidateEmail ? `mailto:${candidateEmail}` : undefined }],
+            ['Phone', p?.contact],
+          ])
+          await sendSupportEmail({
+            subject: `Exam Passed (${issuedCode}): ${exam.badgeTitle} — ${candidateName}`,
+            html: emailLayout(
+              'Job Center Exam Passed — Interview Code Issued',
+              `${candidateName} passed "${exam.title}" (${finalScore}%) and received instant Interview Code ${issuedCode}.`,
+              rows
+            ),
+            replyTo: candidateEmail,
+          })
+        } catch (mailErr) {
+          console.error('Exam pass interview code email error:', mailErr)
+        }
+      })
     }
 
     // When the next attempt at this exam opens (for the result screen).
@@ -327,6 +405,7 @@ export async function POST(request: Request) {
         honorScore,
         violationsCount: strikes,
         badgeEarned,
+        interviewCode: passed ? interviewCode : undefined,
         xpEarned,
         detailedFeedback: lastScenarioFeedback || undefined,
         nextAttemptAt,

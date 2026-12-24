@@ -179,9 +179,10 @@ export default function App() {
     const supabase = createClient();
 
     (async () => {
-      const [{ data: progressRow }, { data: badgeRows }] = await Promise.all([
+      const [{ data: progressRow }, { data: badgeRows }, { data: appRows }] = await Promise.all([
         supabase.from('job_center_progress').select('*').eq('id', authUser.id).maybeSingle(),
         supabase.from('job_center_badges').select('*').eq('user_id', authUser.id).order('earned_date', { ascending: false }),
+        supabase.from('job_center_applications').select('job_id, interview_code').eq('user_id', authUser.id),
       ]);
 
       if (cancelled) return;
@@ -195,11 +196,21 @@ export default function App() {
         skillName: row.skill_name || '',
         industry: row.industry || '',
         verificationHash: row.verification_hash || '',
+        interviewCode: row.interview_code || undefined,
         earnedDate: row.earned_date ? formatDistanceToNow(new Date(row.earned_date), { addSuffix: true }) : 'recently',
         score: row.score ?? 0,
         proctorScore: row.proctor_score ?? 0,
         badgeColor: row.badge_color || '#10B981',
       }));
+
+      const serverAppliedIds: string[] = [];
+      const serverInterviewCodes: Record<string, string> = {};
+      for (const a of (appRows || []) as any[]) {
+        if (a.job_id) {
+          serverAppliedIds.push(a.job_id);
+          if (a.interview_code) serverInterviewCodes[a.job_id] = a.interview_code;
+        }
+      }
 
       setUser((prev) => ({
         ...prev,
@@ -209,6 +220,8 @@ export default function App() {
         levelTitle: checked.levelTitle,
         nextLevelXP: checked.nextLevelXP,
         verifiedBadges,
+        appliedJobIds: Array.from(new Set([...prev.appliedJobIds, ...serverAppliedIds])),
+        appliedInterviewCodes: { ...(prev.appliedInterviewCodes || {}), ...serverInterviewCodes },
       }));
     })();
 
@@ -441,16 +454,20 @@ export default function App() {
         body: JSON.stringify({ jobId, jobTier: job.tier }),
       });
       const data = await res.json();
-      if (data?.success && typeof data.currentXP === 'number') {
+      if (data?.success) {
         setUser((prev) => {
-          const checked = checkLevelProgression(data.currentXP, prev.level);
+          const nextXP = typeof data.currentXP === 'number' ? data.currentXP : prev.currentXP;
+          const checked = checkLevelProgression(nextXP, prev.level);
           return {
             ...prev,
-            currentXP: data.currentXP,
+            currentXP: nextXP,
             honorScore: typeof data.honorScore === 'number' ? data.honorScore : prev.honorScore,
             level: checked.level,
             levelTitle: checked.levelTitle,
             nextLevelXP: checked.nextLevelXP,
+            appliedInterviewCodes: data.interviewCode
+              ? { ...(prev.appliedInterviewCodes || {}), [jobId]: data.interviewCode }
+              : prev.appliedInterviewCodes,
           };
         });
       }

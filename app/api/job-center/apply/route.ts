@@ -2,6 +2,7 @@ import { NextResponse, after } from 'next/server'
 import { createRouteClient } from '@/lib/supabase-server'
 import { createSupabaseClientForServer } from '@/lib/supabase-client'
 import { emailLayout, fieldRows, sendSupportEmail } from '@/lib/support-mail'
+import { generateInterviewCode, sendCandidateInterviewCodeEmail } from '@/lib/interview-code'
 
 // Records a Job Center application server-side and awards the one-time
 // +25 XP for it.
@@ -26,7 +27,8 @@ async function emailSupportAboutApplication(
   supabase: any,
   user: { id: string; email?: string | null; user_metadata?: Record<string, any> },
   jobId: string,
-  jobTier: 'public' | 'certified'
+  jobTier: 'public' | 'certified',
+  interviewCode: string
 ) {
   const table = jobTier === 'certified' ? 'certified_jobs' : 'public_jobs'
   const [{ data: job }, { data: u }, { data: p }, { data: cp }, { data: progress }, { data: badges }] = await Promise.all([
@@ -44,6 +46,7 @@ async function emailSupportAboutApplication(
   const tierLabel = jobTier === 'certified' ? 'Certified Role' : 'Public Job'
 
   const rows = fieldRows([
+    ['Interview Code', interviewCode],
     ['Job', jobTitle],
     ['Company', job?.company],
     ['Type', tierLabel],
@@ -62,10 +65,21 @@ async function emailSupportAboutApplication(
   ])
 
   await sendSupportEmail({
-    subject: `New Job Center application: ${jobTitle} — ${name}`,
-    html: emailLayout('New Job Center application', `${name} just applied for "${jobTitle}".`, rows),
+    subject: `New Job Center application (${interviewCode}): ${jobTitle} — ${name}`,
+    html: emailLayout('New Job Center application', `${name} just applied for "${jobTitle}" with Interview Code ${interviewCode}.`, rows),
     replyTo: email,
   })
+
+  if (email && interviewCode) {
+    await sendCandidateInterviewCodeEmail({
+      toEmail: email,
+      toName: name,
+      interviewCode,
+      contextTitle: `Application Received: ${jobTitle}`,
+      contextSubtitle: `Your verified application for "${jobTitle}"${job?.company ? ` at ${job.company}` : ''} has been submitted. Use your Interview Code below to claim your interview slot.`,
+      ctaLabel: 'View Job Center →',
+    })
+  }
 }
 
 export async function POST(request: Request) {
@@ -88,18 +102,44 @@ export async function POST(request: Request) {
 
     const supabase = createSupabaseClientForServer()
 
+    // Reuse the candidate's latest badge interview code if they passed an exam, otherwise generate a fresh one
+    const { data: latestBadge } = await supabase
+      .from('job_center_badges')
+      .select('interview_code')
+      .eq('user_id', user.id)
+      .not('interview_code', 'is', null)
+      .order('earned_date', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    let interviewCode = latestBadge?.interview_code || generateInterviewCode()
+
     const { data: inserted, error: insertError } = await supabase
       .from('job_center_applications')
-      .insert({ user_id: user.id, job_id: jobId, job_tier: jobTier, xp_awarded: APPLY_XP })
-      .select('id')
+      .insert({
+        user_id: user.id,
+        job_id: jobId,
+        job_tier: jobTier,
+        xp_awarded: APPLY_XP,
+        interview_code: interviewCode,
+      })
+      .select('id, interview_code')
       .maybeSingle()
 
     // A unique-violation (23505) just means this user already applied to
-    // this job before — expected, not an error, and no XP this time. Any
-    // other error is logged but still shouldn't block the "Applied" state
-    // the user already sees in the UI.
+    // this job before — expected, not an error, and no XP this time.
     const alreadyApplied = !!insertError && (insertError as any).code === '23505'
-    if (insertError && !alreadyApplied) {
+    if (alreadyApplied) {
+      const { data: existingApp } = await supabase
+        .from('job_center_applications')
+        .select('interview_code')
+        .eq('user_id', user.id)
+        .eq('job_id', jobId)
+        .maybeSingle()
+      if (existingApp?.interview_code) {
+        interviewCode = existingApp.interview_code
+      }
+    } else if (insertError) {
       console.error('Job Center apply insert error:', insertError)
     }
 
@@ -107,6 +147,7 @@ export async function POST(request: Request) {
     let honorScore: number | undefined
 
     if (inserted) {
+      interviewCode = inserted.interview_code || interviewCode
       const { data: existingProgress } = await supabase
         .from('job_center_progress')
         .select('current_xp, honor_score')
@@ -124,9 +165,10 @@ export async function POST(request: Request) {
       })
 
       // Only new applications are emailed (re-clicking Apply sends nothing).
+      const codeForMail = interviewCode
       after(async () => {
         try {
-          await emailSupportAboutApplication(supabase, user, jobId, jobTier)
+          await emailSupportAboutApplication(supabase, user, jobId, jobTier, codeForMail)
         } catch (mailError) {
           console.error('Job Center application email failed:', mailError)
         }
@@ -138,6 +180,7 @@ export async function POST(request: Request) {
       xpAwarded: inserted ? APPLY_XP : 0,
       currentXP,
       honorScore,
+      interviewCode,
     })
   } catch (error: any) {
     console.error('Job Center apply error:', error)

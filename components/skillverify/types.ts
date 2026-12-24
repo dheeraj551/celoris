@@ -8,6 +8,7 @@ export interface VerifiedBadge {
   skillName: string;
   industry: string;
   verificationHash: string; // e.g. "SV-2026-REACT-88A9"
+  interviewCode?: string; // e.g. "CEL-INT-8492K"
   earnedDate: string;
   score: number;
   proctorScore: number; // Anti-cheat integrity index (e.g. 98%)
@@ -31,6 +32,7 @@ export interface UserProfile {
   preferredWorkModes: ('Remote' | 'Hybrid' | 'Onsite')[];
   verifiedBadges: VerifiedBadge[];
   appliedJobIds: string[];
+  appliedInterviewCodes?: Record<string, string>;
   savedJobIds: string[];
   examHistory: ExamResult[];
   lastActiveTimestamp: number;
@@ -99,6 +101,7 @@ export interface ExamResult {
   honorScore: number;
   violationsCount: number;
   badgeEarned?: VerifiedBadge;
+  interviewCode?: string;
   xpEarned: number;
   detailedFeedback?: string;
   /** When the next attempt at this exam opens (from the server) */
