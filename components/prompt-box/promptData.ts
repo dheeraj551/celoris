@@ -24,6 +24,34 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'leave-a-blank-tactile-editorial-poster',
+    title: 'Leave a Blank — Tactile Paper Cutout & Morning Light Editorial Poster',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '4:5 · Tactile Editorial Poster',
+    previewImage: '/api/social/media/promptbox_img15.png',
+    shortSummary:
+      'Agency-grade 4:5 physical flat-lay poster featuring a cream-paper schedule calendar laid over a pale lilac quilt, with one square physically cut out to reveal warm ivory stitching crossed by a diagonal shaft of morning light.',
+    featured: true,
+    proTip:
+      'Keep the busy calendar marks explicitly "nonverbal" (abstract pencil strokes & tiny coral marks) so the typography ("LEAVE A BLANK" / "REST BELONGS IN YOUR DAY.") stays razor-clean and instantly legible even at thumbnail size.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `Create one vertical 4:5 English-language poster about making room for rest. Build the artwork as a physical flat lay. Use a large cream-paper calendar laid over a pale lilac quilt, with one square cut out to reveal the fabric underneath.
+
+Photograph directly overhead. Give the calendar a simple, recognizable grid printed in fine graphite lines. Fill several cells with abstract pencil strokes, strike-throughs, and tiny coral marks that suggest a busy schedule. Keep those marks nonverbal. Place the cutout slightly below center. Give it an almost perfect square shape with one soft fiber sticking out along the lower edge.
+
+Through the opening, show a single rounded ridge in the quilt and a short row of delicate ivory stitches. Let the closest edge of the calendar cast a soft shadow inside the square. Use one diagonal patch of morning light to cross the cutout and catch the cream paper grain. Keep the surrounding paper cool enough that the lilac fabric feels especially warm and inviting. Use pale linen, graphite, lilac, and small coral accents.
+
+Place “LEAVE A BLANK” across the upper margin in a large, gently condensed charcoal serif. Give the lines plenty of breathing room near the crowded calendar. Set the second sentence below the grid in a smaller, quietly weighted sans serif.
+
+Render only this exact copy:
+LEAVE A BLANK
+REST BELONGS IN YOUR DAY.
+
+Present the finished poster edge to edge. At thumbnail size, make the one soft square immediately distinguishable from the printed calendar.`,
+  },
+  {
     id: 'midnight-muse-dark-studio-editorial-magazine-template',
     title: 'Midnight Muse — Customizable Luxury Dark Studio Magazine Cover Template',
     category: 'Image Prompts',
