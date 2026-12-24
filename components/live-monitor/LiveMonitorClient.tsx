@@ -177,6 +177,20 @@ export function LiveMonitorClient() {
   const [paused, setPaused] = useState(false)
   const [progress, setProgress] = useState(0)
   const [now, setNow] = useState<Date>(() => new Date())
+  const [scale, setScale] = useState(1)
+
+  // Auto-scale fixed 540x960 logical 9:16 broadcast stage so Chrome preview and OBS 1080x1920 (2x) render 100% identically
+  useEffect(() => {
+    const updateScale = () => {
+      const vw = window.innerWidth
+      const vh = window.innerHeight
+      const next = Math.min(vw / 540, vh / 960)
+      setScale(next > 0 ? next : 1)
+    }
+    updateScale()
+    window.addEventListener('resize', updateScale)
+    return () => window.removeEventListener('resize', updateScale)
+  }, [])
 
   const fetchFeed = useCallback(async () => {
     try {
@@ -274,8 +288,16 @@ export function LiveMonitorClient() {
         }
       `}</style>
 
-      {/* Pure 9:16 Full-Bleed Broadcast Canvas (1080x1920 native in OBS Browser Source) */}
-      <div className="relative h-full aspect-[9/16] max-w-full bg-[#050608] text-white flex flex-col overflow-hidden shadow-[0_0_120px_rgba(0,0,0,0.95)] group">
+      {/* Pure 9:16 Fixed-Coordinate Broadcast Stage (540x960 logical -> scales 2.0x to 1080x1920 in OBS identically) */}
+      <div
+        style={{
+          width: 540,
+          height: 960,
+          transform: `scale(${scale})`,
+          transformOrigin: 'center center',
+        }}
+        className="relative shrink-0 bg-[#050608] text-white flex flex-col overflow-hidden shadow-[0_0_120px_rgba(0,0,0,0.95)] group"
+      >
         {/* FULL-BLEED UNBLURRED LIVING VISUAL STAGE (100% Full-Color, Zero Blur!) */}
         <div className="absolute inset-0 z-0 overflow-hidden bg-[#050608]">
           <AnimatePresence mode="wait">
@@ -309,29 +331,53 @@ export function LiveMonitorClient() {
             )}
 
             {activeSlide?.kind === 'job' && !activeSlide.item.video && (
-              <motion.img
+              <motion.div
                 key={`bg-job-img-${activeSlide.item.id}`}
-                src={activeSlide.item.image}
-                alt={activeSlide.item.title}
-                initial={{ opacity: 0, scale: 1.12 }}
-                animate={{ opacity: 1, scale: 1.0 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 7.5, ease: 'easeOut' }}
-                className="w-full h-full object-cover object-top"
-              />
+                transition={{ duration: 0.6 }}
+                className="relative w-full h-full flex items-center justify-center"
+              >
+                <img
+                  src={activeSlide.item.image}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-45 scale-110"
+                />
+                <motion.img
+                  src={activeSlide.item.image}
+                  alt={activeSlide.item.title}
+                  initial={{ scale: 1.05 }}
+                  animate={{ scale: 1.0 }}
+                  transition={{ duration: 7.5, ease: 'easeOut' }}
+                  className="relative w-full h-full object-contain object-top pb-44"
+                />
+              </motion.div>
             )}
 
             {activeSlide?.kind === 'inquiry' && (
-              <motion.img
+              <motion.div
                 key={`bg-inq-img-${activeSlide.item.id}`}
-                src={activeSlide.item.image}
-                alt={activeSlide.item.course}
-                initial={{ opacity: 0, scale: 1.14 }}
-                animate={{ opacity: 1, scale: 1.02 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 7.5, ease: 'easeOut' }}
-                className="w-full h-full object-cover object-center"
-              />
+                transition={{ duration: 0.6 }}
+                className="relative w-full h-full flex items-center justify-center"
+              >
+                <img
+                  src={activeSlide.item.image}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-45 scale-110"
+                />
+                <motion.img
+                  src={activeSlide.item.image}
+                  alt={activeSlide.item.course}
+                  initial={{ scale: 1.06 }}
+                  animate={{ scale: 1.0 }}
+                  transition={{ duration: 7.5, ease: 'easeOut' }}
+                  className="relative w-full object-contain px-3 -mt-28"
+                />
+              </motion.div>
             )}
 
             {activeSlide?.kind === 'prompt' && activeSlide.item.videoUrl && (
@@ -351,16 +397,28 @@ export function LiveMonitorClient() {
             )}
 
             {activeSlide?.kind === 'prompt' && !activeSlide.item.videoUrl && (
-              <motion.img
+              <motion.div
                 key={`bg-prompt-img-${activeSlide.item.id}`}
-                src={activeSlide.item.previewImage}
-                alt={activeSlide.item.title}
-                initial={{ opacity: 0, scale: 1.1 }}
-                animate={{ opacity: 1, scale: 1 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
-                transition={{ duration: 7.5, ease: 'easeOut' }}
-                className="w-full h-full object-cover object-top"
-              />
+                transition={{ duration: 0.6 }}
+                className="relative w-full h-full flex items-center justify-center"
+              >
+                <img
+                  src={activeSlide.item.previewImage}
+                  alt=""
+                  className="absolute inset-0 w-full h-full object-cover blur-2xl opacity-50 scale-110"
+                />
+                <motion.img
+                  src={activeSlide.item.previewImage}
+                  alt={activeSlide.item.title}
+                  initial={{ scale: 1.05 }}
+                  animate={{ scale: 1 }}
+                  transition={{ duration: 7.5, ease: 'easeOut' }}
+                  className="relative w-full h-full object-contain object-top pt-16 pb-48"
+                />
+              </motion.div>
             )}
           </AnimatePresence>
 
