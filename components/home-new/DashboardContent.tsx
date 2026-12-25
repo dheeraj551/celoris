@@ -30,6 +30,7 @@ import { CommandDock } from './CommandDock';
 import { SocialProofCounters } from './SocialProofCounters';
 import { LazyLoopVideo, SHOWCASE_MEDIA, TrainerReelButton } from './ShowcaseMedia';
 import { HeroPromptReveal } from './HeroPromptReveal';
+import { LiveClassroomsBento } from './LiveClassroomsBento';
 
 // Cosmic fireworks with violet, purple, and celestial neon tones that burst around the hero heading.
 const FIREWORKS: { left: string; top: string; colors: string[]; delay: number; size?: number }[] = [
@@ -431,85 +432,10 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                     {/* BENTO CARD 2: Live Classrooms (5 cols) */}
                     <BentoCard
                         className="lg:col-span-5 min-h-[420px]"
-                        glowColor="rgba(168, 85, 247, 0.14)"
-                        borderGlow="rgba(168, 85, 247, 0.35)"
+                        glowColor="rgba(16, 185, 129, 0.08)"
+                        borderGlow="rgba(243, 239, 230, 0.25)"
                     >
-                        <div>
-                            {/* Card Top Meta */}
-                            <div className="flex items-center justify-between mb-4">
-                                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-300 text-[11px] font-medium font-mono">
-                                    <GraduationCap className="w-3.5 h-3.5 text-purple-400" />
-                                    Live Classrooms
-                                </div>
-                                <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-[10px] font-medium font-mono">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                    Interactive Batches
-                                </div>
-                            </div>
-
-                            {/* Headline */}
-                            <h3 className="text-2xl sm:text-3xl font-black text-white tracking-tight mb-2">
-                                Learn Live. <span className="bg-gradient-to-r from-purple-400 via-teal-300 to-emerald-400 bg-clip-text text-transparent">Collaborate.</span>
-                            </h3>
-                            <p className="text-neutral-400 text-xs sm:text-sm leading-relaxed mb-5">
-                                Interactive 3D virtual lecture halls, collaborative whiteboard studios, and small cohorts led by verified mentors.
-                            </p>
-
-                            {/* Classroom preview loop (muted, from Cloudflare R2) */}
-                            <div className="relative rounded-2xl overflow-hidden border border-white/[0.1] bg-black/60 aspect-[16/7] mb-4">
-                                <LazyLoopVideo
-                                    src={`${SHOWCASE_MEDIA}classroom-live-loop.mp4`}
-                                    poster={`${SHOWCASE_MEDIA}classroom-live-loop.jpg`}
-                                    className="absolute inset-0 w-full h-full object-cover"
-                                    style={{ objectPosition: '60% 35%' }}
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none" />
-                                <span className="absolute bottom-2 left-3 inline-flex items-center gap-1.5 text-[10px] font-semibold text-white drop-shadow">
-                                    <span className="w-1.5 h-1.5 rounded-full bg-purple-400 animate-pulse" />
-                                    Classroom preview
-                                </span>
-                            </div>
-
-                            {/* Interactive Audio Waveform Card */}
-                            <div className="p-4 rounded-2xl bg-white/[0.03] border border-white/[0.08] mb-5 flex items-center justify-between backdrop-blur-xl">
-                                <div className="flex items-center gap-3">
-                                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-purple-500/20 to-indigo-500/20 border border-purple-500/30 flex items-center justify-center">
-                                        <GraduationCap className="w-5 h-5 text-purple-400" />
-                                    </div>
-                                    <div>
-                                        <p className="text-xs font-bold text-white">3D Aula &amp; Whiteboard Studios</p>
-                                        <p className="text-[10px] text-neutral-400">Live Voice, Screen Share &amp; Digital Lectern</p>
-                                    </div>
-                                </div>
-                                {/* Animated Equalizer Bars */}
-                                <div className="flex items-center gap-1 h-6">
-                                    {[16, 24, 12, 28, 20, 10, 24, 14].map((h, i) => (
-                                        <motion.div
-                                            key={i}
-                                            animate={{ height: [4, h, 6, h * 0.8, 4] }}
-                                            transition={{
-                                                duration: 1.2 + (i % 3) * 0.2,
-                                                repeat: Infinity,
-                                                ease: "easeInOut",
-                                                delay: i * 0.1,
-                                            }}
-                                            className="w-1 rounded-full bg-gradient-to-t from-purple-500 to-emerald-400"
-                                        />
-                                    ))}
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Card Footer CTAs */}
-                        <div className="pt-5 border-t border-white/5">
-                            <Link
-                                href="/classrooms"
-                                className="w-full inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-full bg-gradient-to-r from-purple-600/30 via-indigo-600/30 to-emerald-600/30 hover:from-purple-600/50 hover:to-emerald-600/50 text-purple-100 hover:text-white border border-purple-400/40 hover:border-emerald-300/60 font-medium text-xs sm:text-sm transition-all shadow-[0_0_25px_rgba(168,85,247,0.25)] hover:scale-[1.02] active:scale-97 cursor-pointer"
-                            >
-                                <GraduationCap className="w-4 h-4 text-purple-300" />
-                                Enter Classrooms
-                            </Link>
-                        </div>
+                        <LiveClassroomsBento />
                     </BentoCard>
 
                     {/* BENTO CARD 3: Job Center & Verified Gigs (6 cols) */}
