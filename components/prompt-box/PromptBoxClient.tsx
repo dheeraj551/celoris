@@ -24,6 +24,7 @@ import {
   Play,
 } from 'lucide-react';
 import { PROMPT_ITEMS, PromptCategory, PromptItem } from './promptData';
+import { FrostPixelBarOverlay } from '@/components/ui/FrostPixelBarOverlay';
 
 const ALL_CATEGORIES: PromptCategory[] = [
   'All',
@@ -243,15 +244,16 @@ export default function PromptBoxClient() {
           {/* Right Controls: Search Toggle + Seedance Verified Pill */}
           <div className="flex items-center gap-2 self-end md:self-auto">
             {showSearch ? (
-              <div className="flex items-center bg-white/[0.07] border border-white/15 rounded-full px-3 py-1.5 w-60 sm:w-64">
-                <Search className="w-3.5 h-3.5 text-neutral-400 mr-2 shrink-0" />
+              <div className="relative flex items-center bg-[#080f18]/90 border border-sky-200/30 rounded-full px-3 py-1.5 w-60 sm:w-64 overflow-hidden shadow-[0_0_20px_rgba(125,211,252,0.12)]">
+                <FrostPixelBarOverlay dimmed={searchQuery.length > 0} characterCount={2} density="compact" />
+                <Search className="relative z-10 w-3.5 h-3.5 text-sky-200/80 mr-2 shrink-0" />
                 <input
                   type="text"
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search prompts..."
-                  className="bg-transparent text-xs text-white placeholder:text-neutral-500 focus:outline-none w-full"
+                  className="relative z-10 bg-transparent text-xs text-white placeholder:text-sky-100/55 focus:outline-none w-full"
                 />
                 <button
                   type="button"
@@ -259,7 +261,7 @@ export default function PromptBoxClient() {
                     setSearchQuery('');
                     setShowSearch(false);
                   }}
-                  className="text-neutral-400 hover:text-white ml-1 cursor-pointer"
+                  className="relative z-10 text-neutral-300 hover:text-white ml-1 cursor-pointer"
                 >
                   <X className="w-3.5 h-3.5" />
                 </button>

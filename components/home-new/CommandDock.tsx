@@ -28,6 +28,7 @@ import {
     type LucideIcon,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { FrostPixelBarOverlay } from "@/components/ui/FrostPixelBarOverlay";
 
 interface DockItem {
     id: string;
@@ -463,20 +464,21 @@ export function CommandDock() {
                 transition={{ duration: 0.6, delay: 0.15, ease: "easeOut" }}
                 className="relative z-20 my-6 sm:my-8 flex justify-center items-center px-2"
             >
-                {/* Ambient dynamic glow behind the dynamic island dock */}
-                <div className="absolute -inset-1 -z-10 bg-gradient-to-r from-purple-500/15 via-cyan-500/15 to-blue-500/15 rounded-full blur-2xl opacity-60 pointer-events-none" />
+                {/* Ambient icy arctic glow behind the dock */}
+                <div className="absolute -inset-1 -z-10 bg-gradient-to-r from-sky-400/20 via-cyan-300/15 to-emerald-400/15 rounded-full blur-2xl opacity-70 pointer-events-none" />
 
-                {/* IPHONE 18 DYNAMIC ISLAND NANO-GLASS CAPSULE */}
+                {/* FROSTED ARCTIC PIXEL-ART COMMAND DOCK CAPSULE */}
                 <div
                     className={cn(
-                        "relative flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 sm:gap-1.5",
+                        "relative flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 sm:gap-1.5 overflow-hidden",
                         "p-1 sm:p-1.5 rounded-full",
-                        "bg-[#08090d]/80 backdrop-blur-3xl",
-                        "border border-white/[0.12]",
-                        "shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_0_1px_rgba(255,255,255,0.06),inset_0_1px_1px_rgba(255,255,255,0.2)]",
+                        "bg-[#080d14]/85 backdrop-blur-3xl",
+                        "border border-sky-200/25",
+                        "shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_24px_rgba(125,211,252,0.12),inset_0_1px_1px_rgba(224,242,254,0.35)]",
                         "transition-all duration-300 select-none"
                     )}
                 >
+                    <FrostPixelBarOverlay characterCount={5} density="compact" />
                     {/* DOCK ITEMS (SLEEK IPHONE 18 CAPACITIVE GLASS BUTTONS) */}
                     {DOCK_ITEMS.map((item) => {
                         const Icon = item.icon;
@@ -615,11 +617,12 @@ export function CommandDock() {
                             {/* Ambient dynamic glow behind dialog */}
                             <div className="absolute -inset-2 -z-10 bg-gradient-to-r from-blue-600/15 via-purple-600/15 to-emerald-600/15 rounded-3xl blur-3xl opacity-70 pointer-events-none" />
 
-                            {/* Top Search Input Bar */}
-                            <div className="relative flex items-center gap-3 px-5 py-4 border-b border-white/[0.08] bg-white/[0.02]">
-                                <div className="relative flex items-center justify-center">
-                                    <Search className="w-5 h-5 text-neutral-400 shrink-0" />
-                                    <div className="absolute inset-0 bg-cyan-500/20 blur-md rounded-full pointer-events-none" />
+                            {/* Top Search Input Bar with Frosted Pixel-Art Winter Scene */}
+                            <div className="relative flex items-center gap-3 px-5 py-4 border-b border-sky-200/20 bg-[#080e16]/90 overflow-hidden">
+                                <FrostPixelBarOverlay dimmed={searchQuery.length > 0} characterCount={4} density="normal" />
+                                <div className="relative z-10 flex items-center justify-center">
+                                    <Search className="w-5 h-5 text-sky-200/80 shrink-0" />
+                                    <div className="absolute inset-0 bg-cyan-400/25 blur-md rounded-full pointer-events-none" />
                                 </div>
                                 <input
                                     ref={inputRef}
@@ -631,18 +634,18 @@ export function CommandDock() {
                                     }}
                                     onKeyDown={handlePaletteKeyDown}
                                     placeholder="Type a command or search tools, courses, studios..."
-                                    className="w-full bg-transparent text-white placeholder-neutral-500 text-sm sm:text-base font-normal tracking-tight focus:outline-none focus:ring-0 ring-0 border-0 outline-none"
+                                    className="relative z-10 w-full bg-transparent text-white placeholder-sky-100/55 text-sm sm:text-base font-normal tracking-tight focus:outline-none focus:ring-0 ring-0 border-0 outline-none"
                                 />
                                 {searchQuery && (
                                     <button
                                         type="button"
                                         onClick={() => setSearchQuery("")}
-                                        className="p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
+                                        className="relative z-10 p-1 rounded-lg text-neutral-400 hover:text-white hover:bg-white/10 transition-colors"
                                     >
                                         <X className="w-4 h-4" />
                                     </button>
                                 )}
-                                <kbd className="px-1.5 py-0.5 rounded-md text-[10px] font-mono font-medium text-neutral-400 bg-white/[0.05] border border-white/[0.1] shadow-sm shrink-0 select-none">
+                                <kbd className="relative z-10 px-1.5 py-0.5 rounded-md text-[10px] font-mono font-medium text-sky-100/80 bg-white/[0.08] border border-sky-200/20 shadow-sm shrink-0 select-none">
                                     ESC
                                 </kbd>
                             </div>
