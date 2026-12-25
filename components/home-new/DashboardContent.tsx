@@ -192,7 +192,7 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                                 >
                                     Celoris
                                 </motion.span>
-                                {["AI-Powered", "Image", "&", "Video", "Editing"].map((word, i) => (
+                                {["—", "India's", "AI-Powered", "Creator"].map((word, i) => (
                                     <motion.span
                                         key={i}
                                         variants={{
@@ -209,22 +209,10 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                                         hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
                                         visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: "easeOut" } }
                                     }}
-                                    className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-[#FACC15] mr-[0.24em]"
+                                    className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-[#FACC15]"
                                 >
                                     Cloud Studio
                                 </motion.span>
-                                {["for", "India"].map((word, i) => (
-                                    <motion.span
-                                        key={i}
-                                        variants={{
-                                            hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
-                                            visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: "easeOut" } }
-                                        }}
-                                        className="inline-block mr-[0.24em]"
-                                    >
-                                        {word}
-                                    </motion.span>
-                                ))}
                             </motion.h1>
                         </div>
 
