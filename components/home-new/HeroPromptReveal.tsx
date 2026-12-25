@@ -20,25 +20,25 @@ interface EditorialPlate {
 
 const PLATES: EditorialPlate[] = [
   {
-    id: 'leave-a-blank',
+    id: 'skyline-street-editorial',
     issue: '01',
-    label: 'Leave a Blank',
-    title: 'Leave a Blank',
-    subtitle: 'Physical flat-lay editorial poster on making room for rest.',
-    format: '4:5 PRINT POSTER',
-    image: '/api/social/media/promptbox_img15.png',
+    label: 'Skyline Editorial',
+    title: 'Skyline Perspective',
+    subtitle: 'Extreme low-angle street-fashion editorial in a glass skyscraper plaza.',
+    format: '2:3 STREET EDITORIAL',
+    image: '/api/social/media/promptbox_img16.jpg',
     swatches: [
-      { hex: '#EFECE4', name: 'Cream Paper' },
-      { hex: '#C7B8CC', name: 'Pale Lilac' },
-      { hex: '#D87259', name: 'Coral Ink' },
+      { hex: '#38BDF8', name: 'Sky Glass' },
+      { hex: '#D6C7B2', name: 'Warm Sand' },
+      { hex: '#18181B', name: 'Carbon Frame' },
     ],
     notes: [
-      { label: 'Composition', text: 'Direct overhead flat-lay; cream calendar over stitched quilt with one hand-cut square.' },
-      { label: 'Lighting', text: 'Single diagonal morning light shaft catching paper grain and soft inner shadow.' },
-      { label: 'Typography', text: 'Gently condensed charcoal serif above; quiet sans-serif line below.' },
+      { label: 'Camera', text: 'Extreme low-angle wide lens looking up through glass skyscrapers and open sky.' },
+      { label: 'Foreground', text: 'Oversized forced-perspective sunglasses held toward lens reflecting the skyline.' },
+      { label: 'Styling', text: 'Naturally curly hair, relaxed sand cargo trousers, streetwear sneakers, crisp daylight.' },
     ],
     fullPrompt:
-      'Create one vertical 4:5 English-language poster about making room for rest. Build the artwork as a physical flat lay. Use a large cream-paper calendar laid over a pale lilac quilt, with one square cut out to reveal the fabric underneath.',
+      'Ultra-realistic street-fashion editorial photograph captured from an extreme low-angle perspective in a futuristic urban plaza surrounded by modern glass skyscrapers. A stylish young woman with naturally curly hair crouches confidently near the camera, creating a bold and dynamic composition.',
   },
   {
     id: 'midnight-muse',
