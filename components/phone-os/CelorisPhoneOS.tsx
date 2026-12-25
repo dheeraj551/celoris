@@ -17,9 +17,11 @@ import {
   ArrowRight,
   BookOpen,
   MessagesSquare,
-  MessageSquare
+  MessageSquare,
+  Lock
 } from 'lucide-react';
 import { PhoneView } from './types';
+import { LiveMonitorLockScreen } from './LiveMonitorLockScreen';
 import { SupportView } from './views/SupportView';
 import { WhatsChatView } from './views/WhatsChatView';
 import { JobCenterView } from './views/JobCenterView';
@@ -38,6 +40,7 @@ const PHONE_PEEK = 50;
 
 export function CelorisPhoneOS() {
   const [open, setOpen] = useState(false);
+  const [locked, setLocked] = useState(true);
   const [view, setView] = useState<PhoneView>('support');
   const [isMobile, setIsMobile] = useState(false);
   const [currentTime, setCurrentTime] = useState('10:00');
@@ -69,6 +72,7 @@ export function CelorisPhoneOS() {
     const handleOpenPhone = (e: any) => {
       const targetView = e?.detail?.view || 'support';
       setView(targetView);
+      setLocked(false);
       setOpen(true);
     };
     window.addEventListener('celoris:open-phone', handleOpenPhone);
@@ -107,10 +111,12 @@ export function CelorisPhoneOS() {
   }, [open]);
 
   const handleHomeBarClick = () => {
-    if (view !== 'home') {
+    if (locked) {
+      setLocked(false);
+    } else if (view !== 'home') {
       setView('home');
     } else {
-      setOpen(false);
+      setLocked(true);
     }
   };
 
@@ -291,8 +297,11 @@ export function CelorisPhoneOS() {
               </div>
 
               {/* Mobile Content Screen */}
-              <div className="flex-1 flex flex-col min-h-0 bg-[#F8FAFC]">
+              <div className="flex-1 flex flex-col min-h-0 bg-[#F8FAFC] relative overflow-hidden">
                 {renderCurrentView()}
+                <AnimatePresence>
+                  {locked && <LiveMonitorLockScreen onUnlock={() => setLocked(false)} />}
+                </AnimatePresence>
               </div>
 
               {/* Mobile Home Bar */}
@@ -343,14 +352,31 @@ export function CelorisPhoneOS() {
                 setOpen(true);
               }
             }}
-            className={`pt-2 pl-5 pr-4 pb-1.5 flex items-center justify-between z-30 bg-white/95 backdrop-blur-sm text-slate-800 text-[10px] font-mono select-none transition-colors ${
-              !open ? 'cursor-pointer hover:bg-slate-100/80' : 'border-b border-slate-100'
+            className={`pt-2 pl-5 pr-4 pb-1.5 flex items-center justify-between z-30 backdrop-blur-sm text-[10px] font-mono select-none transition-colors ${
+              locked && open
+                ? 'bg-[#05070A]/95 text-white border-b border-white/10'
+                : !open
+                  ? 'bg-white/95 text-slate-800 cursor-pointer hover:bg-slate-100/80'
+                  : 'bg-white/95 text-slate-800 border-b border-slate-100'
             }`}
             title={!open ? 'Click to open Celoris Phone' : undefined}
           >
-            {/* Clock & Notification Dot */}
+            {/* Clock, Lock Toggle & Notification Dot */}
             <div className="flex items-center gap-1.5">
-              <span className="font-bold tracking-tight text-slate-900">{currentTime}</span>
+              <span className={`font-bold tracking-tight ${locked && open ? 'text-white' : 'text-slate-900'}`}>{currentTime}</span>
+              {!locked && open && (
+                <button
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setLocked(true);
+                  }}
+                  title="Lock to Live Monitor"
+                  className="p-0.5 rounded text-slate-400 hover:text-emerald-600 transition-colors cursor-pointer"
+                >
+                  <Lock className="w-3 h-3" />
+                </button>
+              )}
               {hasUnread && !open && (
                 <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shadow-[0_0_6px_rgba(244,63,94,0.9)] animate-pulse" />
               )}
@@ -379,8 +405,8 @@ export function CelorisPhoneOS() {
 
             {/* 5G, Battery & Chevron */}
             <div className="flex items-center gap-1.5">
-              <span className="text-[9px] font-bold text-slate-700">5G</span>
-              <div className="w-4 h-2 rounded-2xs border border-slate-700/80 p-0.5 flex items-center">
+              <span className={`text-[9px] font-bold ${locked && open ? 'text-slate-300' : 'text-slate-700'}`}>5G</span>
+              <div className={`w-4 h-2 rounded-2xs border p-0.5 flex items-center ${locked && open ? 'border-slate-400/80' : 'border-slate-700/80'}`}>
                 <div className="h-full w-4/5 bg-emerald-500 rounded-3xs" />
               </div>
               {open ? (
@@ -390,7 +416,7 @@ export function CelorisPhoneOS() {
                     e.stopPropagation();
                     setOpen(false);
                   }}
-                  className="p-0.5 text-slate-500 hover:text-slate-900 transition-colors cursor-pointer"
+                  className={`p-0.5 transition-colors cursor-pointer ${locked ? 'text-slate-400 hover:text-white' : 'text-slate-500 hover:text-slate-900'}`}
                   title="Minimize phone"
                 >
                   <ChevronDown className="w-3.5 h-3.5" />
@@ -404,15 +430,22 @@ export function CelorisPhoneOS() {
           {/* Smartphone Screen Canvas */}
           <div className="flex-1 flex flex-col min-h-0 bg-[#F8FAFC] relative overflow-hidden">
             {renderCurrentView()}
+            <AnimatePresence>
+              {locked && <LiveMonitorLockScreen onUnlock={() => setLocked(false)} />}
+            </AnimatePresence>
           </div>
 
           {/* Bottom Apple Home Indicator Bar */}
           <div
             onClick={handleHomeBarClick}
-            className="py-2 flex items-center justify-center bg-white border-t border-slate-100 cursor-pointer group hover:bg-slate-50 transition-colors"
-            title={view === 'home' ? 'Click to slide down phone' : 'Click to return to home screen'}
+            className={`py-2 flex items-center justify-center border-t cursor-pointer group transition-colors ${
+              locked && open
+                ? 'bg-[#05070A] border-white/10 hover:bg-[#0B0F14]'
+                : 'bg-white border-slate-100 hover:bg-slate-50'
+            }`}
+            title={locked ? 'Click or swipe up to unlock Support' : view === 'home' ? 'Click to lock to Live Monitor' : 'Click to return to home screen'}
           >
-            <div className="w-24 h-1 rounded-full bg-slate-300 group-hover:bg-slate-500 transition-colors shadow-2xs" />
+            <div className={`w-24 h-1 rounded-full transition-colors shadow-2xs ${locked && open ? 'bg-white/40 group-hover:bg-white/70' : 'bg-slate-300 group-hover:bg-slate-500'}`} />
           </div>
         </motion.div>
       )}
