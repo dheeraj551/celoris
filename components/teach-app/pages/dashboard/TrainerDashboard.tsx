@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from 'react';
 import { Link, NavLink, Outlet, useLocation, Navigate } from 'react-router-dom';
-import { BookOpen, Calendar, MessageSquare, Mail, LogOut, LayoutDashboard, User as UserIcon, Radio, Send, Volume2, VolumeX, Award, ShieldAlert, Lock, ArrowRight, GraduationCap, Briefcase, Loader2 } from 'lucide-react';
+import { BookOpen, Calendar, MessageSquare, Mail, LogOut, LayoutDashboard, User as UserIcon, Radio, Send, Volume2, VolumeX, Award, ShieldAlert, Lock, ArrowRight, GraduationCap, Briefcase, Loader2, ExternalLink, Eye, EyeOff } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { createClient } from '@/lib/supabase-client';
 import { TrainerAvatar } from '../../TrainerAvatar';
@@ -138,6 +138,7 @@ export function TrainerDashboard() {
   const { user, profile, loading, signOut } = useAuth();
   const [isLive, setIsLive] = useState(false);
   const [boothTitle, setBoothTitle] = useState('');
+  const [showLiveMonitor, setShowLiveMonitor] = useState(true);
 
   // Sync profile title to boothTitle state when profile loads
   useEffect(() => {
@@ -309,6 +310,61 @@ export function TrainerDashboard() {
               </NavLink>
             ))}
           </nav>
+        </div>
+
+        {/* Embedded 9:16 Celoris Live Monitor */}
+        <div className="px-3.5 pb-4">
+          <div className="rounded-2xl bg-[#05070A] border border-gray-200/80 shadow-md overflow-hidden">
+            <div className="px-3 py-2 bg-[#0B0F14] border-b border-white/10 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 min-w-0">
+                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
+                <span className="text-[10px] font-extrabold uppercase tracking-wider text-white truncate">
+                  Live Monitor
+                </span>
+              </div>
+              <div className="flex items-center gap-1 shrink-0">
+                <a
+                  href="/live-monitor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="Open Live Monitor full screen"
+                  className="p-1 rounded-md text-gray-400 hover:text-emerald-400 hover:bg-white/10 transition-colors"
+                >
+                  <ExternalLink className="w-3 h-3" />
+                </a>
+                <button
+                  type="button"
+                  onClick={() => setShowLiveMonitor((v) => !v)}
+                  title={showLiveMonitor ? 'Hide Live Monitor' : 'Show Live Monitor'}
+                  className="p-1 rounded-md text-gray-400 hover:text-white hover:bg-white/10 transition-colors"
+                >
+                  {showLiveMonitor ? <EyeOff className="w-3 h-3" /> : <Eye className="w-3 h-3" />}
+                </button>
+              </div>
+            </div>
+
+            {showLiveMonitor && (
+              <a
+                href="/live-monitor"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group relative block w-full aspect-[9/16] bg-[#05070A] overflow-hidden"
+              >
+                <iframe
+                  src="/live-monitor"
+                  title="Celoris Live Monitor"
+                  loading="lazy"
+                  scrolling="no"
+                  className="w-full h-full border-0 pointer-events-none select-none"
+                />
+                <div className="absolute inset-0 bg-black/0 group-hover:bg-black/25 transition-colors flex items-end justify-center p-2.5 opacity-0 group-hover:opacity-100">
+                  <span className="px-2.5 py-1 rounded-full bg-[#0B0F14]/90 border border-emerald-400/40 text-[10px] font-bold text-emerald-300 flex items-center gap-1 shadow-lg">
+                    Open Full Screen <ExternalLink className="w-2.5 h-2.5" />
+                  </span>
+                </div>
+              </a>
+            )}
+          </div>
         </div>
 
         <div className="mt-auto p-4 border-t border-gray-200">
