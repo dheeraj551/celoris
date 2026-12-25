@@ -129,16 +129,24 @@ function buildDigestHtml(opts: {
   segment: string
   issueDate: string
   jobs: Array<{ title: string; location: string; budget: string; description: string }>
-  inquiries: Array<{ name: string; course: string; mode: string; location: string; budget: string; requirement: string }>
+  inquiries: Array<{
+    name: string
+    course: string
+    mode: string
+    location: string
+    budget: string
+    requirement: string
+    applicantsCount?: number
+  }>
 }): string {
   const showJobs = opts.segment === 'job_seeker' || opts.segment === 'both'
   const showInquiries = opts.segment === 'trainer' || opts.segment === 'both'
   const firstName = cleanPersonName(opts.recipientName).split(' ')[0]
   const greeting = firstName ? `Hi ${escapeHtml(firstName)},` : 'Hi there,'
 
-  // Newest entries first so subscribers always see the freshest roles & inquiries at the top
+  // Newest entries first so subscribers always see the freshest roles & live open inquiries at the top
   const latestJobs = [...opts.jobs].reverse().slice(0, 6)
-  const latestInquiries = [...opts.inquiries].reverse().slice(0, 6)
+  const latestInquiries = opts.inquiries.slice(0, 6)
 
   // Pick the highest-budget role among the newest 6 as the Spotlight Gig
   let spotlightIdx = 0
@@ -281,10 +289,23 @@ function buildDigestHtml(opts: {
                         “${escapeHtml(polishCopy(s.requirement))}”
                       </div>
                     </td>
-                    <td align="right" valign="top" width="110" style="white-space:nowrap;">
+                    <td align="right" valign="top" width="132" style="white-space:nowrap;">
                       ${
                         s.budget
-                          ? `<span style="display:inline-block;background:#FFFFFF;border:1px solid #D6D1C4;color:#0D1117;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:6px;">${escapeHtml(s.budget)}</span>`
+                          ? `<div style="display:inline-block;background:#FFFFFF;border:1px solid #D6D1C4;color:#0D1117;font-size:11.5px;font-weight:800;padding:4px 9px;border-radius:6px;">${escapeHtml(s.budget)}</div>`
+                          : ''
+                      }
+                      ${
+                        typeof s.applicantsCount === 'number'
+                          ? `<div style="margin-top:5px;">
+                              <span style="display:inline-block;font-size:10px;font-weight:800;padding:3px 7px;border-radius:99px;${
+                                s.applicantsCount >= 2
+                                  ? 'background:#FEF3C7;color:#B45309;border:1px solid #FDE68A;'
+                                  : 'background:#ECFDF5;color:#047857;border:1px solid #A7F3D0;'
+                              }">
+                                ${s.applicantsCount}/3 Applied${s.applicantsCount === 2 ? ' · 1 Left' : s.applicantsCount === 0 ? ' · New' : ''}
+                              </span>
+                            </div>`
                           : ''
                       }
                     </td>
@@ -664,6 +685,57 @@ export async function GET(req: NextRequest) {
       }
     }
 
+    // 2.5 Fetch live OPEN student inquiries + real 0/3..2/3 applicant counts from Supabase
+    // so closed/full leads are never promoted and 2/3 leads show real urgency ("1 Left").
+    let liveOpenInquiries: Array<{
+      name: string
+      course: string
+      mode: string
+      location: string
+      budget: string
+      requirement: string
+      applicantsCount: number
+    }> = []
+
+    try {
+      const [{ data: liveLeads }, { data: liveApps }] = await Promise.all([
+        admin
+          .from('leads')
+          .select('id, name, course, mode, location, budget, requirement, status, created_at')
+          .eq('source', 'website_learn_page')
+          .eq('status', 'open')
+          .order('created_at', { ascending: false })
+          .limit(60),
+        admin.from('lead_applications').select('lead_id'),
+      ])
+
+      const appCounts = new Map<string, number>()
+      for (const a of liveApps || []) {
+        if (a?.lead_id) {
+          appCounts.set(a.lead_id, (appCounts.get(a.lead_id) || 0) + 1)
+        }
+      }
+
+      liveOpenInquiries = (liveLeads || [])
+        .map((l: any) => ({
+          name: cleanPersonName(l.name),
+          course: polishCopy(l.course),
+          mode: cleanText(l.mode) || 'Online',
+          location: normalizeCity(l.location) || 'Remote',
+          budget: cleanText(l.budget),
+          requirement: polishCopy(l.requirement),
+          applicantsCount: appCounts.get(l.id) || 0,
+        }))
+        .filter((l: any) => l.name && l.course && l.applicantsCount < 3)
+    } catch (liveErr) {
+      console.error('[daily-sheet-sync] live open inquiries lookup failed:', liveErr)
+    }
+
+    const digestInquiries =
+      liveOpenInquiries.length > 0
+        ? liveOpenInquiries
+        : [...inquiriesToSync].reverse().map((s) => ({ ...s, applicantsCount: 0 }))
+
     // 3. Send Daily Brevo Newsletter (up to 300/day, or single preview when ?testEmail= is provided)
     const brevoApiKey = process.env.BREVO_API_KEY?.trim()
     const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || 'support@celorisdesigns.com'
@@ -675,7 +747,7 @@ export async function GET(req: NextRequest) {
       ? [{ email: testEmail, name: testName, segment: 'both', active: true }]
       : contacts
 
-    if (!dryRun && !skipEmail && brevoApiKey && (jobsToSync.length > 0 || inquiriesToSync.length > 0)) {
+    if (!dryRun && !skipEmail && brevoApiKey && (jobsToSync.length > 0 || digestInquiries.length > 0)) {
       const todayLabel = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' })
       const issueDate = new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })
       for (const c of recipients) {
@@ -685,7 +757,7 @@ export async function GET(req: NextRequest) {
             segment: c.segment,
             issueDate,
             jobs: jobsToSync,
-            inquiries: inquiriesToSync,
+            inquiries: digestInquiries,
           })
           await sendBrevoEmail({
             apiKey: brevoApiKey,
@@ -693,7 +765,7 @@ export async function GET(req: NextRequest) {
             senderName,
             toEmail: c.email,
             toName: cleanPersonName(c.name) || c.email,
-            subject: `${testEmail ? '[TEST] ' : ''}Celoris Daily Brief (${todayLabel}): ${jobsToSync.length} Verified Roles & ${inquiriesToSync.length} Student Leads`,
+            subject: `${testEmail ? '[TEST] ' : ''}Celoris Daily Brief (${todayLabel}): ${jobsToSync.length} Verified Roles & ${digestInquiries.length} Open Student Leads`,
             htmlContent,
           })
           emailsSent += 1
