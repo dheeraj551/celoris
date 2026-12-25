@@ -29,6 +29,7 @@ import { SpotlightCard } from '@/components/ui/spotlight-card';
 import { CommandDock } from './CommandDock';
 import { SocialProofCounters } from './SocialProofCounters';
 import { LazyLoopVideo, SHOWCASE_MEDIA, TrainerReelButton } from './ShowcaseMedia';
+import { HeroPromptReveal } from './HeroPromptReveal';
 
 // Cosmic fireworks with violet, purple, and celestial neon tones that burst around the hero heading.
 const FIREWORKS: { left: string; top: string; colors: string[]; delay: number; size?: number }[] = [
@@ -145,35 +146,34 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
     return (
         <div className="py-12 sm:py-16 px-4 sm:px-8 max-w-6xl mx-auto overflow-x-clip sm:overflow-visible">
             {/* Asymmetric Editorial Hero Section */}
-            <div className="pt-4 sm:pt-10 pb-8 sm:pb-14 relative">
-                {/* Subtle Ambient Backlight - concentrated on typography side for max contrast */}
-                <div className="absolute -top-10 left-0 w-[550px] max-w-[90vw] h-[360px] bg-gradient-to-br from-purple-600/15 via-emerald-500/10 to-transparent rounded-full blur-[130px] pointer-events-none" />
+            <div className="pt-4 sm:pt-8 pb-8 sm:pb-12 relative">
+                {/* Subtle Dark-Studio Emerald Backlight */}
+                <div className="absolute -top-10 left-0 w-[550px] max-w-[90vw] h-[360px] bg-gradient-to-br from-emerald-500/12 via-teal-500/8 to-transparent rounded-full blur-[130px] pointer-events-none" />
 
                 {/* Oversized Brand Watermark in Background */}
                 <div className="absolute -top-4 sm:-top-8 left-4 sm:left-8 text-[16vw] sm:text-[12vw] md:text-[110px] font-black uppercase tracking-tighter text-white/[0.02] select-none pointer-events-none whitespace-nowrap z-0 font-mono">
                     CELORIS
                 </div>
 
-                {/* Two-Column Asymmetric Grid: Text & CTAs on Left, Open Canvas Stage on Right */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center min-h-[480px] sm:min-h-[540px] relative z-10">
+                {/* Two-Column Hero Grid: Editorial Copy on Left, Interactive Prompt-to-Output Reveal on Right */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center relative z-10">
                     {/* LEFT COLUMN: Editorial Typography, CTAs, and Trust Proof */}
-                    <div className="lg:col-span-7 xl:col-span-7 flex flex-col items-start text-left">
+                    <div className="lg:col-span-6 xl:col-span-6 flex flex-col items-start text-left">
                         {/* Status Badge */}
                         <motion.div
                             initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.5 }}
-                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-white/[0.12] backdrop-blur-xl mb-5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
+                            className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.05] border border-emerald-500/25 backdrop-blur-xl mb-5 shadow-[0_4px_20px_rgba(0,0,0,0.5)]"
                         >
                             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-                            <span className="text-xs font-mono font-medium tracking-wider text-neutral-300 uppercase">
-                                Free Creative Studio for Students · Updated Nov 25, 2026
+                            <span className="text-xs font-mono font-medium tracking-wider text-emerald-200/90 uppercase">
+                                India&apos;s All-in-One AI Creative Studio
                             </span>
                         </motion.div>
 
                         {/* Staggered Heading */}
                         <div className="relative inline-block mb-5">
-                            <HeadingFireworks />
                             <motion.h1
                                 initial="hidden"
                                 animate="visible"
@@ -181,14 +181,14 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                                     hidden: {},
                                     visible: { transition: { staggerChildren: 0.04, delayChildren: 0.1 } }
                                 }}
-                                className="text-3xl sm:text-5xl xl:text-6xl font-semibold tracking-tight text-white leading-[1.12]"
+                                className="text-3xl sm:text-5xl xl:text-[54px] font-semibold tracking-tight text-white leading-[1.1]"
                             >
                                 <motion.span
                                     variants={{
                                         hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
                                         visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: "easeOut" } }
                                     }}
-                                    className="inline-block home-shimmer-text drop-shadow-[0_0_25px_rgba(168,85,247,0.35)] text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-purple-400 mr-[0.24em]"
+                                    className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-emerald-400 mr-[0.24em]"
                                 >
                                     Celoris
                                 </motion.span>
@@ -209,7 +209,7 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                                         hidden: { opacity: 0, y: 20, filter: "blur(6px)" },
                                         visible: { opacity: 1, y: 0, filter: "blur(0px)", transition: { duration: 0.5, ease: "easeOut" } }
                                     }}
-                                    className="inline-block home-shimmer-text drop-shadow-[0_0_25px_rgba(168,85,247,0.35)] text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-purple-400 mr-[0.24em]"
+                                    className="inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-teal-300 to-[#FACC15] mr-[0.24em]"
                                 >
                                     Cloud Studio
                                 </motion.span>
@@ -243,30 +243,30 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                             initial={{ opacity: 0, y: 16 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ duration: 0.6, delay: 0.3 }}
-                            className="flex flex-wrap items-center gap-3.5 mb-8"
+                            className="flex flex-wrap items-center gap-3 mb-7"
                         >
                             <Link
                                 href="/video-studio"
-                                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-emerald-500 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-black font-bold text-sm sm:text-base shadow-[0_0_28px_rgba(16,185,129,0.4)] hover:shadow-[0_0_36px_rgba(16,185,129,0.6)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-emerald-400 to-teal-400 hover:from-emerald-300 hover:to-teal-300 text-[#05070A] font-bold text-sm sm:text-base shadow-[0_0_28px_rgba(16,185,129,0.4)] hover:shadow-[0_0_36px_rgba(16,185,129,0.6)] transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                             >
                                 <PlayCircle className="w-4 h-4 stroke-[2.5]" />
                                 <span>Launch Studio — Free</span>
                             </Link>
 
                             <Link
-                                href="/learn"
-                                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.15] hover:border-white/[0.25] text-white font-medium text-sm sm:text-base backdrop-blur-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                                href="/job-center"
+                                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/[0.15] hover:border-emerald-400/40 text-white font-medium text-sm sm:text-base backdrop-blur-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                             >
-                                <GraduationCap className="w-4 h-4 text-emerald-400" />
-                                <span>Explore Academy</span>
+                                <Briefcase className="w-4 h-4 text-emerald-400" />
+                                <span>Explore Job Center</span>
                             </Link>
 
                             <Link
                                 href="/pricing"
-                                className="inline-flex items-center gap-2.5 px-5 py-3.5 rounded-full bg-gradient-to-r from-purple-500/20 to-pink-500/20 hover:from-purple-500/30 hover:to-pink-500/30 border border-purple-400/30 hover:border-purple-300/50 text-purple-200 hover:text-white font-medium text-sm sm:text-base backdrop-blur-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                                className="inline-flex items-center gap-2 px-4 py-3.5 rounded-full bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.10] hover:border-[#FACC15]/40 text-neutral-200 hover:text-white font-medium text-sm backdrop-blur-xl transition-all hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
                             >
-                                <IndianRupee className="w-4 h-4 text-purple-400" />
-                                <span>View Plans &amp; Pricing</span>
+                                <IndianRupee className="w-4 h-4 text-[#FACC15]" />
+                                <span>Plans &amp; Pricing</span>
                             </Link>
                         </motion.div>
 
@@ -275,39 +275,34 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                             initial={{ opacity: 0 }}
                             animate={{ opacity: 1 }}
                             transition={{ duration: 0.6, delay: 0.4 }}
-                            className="flex flex-wrap items-center gap-4 sm:gap-6 pt-4 border-t border-white/[0.08] text-xs font-medium text-neutral-400"
+                            className="flex flex-wrap items-center gap-4 sm:gap-5 pt-4 border-t border-white/[0.08] text-xs font-medium text-neutral-400"
                         >
-                            <Link href="/pricing" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
-                                <span className="text-emerald-400 font-bold">Free Tier</span>
-                                <span className="text-[10px] text-neutral-400">(Plans →)</span>
+                            <Link href="/teach" className="flex items-center gap-1.5 hover:opacity-80 transition-opacity">
+                                <span className="text-[#FACC15] font-bold">0% Commission</span>
+                                <span>Teaching</span>
                             </Link>
                             <div className="w-1 h-1 rounded-full bg-white/20" />
-                            <div className="flex items-center gap-2">
+                            <div className="flex items-center gap-1.5">
                                 <span className="text-white font-bold">20+</span>
-                                <span>AI Video &amp; Image Models</span>
+                                <span>AI Models</span>
                             </div>
                             <div className="w-1 h-1 rounded-full bg-white/20" />
-                            <div className="flex items-center gap-2">
-                                <span className="text-purple-400 font-bold">50K+</span>
-                                <span>Satisfied Customers</span>
+                            <div className="flex items-center gap-1.5">
+                                <span className="text-emerald-400 font-bold">50K+</span>
+                                <span>Creators</span>
                             </div>
                         </motion.div>
                     </div>
 
-                    {/* RIGHT COLUMN: Clear, Unobstructed Canvas Stage */}
-                    {/* Intentionally left open and pristine so the background model's face, gaze, and eye animation take center stage! */}
-                    <div className="lg:col-span-5 xl:col-span-5 relative min-h-[300px] lg:min-h-[500px] flex flex-col justify-end items-end pointer-events-none">
-                        <motion.div
-                            initial={{ opacity: 0, scale: 0.9 }}
-                            animate={{ opacity: 1, scale: 1 }}
-                            transition={{ duration: 0.8, delay: 0.5 }}
-                            className="pointer-events-auto hidden sm:inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-black/40 hover:bg-black/65 backdrop-blur-2xl border border-white/[0.12] text-white/90 text-xs font-mono shadow-2xl transition-all"
-                        >
-                            <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shadow-[0_0_8px_rgba(34,211,238,0.9)]" />
-                            <span className="text-neutral-300">Scroll to Explore Video Stream</span>
-                            <span className="text-cyan-400 font-bold">↓</span>
-                        </motion.div>
-                    </div>
+                    {/* RIGHT COLUMN: Interactive Prompt -> 8K Output Split-Screen Reveal */}
+                    <motion.div
+                        initial={{ opacity: 0, y: 18 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.15 }}
+                        className="lg:col-span-6 xl:col-span-6 relative"
+                    >
+                        <HeroPromptReveal />
+                    </motion.div>
                 </div>
 
                 {/* Floating Quick-Launch "Command Dock" (Raycast / macOS Style) */}

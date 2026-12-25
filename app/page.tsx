@@ -183,7 +183,7 @@ export default async function HomePage() {
   }
 
   return (
-    <DashboardShell showVideoBackground>
+    <DashboardShell>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(homeWebPageSchema) }}
