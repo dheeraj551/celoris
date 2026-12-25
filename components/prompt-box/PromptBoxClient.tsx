@@ -253,7 +253,7 @@ export default function PromptBoxClient() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search prompts..."
-                  className="relative z-10 bg-transparent text-xs text-white placeholder:text-sky-100/55 focus:outline-none w-full"
+                  className="relative z-10 bg-transparent text-xs text-white placeholder:text-sky-100/55 w-full border-0 !outline-none !ring-0 !ring-offset-0 !shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus:!shadow-none focus-visible:!outline-none focus-visible:!ring-0"
                 />
                 <button
                   type="button"

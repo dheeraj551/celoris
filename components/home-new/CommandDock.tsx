@@ -634,7 +634,7 @@ export function CommandDock() {
                                     }}
                                     onKeyDown={handlePaletteKeyDown}
                                     placeholder="Type a command or search tools, courses, studios..."
-                                    className="relative z-10 w-full bg-transparent text-white placeholder-sky-100/55 text-sm sm:text-base font-normal tracking-tight focus:outline-none focus:ring-0 ring-0 border-0 outline-none"
+                                    className="relative z-10 w-full bg-transparent text-white placeholder-sky-100/55 text-sm sm:text-base font-normal tracking-tight border-0 !outline-none !ring-0 !ring-offset-0 !shadow-none focus:!outline-none focus:!ring-0 focus:!ring-offset-0 focus:!shadow-none focus-visible:!outline-none focus-visible:!ring-0"
                                 />
                                 {searchQuery && (
                                     <button
