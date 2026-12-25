@@ -3,6 +3,28 @@ import { createClient } from '@supabase/supabase-js';
 import nodemailer from 'nodemailer';
 import { maskContactInfo } from '@/lib/contact-shield';
 
+function hasRealLetters(val: string, minLetters = 2): boolean {
+  const letters = val.replace(/[^a-zA-Z]/g, '');
+  return letters.length >= minLetters;
+}
+
+function isValidPhone(raw: string): boolean {
+  const digits = raw.replace(/\D/g, '');
+  // Reject obvious repeated-digit or sequential junk
+  if (/^(\d)\1{7,}$/.test(digits)) return false;
+  if ('01234567890123456789'.includes(digits) || '98765432109876543210'.includes(digits)) return false;
+  // Valid 10-digit Indian mobile (6-9xxxxxxxxx) or +91 10-digit Indian mobile
+  if (/^[6-9]\d{9}$/.test(digits)) return true;
+  if (/^91[6-9]\d{9}$/.test(digits)) return true;
+  // Valid international number explicitly prefixed with '+' (10-15 digits)
+  if (raw.trim().startsWith('+') && digits.length >= 10 && digits.length <= 15) return true;
+  return false;
+}
+
+function isValidEmail(raw: string): boolean {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(raw.trim());
+}
+
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
@@ -19,9 +41,27 @@ export async function POST(request: NextRequest) {
       source,
     } = body;
 
-    if (!name || (!phone && !email && !contact)) {
+    const cleanName = (name || '').toString().trim();
+    const cleanCourse = (course || 'General Inquiry').toString().trim();
+    const rawRequirement = (requirement || '').toString().trim();
+
+    if (!cleanName || (!phone && !email && !contact)) {
       return NextResponse.json(
         { error: 'Name and contact information are required' },
+        { status: 400 }
+      );
+    }
+
+    if (!hasRealLetters(cleanName, 2) || cleanName.length > 100) {
+      return NextResponse.json(
+        { error: 'Please enter a valid full name.' },
+        { status: 400 }
+      );
+    }
+
+    if (!hasRealLetters(cleanCourse, 3) || cleanCourse.length > 150) {
+      return NextResponse.json(
+        { error: 'Please enter a valid course or subject name.' },
         { status: 400 }
       );
     }
@@ -43,6 +83,36 @@ export async function POST(request: NextRequest) {
       } else if (!rawContact.includes('@')) {
         parsedPhone = rawContact;
       }
+    }
+
+    // Validate contact information (must have a valid phone OR valid email)
+    const phoneOk = parsedPhone ? isValidPhone(parsedPhone) : false;
+    const emailOk = parsedEmail ? isValidEmail(parsedEmail) : false;
+    if (!phoneOk && !emailOk) {
+      return NextResponse.json(
+        { error: 'Please provide a valid 10-digit Indian mobile number (starting with 6–9) or a valid email address.' },
+        { status: 400 }
+      );
+    }
+    if (parsedPhone && !phoneOk) {
+      return NextResponse.json(
+        { error: 'Please enter a valid 10-digit mobile number (or include country code with +).' },
+        { status: 400 }
+      );
+    }
+    if (parsedEmail && !emailOk) {
+      return NextResponse.json(
+        { error: 'Please enter a valid email address.' },
+        { status: 400 }
+      );
+    }
+
+    const shieldedRequirement = maskContactInfo(rawRequirement);
+    if (rawRequirement && (shieldedRequirement === '[Phone Number Shielded]' || /^\d+$/.test(rawRequirement))) {
+      return NextResponse.json(
+        { error: 'Please describe what you would like to learn instead of entering only numbers.' },
+        { status: 400 }
+      );
     }
 
     const supabaseUrl =
@@ -92,19 +162,34 @@ export async function POST(request: NextRequest) {
     }
 
     const payload = {
-      name: name.toString().trim(),
+      name: cleanName,
       phone: parsedPhone,
       email: parsedEmail,
       contact_info: rawContact || `${parsedPhone || ''} ${parsedEmail || ''}`.trim(),
-      course: (course || 'General Inquiry').toString().trim(),
+      course: cleanCourse,
       mode: (mode || 'Online').toString().trim(),
       location: location ? location.toString().trim() : null,
-      requirement: maskContactInfo((requirement || '').toString().trim()),
+      requirement: shieldedRequirement,
       budget: budget ? budget.toString().trim() : null,
       source: source || 'website_learn_page',
       status: 'open',
       avatar_url: resolvedAvatarUrl,
     };
+
+    // Rapid duplicate/spam cooldown (block identical contact submitting again within 5 minutes)
+    const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000).toISOString();
+    const { data: recentDup } = await supabase
+      .from('leads')
+      .select('id')
+      .eq('contact_info', payload.contact_info)
+      .gte('created_at', fiveMinAgo)
+      .limit(1);
+    if (recentDup && recentDup.length > 0) {
+      return NextResponse.json(
+        { error: 'You already submitted a learning request moments ago. Please wait a few minutes before submitting again.' },
+        { status: 429 }
+      );
+    }
 
     const { data, error } = await supabase
       .from('leads')
