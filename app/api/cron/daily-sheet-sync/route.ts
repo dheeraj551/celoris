@@ -364,6 +364,19 @@ function buildDigestHtml(opts: {
               </td>
             </tr>
 
+            ${
+              opts.issueDate.includes('25 Dec')
+                ? `<!-- Dec 25 Featured Editorial Cover -->
+            <tr>
+              <td style="padding:20px 28px 0;">
+                <a href="https://celorisdesigns.com/job-center" style="text-decoration:none;display:block;">
+                  <img src="https://celorisdesigns.com/api/social/media/dispatch_hero_2026_12_25.jpg" alt="Celoris Daily Dispatch — 5 Remote Creative Roles & Live Student Inquiries" width="564" style="display:block;width:100%;max-width:564px;height:auto;border:0;border-radius:10px;" />
+                </a>
+              </td>
+            </tr>`
+                : ''
+            }
+
             <!-- Editorial Intro Note -->
             <tr>
               <td style="padding:28px 28px 8px;">
