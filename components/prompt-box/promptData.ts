@@ -24,6 +24,22 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'skyline-sunglasses-low-angle-street-editorial',
+    title: 'Skyline Forced-Perspective — Low-Angle Street-Fashion Editorial',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '2:3 · Wide-Angle Street Editorial',
+    previewImage: '/api/social/media/promptbox_img16.jpg',
+    shortSummary:
+      'Ultra-realistic extreme low-angle street-fashion editorial photograph in a glass-skyscraper urban plaza—featuring a confident crouch, oversized forced-perspective foreground sunglasses reflecting the skyline, and crisp daylight street styling.',
+    featured: true,
+    proTip:
+      'Attach your own portrait photo as a face reference and add "holding oversized black sunglasses right in front of the lens with skyscraper reflections in the lenses" to lock in the exact forced-perspective framing.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `Ultra-realistic street-fashion editorial photograph captured from an extreme low-angle perspective in a futuristic urban plaza surrounded by modern glass skyscrapers. A stylish young woman with naturally curly hair crouches confidently near the camera, creating a bold and dynamic composition.`,
+  },
+  {
     id: 'leave-a-blank-tactile-editorial-poster',
     title: 'Leave a Blank — Tactile Paper Cutout & Morning Light Editorial Poster',
     category: 'Image Prompts',
