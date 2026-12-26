@@ -97,7 +97,7 @@ export async function sendCandidateInterviewCodeEmail(opts: {
               <div style="background:#F9F7F2;border-left:3px solid #10B981;padding:14px 16px;border-radius:6px;margin-bottom:22px;">
                 <div style="font-size:12px;font-weight:700;color:#0D1117;margin-bottom:4px;">How to claim your interview slot:</div>
                 <div style="font-size:13px;line-height:1.6;color:#4B5563;">
-                  Share your code <strong>${escHtml(opts.interviewCode)}</strong> on WhatsApp, reply directly to this email (<a href="mailto:support@celorisdesigns.com" style="color:#059669;text-decoration:none;">support@celorisdesigns.com</a>), or present it in the Celoris Interview Room to fast-track your interview with our hiring team.
+                  Share your code <strong>${escHtml(opts.interviewCode)}</strong> directly on <a href="https://wa.me/919084718101?text=${encodeURIComponent(`Hi Celoris! My verified Interview Code is ${opts.interviewCode}. I would like to schedule my interview slot.`)}" style="color:#059669;font-weight:700;text-decoration:none;">WhatsApp (+91 90847 18101)</a>, reply to this email (<a href="mailto:support@celorisdesigns.com" style="color:#059669;text-decoration:none;">support@celorisdesigns.com</a>), or present it in the Celoris Interview Room to fast-track your interview.
                 </div>
               </div>
 

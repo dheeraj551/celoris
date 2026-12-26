@@ -422,6 +422,35 @@ function buildDigestHtml(opts: {
               </td>
             </tr>
 
+            <!-- Direct WhatsApp Support Strip -->
+            <tr>
+              <td style="padding:0 28px 24px;">
+                <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;">
+                  <tr>
+                    <td style="padding:16px 18px;">
+                      <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                        <tr>
+                          <td align="left" valign="middle" style="padding-right:12px;">
+                            <div style="font-size:13.5px;font-weight:800;color:#064E3B;line-height:1.3;">
+                              Questions about a role, exam, or student inquiry?
+                            </div>
+                            <div style="font-size:12px;color:#047857;margin-top:3px;">
+                              Message Celoris Support directly on WhatsApp: <strong>+91 90847 18101</strong>
+                            </div>
+                          </td>
+                          <td align="right" valign="middle" width="155" style="white-space:nowrap;">
+                            <a href="https://wa.me/919084718101?text=Hi%20Celoris!%20I%20saw%20today's%20Celoris%20Dispatch%20and%20had%20a%20quick%20question." style="display:inline-block;background:#059669;color:#FFFFFF;font-size:12px;font-weight:800;padding:9px 14px;border-radius:6px;text-decoration:none;">
+                              WhatsApp Support →
+                            </a>
+                          </td>
+                        </tr>
+                      </table>
+                    </td>
+                  </tr>
+                </table>
+              </td>
+            </tr>
+
             <!-- Dark Studio Sign-Off Footer with White Celoris Logo -->
             <tr>
               <td style="background:#0B0F14;padding:24px 28px;text-align:center;">
@@ -588,10 +617,11 @@ export async function GET(req: NextRequest) {
     const sheetContactCount = contactMap.size
 
     try {
-      const [leadAppsRes, trainerAppsRes, profilesRes] = await Promise.all([
+      const [leadAppsRes, trainerAppsRes, profilesRes, newsletterSubsRes] = await Promise.all([
         admin.from('lead_applications').select('trainer_email, trainer_name').limit(300),
         admin.from('trainer_applications').select('email, full_name').limit(300),
         admin.from('profiles').select('email, full_name, name').not('email', 'is', null).limit(300),
+        admin.from('newsletter_subscribers').select('email, first_name, audience_segment').eq('is_active', true).limit(300),
       ])
 
       const addPlatformContact = (rawEmail: unknown, rawName: unknown, segment: string) => {
@@ -606,6 +636,7 @@ export async function GET(req: NextRequest) {
         })
       }
 
+      for (const r of newsletterSubsRes.data || []) addPlatformContact(r.email, r.first_name, r.audience_segment || 'both')
       for (const r of leadAppsRes.data || []) addPlatformContact(r.trainer_email, r.trainer_name, 'both')
       for (const r of trainerAppsRes.data || []) addPlatformContact(r.email, r.full_name, 'both')
       for (const r of profilesRes.data || []) addPlatformContact(r.email, r.full_name || r.name, 'both')

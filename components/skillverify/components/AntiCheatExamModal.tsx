@@ -1036,7 +1036,20 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
               )}
 
               {/* Actions */}
-              <div className="flex items-center justify-center gap-3 pt-2">
+              <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                {finalResult.passed && (
+                  <a
+                    href={`https://www.linkedin.com/feed/?shareActive=true&mini=true&text=${encodeURIComponent(
+                      `I just passed the proctored "${finalResult.badgeEarned?.badgeTitle || exam.badgeTitle}" assessment on Celoris Job Center with a ${finalResult.score}% score! 🎉\n\nVerified skills unlock direct remote creative & tech roles on Celoris: https://celorisdesigns.com/job-center\n\n#Celoris #VerifiedSkills #RemoteJobsIndia`
+                    )}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-5 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#0958A8] text-white font-bold text-xs shadow-lg transition-all inline-flex items-center gap-1.5"
+                  >
+                    <Award className="w-3.5 h-3.5" />
+                    <span>Share Badge on LinkedIn</span>
+                  </a>
+                )}
                 <button
                   type="button"
                   onClick={onClose}

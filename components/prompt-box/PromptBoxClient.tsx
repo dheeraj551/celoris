@@ -95,6 +95,45 @@ export default function PromptBoxClient() {
   const [activePrompt, setActivePrompt] = useState<PromptItem | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [copiedLinkId, setCopiedLinkId] = useState<string | null>(null);
+  const [dispatchEmail, setDispatchEmail] = useState('');
+  const [dispatchStatus, setDispatchStatus] = useState<'idle' | 'saving' | 'done' | 'error'>('idle');
+  const [dispatchError, setDispatchError] = useState('');
+
+  useEffect(() => {
+    try {
+      if (localStorage.getItem('celoris_dispatch_subscribed') === '1') {
+        setDispatchStatus('done');
+      }
+    } catch {}
+  }, []);
+
+  const handleDispatchSubscribe = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!dispatchEmail.trim() || dispatchStatus === 'saving') return;
+    setDispatchStatus('saving');
+    setDispatchError('');
+    try {
+      const res = await fetch('/api/newsletter/subscribe', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: dispatchEmail.trim(), source: 'prompt_box' }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        setDispatchStatus('error');
+        setDispatchError(data?.error || 'Please enter a valid email.');
+        return;
+      }
+      setDispatchStatus('done');
+      setDispatchEmail('');
+      try {
+        localStorage.setItem('celoris_dispatch_subscribed', '1');
+      } catch {}
+    } catch {
+      setDispatchStatus('error');
+      setDispatchError('Could not subscribe right now.');
+    }
+  };
 
   useEffect(() => {
     const id = searchParams?.get('id');
@@ -509,6 +548,52 @@ export default function PromptBoxClient() {
                       {activePrompt.promptText}
                     </pre>
                   </div>
+                </div>
+
+                {/* Inline Daily Dispatch Capture Strip */}
+                <div className="px-6 py-3 bg-[#090d11] border-t border-white/10">
+                  {dispatchStatus === 'done' ? (
+                    <div className="flex items-center justify-between gap-2 text-xs text-emerald-400 font-medium">
+                      <span className="flex items-center gap-1.5">
+                        <Check className="w-3.5 h-3.5" />
+                        You&apos;re on tonight&apos;s Celoris Dispatch (9 PM IST).
+                      </span>
+                      <a
+                        href="https://wa.me/919084718101?text=Hi%20Celoris!%20I%20just%20grabbed%20a%20prompt%20from%20Prompt%20Box."
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-[11px] text-neutral-400 hover:text-emerald-300 underline shrink-0"
+                      >
+                        WhatsApp Support
+                      </a>
+                    </div>
+                  ) : (
+                    <form onSubmit={handleDispatchSubscribe} className="flex flex-col sm:flex-row sm:items-center gap-2">
+                      <span className="text-[11px] text-neutral-300 leading-snug sm:mr-auto">
+                        Get <strong className="text-white">new tested prompts + remote creative jobs</strong> nightly at 9 PM:
+                      </span>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <input
+                          type="email"
+                          required
+                          value={dispatchEmail}
+                          onChange={(e) => setDispatchEmail(e.target.value)}
+                          placeholder="your@email.com"
+                          className="bg-white/[0.06] border border-white/15 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder:text-neutral-500 w-44 sm:w-48 focus:border-emerald-400/60"
+                        />
+                        <button
+                          type="submit"
+                          disabled={dispatchStatus === 'saving'}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-emerald-400 text-[#05070A] text-[11px] font-bold transition-colors cursor-pointer disabled:opacity-60 whitespace-nowrap"
+                        >
+                          {dispatchStatus === 'saving' ? 'Joining...' : 'Join Free'}
+                        </button>
+                      </div>
+                      {dispatchError && (
+                        <span className="text-[10.5px] text-rose-400">{dispatchError}</span>
+                      )}
+                    </form>
+                  )}
                 </div>
 
                 <div className="px-6 py-4 border-t border-white/10 bg-[#08090b] flex flex-wrap items-center justify-between gap-3">
