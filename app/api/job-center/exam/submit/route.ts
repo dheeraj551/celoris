@@ -72,7 +72,7 @@ Candidate's answer: "${answer}"
 Score the answer 0-100 for technical/professional soundness and judgment. Be strict — this is a hiring screen, not a class assignment. Give one short sentence of feedback.`
 
     const response = await ai.models.generateContent({
-      model: 'gemini-3.7-flash',
+      model: 'gemini-2.5-flash',
       contents: prompt,
       config: {
         responseMimeType: 'application/json',

@@ -60,6 +60,28 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number | string>>({});
   const [timeLeftSeconds, setTimeLeftSeconds] = useState(exam.timeLimitMinutes * 60);
+  // Strict 60s timer per question (tracks remaining seconds per question ID so switching questions never resets the clock)
+  const QUESTION_TIME_LIMIT = 60;
+  const [questionTimers, setQuestionTimers] = useState<Record<string, number>>(() => {
+    const init: Record<string, number> = {};
+    for (const q of exam.questions) init[q.id] = QUESTION_TIME_LIMIT;
+    return init;
+  });
+  // Per-attempt randomized MCQ option order so Option A/B/C/D are evenly distributed (~25% each)
+  const [optionOrders, setOptionOrders] = useState<Record<string, number[]>>(() => {
+    const map: Record<string, number[]> = {};
+    for (const q of exam.questions) {
+      if (q.type === 'mcq' && q.options) {
+        const idx = q.options.map((_, i) => i);
+        for (let i = idx.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [idx[i], idx[j]] = [idx[j], idx[i]];
+        }
+        map[q.id] = idx;
+      }
+    }
+    return map;
+  });
   
   // Anti-Cheat Proctoring States
   const [strikeCount, setStrikeCount] = useState(0);
@@ -246,6 +268,33 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
     };
   }, [phase]);
 
+  // Strict 60-second per-question countdown while exam is active
+  useEffect(() => {
+    if (phase !== 'active') return;
+    const activeQ = exam.questions[currentQuestionIndex];
+    if (!activeQ) return;
+
+    const qTick = setInterval(() => {
+      setQuestionTimers((prev) => {
+        const left = prev[activeQ.id] ?? QUESTION_TIME_LIMIT;
+        if (left <= 1) {
+          const nextTimers = { ...prev, [activeQ.id]: 0 };
+          // Auto-advance to next question or auto-submit on last question
+          if (currentQuestionIndex < exam.questions.length - 1) {
+            setCurrentQuestionIndex((i) => Math.min(exam.questions.length - 1, i + 1));
+          } else {
+            handleSubmitExam();
+          }
+          return nextTimers;
+        }
+        return { ...prev, [activeQ.id]: left - 1 };
+      });
+    }, 1000);
+
+    return () => clearInterval(qTick);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [phase, currentQuestionIndex, exam.questions]);
+
   // Webcam Setup
   const startWebcam = async () => {
     try {
@@ -328,6 +377,7 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
   };
 
   const handleAnswerSelect = (questionId: string, value: number | string) => {
+    if ((questionTimers[questionId] ?? QUESTION_TIME_LIMIT) <= 0) return;
     soundFx.playClick();
     setAnswers((prev) => ({ ...prev, [questionId]: value }));
   };
@@ -757,7 +807,7 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
               {/* Right Column: Question Content & Options */}
               <div className="lg:col-span-3 space-y-5 order-1 lg:order-2">
                 
-                <div className="flex items-center justify-between border-b border-[#332B27] pb-3">
+                <div className="flex items-center justify-between border-b border-[#332B27] pb-3 gap-2">
                   <div className="flex items-center gap-2">
                     <span className="px-2.5 py-1 rounded-lg bg-[#2C2523] text-[#D5CABE] text-xs font-bold">
                       Question {currentQuestionIndex + 1} of {exam.questions.length}
@@ -767,12 +817,32 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
                     </span>
                   </div>
 
-                  <AnimatedTooltip
-                    id="tooltip-active-q"
-                    title="Answering Tip"
-                    content="Carefully evaluate the technical trade-offs. Once satisfied, click Next Question or Submit Exam."
-                    badge="Tip"
-                  />
+                  <div className="flex items-center gap-2">
+                    {(() => {
+                      const qLeft = questionTimers[currentQ.id] ?? QUESTION_TIME_LIMIT;
+                      return (
+                        <span
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-mono text-xs font-bold border ${
+                            qLeft <= 10
+                              ? 'bg-rose-500/20 text-rose-300 border-rose-500/40 animate-pulse'
+                              : qLeft <= 20
+                                ? 'bg-amber-500/15 text-amber-300 border-amber-500/35'
+                                : 'bg-[#2C2523] text-[#A3B899] border-[#3D3530]'
+                          }`}
+                          title="60-second time limit for this question"
+                        >
+                          <Clock className="w-3.5 h-3.5" />
+                          <span>{qLeft}s left</span>
+                        </span>
+                      );
+                    })()}
+                    <AnimatedTooltip
+                      id="tooltip-active-q"
+                      title="Answering Tip"
+                      content="Each question has a 60-second limit. Once satisfied, click Next Question or Submit Exam."
+                      badge="Tip"
+                    />
+                  </div>
                 </div>
 
                 {/* Question Statement */}
@@ -789,32 +859,39 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
                   )}
                 </div>
 
-                {/* MCQ Options */}
-                {currentQ.type === 'mcq' && currentQ.options && (
-                  <div className="space-y-2.5">
-                    {currentQ.options.map((option, optIdx) => {
-                      const isSelected = answers[currentQ.id] === optIdx;
-                      return (
-                        <div
-                          key={optIdx}
-                          onClick={() => handleAnswerSelect(currentQ.id, optIdx)}
-                          className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-start gap-3 text-xs sm:text-sm ${
-                            isSelected
-                              ? 'bg-[#332B27] border-[#7C9070] text-white shadow-md'
-                              : 'bg-[#2C2523]/80 border-[#3D3530] text-[#D5CABE] hover:bg-[#332B27] hover:border-[#4D423D]'
-                          }`}
-                        >
-                          <div className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
-                            isSelected ? 'bg-[#7C9070] text-white' : 'bg-[#3D3530] text-[#D5CABE]'
-                          }`}>
-                            {String.fromCharCode(65 + optIdx)}
+                {/* MCQ Options (shuffled uniquely per attempt so Option B/A/C/D bias is impossible) */}
+                {currentQ.type === 'mcq' && currentQ.options && (() => {
+                  const order = optionOrders[currentQ.id] || currentQ.options.map((_, i) => i);
+                  const isLockedOut = (questionTimers[currentQ.id] ?? QUESTION_TIME_LIMIT) <= 0;
+                  return (
+                    <div className="space-y-2.5">
+                      {order.map((canonicalIdx, displayIdx) => {
+                        const option = currentQ.options![canonicalIdx];
+                        const isSelected = answers[currentQ.id] === canonicalIdx;
+                        return (
+                          <div
+                            key={canonicalIdx}
+                            onClick={() => !isLockedOut && handleAnswerSelect(currentQ.id, canonicalIdx)}
+                            className={`p-3.5 rounded-xl border transition-all flex items-start gap-3 text-xs sm:text-sm ${
+                              isLockedOut
+                                ? 'opacity-50 cursor-not-allowed bg-[#241F1C] border-[#332B27] text-[#8A7E77]'
+                                : isSelected
+                                  ? 'cursor-pointer bg-[#332B27] border-[#7C9070] text-white shadow-md'
+                                  : 'cursor-pointer bg-[#2C2523]/80 border-[#3D3530] text-[#D5CABE] hover:bg-[#332B27] hover:border-[#4D423D]'
+                            }`}
+                          >
+                            <div className={`w-5 h-5 rounded-full flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 ${
+                              isSelected ? 'bg-[#7C9070] text-white' : 'bg-[#3D3530] text-[#D5CABE]'
+                            }`}>
+                              {String.fromCharCode(65 + displayIdx)}
+                            </div>
+                            <span className="leading-relaxed">{option}</span>
                           </div>
-                          <span className="leading-relaxed">{option}</span>
-                        </div>
-                      );
-                    })}
-                  </div>
-                )}
+                        );
+                      })}
+                    </div>
+                  );
+                })()}
 
                 {/* Scenario Written Challenge Editor */}
                 {currentQ.type === 'scenario' && (
@@ -824,10 +901,11 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
                     </label>
                     <textarea
                       value={(answers[currentQ.id] as string) || ''}
+                      disabled={(questionTimers[currentQ.id] ?? QUESTION_TIME_LIMIT) <= 0}
                       onChange={(e) => handleAnswerSelect(currentQ.id, e.target.value)}
                       placeholder="Outline architectural decisions, algorithmic trade-offs, security mitigation steps, and concurrency handling..."
                       rows={6}
-                      className="w-full p-3.5 rounded-xl bg-[#181514] border border-[#3D3530] text-[#EDE6DE] text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C9070] placeholder:text-[#7A6E67]"
+                      className="w-full p-3.5 rounded-xl bg-[#181514] border border-[#3D3530] text-[#EDE6DE] text-xs sm:text-sm font-mono focus:outline-none focus:ring-2 focus:ring-[#7C9070] placeholder:text-[#7A6E67] disabled:opacity-50 disabled:cursor-not-allowed"
                     />
                     <div className="flex items-center justify-between text-[11px] text-[#A3968C]">
                       <span>Proctor Note: Clipboard paste is disabled to ensure original problem solving.</span>
