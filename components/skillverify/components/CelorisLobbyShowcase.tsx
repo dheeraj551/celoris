@@ -21,6 +21,7 @@ export interface EcosystemService {
   tag: string;
   href: string;
   image: string;
+  objectPosition: string;
   accent: 'emerald' | 'yellow' | 'paper' | 'cyan';
   icon: React.ComponentType<{ className?: string }>;
 }
@@ -32,6 +33,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'FREE EDITOR',
     href: '/video-studio',
     image: '/videoediting.png',
+    objectPosition: 'object-[center_20%]',
     accent: 'emerald',
     icon: Video,
   },
@@ -41,6 +43,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'IMAGE STUDIO',
     href: '/photolite',
     image: '/api/social/media/promptbox_img16.jpg',
+    objectPosition: 'object-[center_12%]',
     accent: 'yellow',
     icon: ImageIcon,
   },
@@ -50,6 +53,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'AI PROMPTS',
     href: '/prompt-box',
     image: '/api/social/media/promptbox_img15.png',
+    objectPosition: 'object-top',
     accent: 'paper',
     icon: Sparkles,
   },
@@ -59,6 +63,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'LIVE INQUIRIES',
     href: '/teach',
     image: '/api/social/media/promptbox_img13.jpg',
+    objectPosition: 'object-[center_12%]',
     accent: 'emerald',
     icon: GraduationCap,
   },
@@ -68,6 +73,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'LIVE MENTORS',
     href: '/learn',
     image: '/api/social/media/promptbox_img12.png',
+    objectPosition: 'object-[center_18%]',
     accent: 'cyan',
     icon: BookOpen,
   },
@@ -77,6 +83,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'WIN 5K CREDITS',
     href: '/community/contests',
     image: '/api/social/media/promptbox_img14.jpg',
+    objectPosition: 'object-[center_12%]',
     accent: 'yellow',
     icon: Trophy,
   },
@@ -86,6 +93,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: '50K+ CREATORS',
     href: '/social',
     image: '/api/social/media/promptbox_img17.jpg',
+    objectPosition: 'object-top',
     accent: 'cyan',
     icon: Users,
   },
@@ -95,6 +103,7 @@ export const CELORIS_ECOSYSTEM_SERVICES: EcosystemService[] = [
     tag: 'FROM ₹499/MO',
     href: '/pricing',
     image: '/api/social/media/promptbox_img16.jpg',
+    objectPosition: 'object-[center_12%]',
     accent: 'paper',
     icon: IndianRupee,
   },
@@ -116,19 +125,11 @@ export const CelorisLobbyStrip: React.FC = () => {
       aria-label="Celoris Visual Lobby"
       className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch"
     >
-      {/* LEFT: Embedded Live Showcase Monitor */}
-      <div className="lg:col-span-4 xl:col-span-3 relative rounded-3xl overflow-hidden border border-white/10 bg-[#05070A] shadow-[0_20px_55px_rgba(0,0,0,0.65)] min-h-[360px] lg:min-h-[380px] group">
-        <iframe
-          src="/live-monitor"
-          title="Celoris Live Showcase Monitor"
-          scrolling="no"
-          loading="lazy"
-          className="absolute inset-0 w-full h-full border-0 bg-[#05070A] pointer-events-none select-none"
-        />
-
-        {/* Top Floating Controls */}
-        <div className="relative z-10 flex items-center justify-between p-3 pointer-events-none">
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-black/75 backdrop-blur-md border border-emerald-500/40 text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider">
+      {/* LEFT: Embedded Live Showcase Monitor (Clean Studio Bezel + Unclipped 9:16 Viewport) */}
+      <div className="lg:col-span-4 xl:col-span-3 flex flex-col rounded-3xl overflow-hidden border border-white/10 bg-[#05070A] shadow-[0_20px_55px_rgba(0,0,0,0.65)]">
+        {/* Slim Studio Bezel Header so badge never overlaps the monitor content */}
+        <div className="flex items-center justify-between px-3.5 py-2.5 bg-[#090c12] border-b border-white/[0.08] shrink-0">
+          <span className="inline-flex items-center gap-1.5 text-[10px] font-mono font-bold text-emerald-300 uppercase tracking-wider">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Live Showcase
           </span>
@@ -138,14 +139,25 @@ export const CelorisLobbyStrip: React.FC = () => {
             target="_blank"
             rel="noopener noreferrer"
             title="Open Live Showcase Monitor fullscreen"
-            className="pointer-events-auto p-1.5 rounded-full bg-black/75 hover:bg-emerald-500 text-white hover:text-black backdrop-blur-md border border-white/15 transition-colors"
+            className="p-1.5 rounded-lg bg-white/[0.05] hover:bg-emerald-500 text-neutral-300 hover:text-black border border-white/10 transition-colors"
           >
             <Maximize2 className="w-3.5 h-3.5" />
           </a>
         </div>
+
+        {/* Dedicated Live Monitor Viewport */}
+        <div className="relative flex-1 min-h-[420px] lg:min-h-[500px] bg-[#05070A]">
+          <iframe
+            src="/live-monitor"
+            title="Celoris Live Showcase Monitor"
+            scrolling="no"
+            loading="lazy"
+            className="absolute inset-0 w-full h-full border-0 bg-[#05070A] pointer-events-none select-none"
+          />
+        </div>
       </div>
 
-      {/* RIGHT: 6 Full-Bleed Visual Poster Cards (No Paragraphs) */}
+      {/* RIGHT: 6 Portrait-Proportioned Visual Poster Cards (No Head/Title Clipping) */}
       <div className="lg:col-span-8 xl:col-span-9 grid grid-cols-2 sm:grid-cols-3 gap-3">
         {items.map((svc) => {
           const tagColor =
@@ -161,21 +173,21 @@ export const CelorisLobbyStrip: React.FC = () => {
             <Link
               key={svc.id}
               href={svc.href}
-              className="group relative rounded-3xl overflow-hidden border border-white/10 hover:border-emerald-400/60 bg-[#0a0c12] min-h-[172px] sm:min-h-[184px] flex flex-col justify-between p-3.5 shadow-[0_14px_35px_rgba(0,0,0,0.5)] transition-all duration-300"
+              className="group relative rounded-3xl overflow-hidden border border-white/10 hover:border-emerald-400/60 bg-[#0a0c12] aspect-[4/5] sm:aspect-auto sm:min-h-[255px] flex flex-col justify-between p-3.5 shadow-[0_14px_35px_rgba(0,0,0,0.5)] transition-all duration-300"
             >
-              {/* Full-Bleed Background Visual */}
+              {/* Full-Bleed Background Visual with Smart Portrait Focal Framing */}
               <img
                 src={svc.image}
                 alt={svc.label}
                 loading="lazy"
-                className="absolute inset-0 w-full h-full object-cover object-center group-hover:scale-108 transition-transform duration-500"
+                className={`absolute inset-0 w-full h-full object-cover ${svc.objectPosition} group-hover:scale-105 transition-transform duration-500`}
               />
-              {/* Clean Editorial Vignette */}
-              <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/35 to-black/25 group-hover:from-black/80 transition-colors" />
+              {/* Bottom-Only Vignette so top faces & poster art stay crisp */}
+              <div className="absolute inset-0 bg-gradient-to-t from-black/88 via-black/15 to-black/10 group-hover:from-black/75 transition-colors" />
 
               {/* Top Tag + Arrow */}
               <div className="relative z-10 flex items-center justify-between gap-2">
-                <span className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase tracking-wider ${tagColor}`}>
+                <span className={`px-2 py-0.5 rounded-full text-[9px] font-mono font-black uppercase tracking-wider shadow-sm ${tagColor}`}>
                   {svc.tag}
                 </span>
                 <span className="w-7 h-7 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-white group-hover:bg-white group-hover:text-black transition-all">
@@ -220,7 +232,7 @@ export const JobFeedEditorialSpotlight: React.FC<{ variant: 'studio' | 'teach' |
                 href={thumb.href}
                 className="w-20 h-24 sm:w-24 sm:h-28 rounded-2xl overflow-hidden border border-black/15 shadow-md hover:-translate-y-1 transition-transform shrink-0"
               >
-                <img src={thumb.src} alt={thumb.alt} loading="lazy" className="w-full h-full object-cover" />
+                <img src={thumb.src} alt={thumb.alt} loading="lazy" className="w-full h-full object-cover object-top" />
               </Link>
             ))}
           </div>
@@ -385,7 +397,7 @@ export const CelorisEcosystemFooter: React.FC = () => {
               src={svc.image}
               alt={svc.label}
               loading="lazy"
-              className="absolute inset-0 w-full h-full object-cover group-hover:scale-108 transition-transform duration-500"
+              className={`absolute inset-0 w-full h-full object-cover ${svc.objectPosition} group-hover:scale-105 transition-transform duration-500`}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent" />
             <div className="relative z-10">
