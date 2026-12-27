@@ -51,6 +51,7 @@ import { SettingsModal } from './components/SettingsModal';
 import { RightSidebar } from './components/RightSidebar';
 import { PushNotificationToast } from './components/PushNotificationToast';
 import { EditProfileModal } from './components/EditProfileModal';
+import { CelorisLivePulseStrip } from './components/CelorisLivePulseStrip';
 
 export default function App() {
   // Celoris User Management & Wallet sync
@@ -73,6 +74,10 @@ export default function App() {
     };
   }, [authUser?.id]);
 
+  const isAdminUser = Boolean(
+    profile?.role === 'admin' || profile?.role === 'superadmin'
+  );
+
   const isProUser = Boolean(
     planTier === 'pro' ||
       planTier === 'max' ||
@@ -84,9 +89,11 @@ export default function App() {
       profile?.is_premium === true ||
       profile?.plan === 'pro' ||
       profile?.plan === 'max' ||
-      profile?.role === 'admin' ||
-      profile?.role === 'superadmin'
+      isAdminUser
   );
+
+  // 3-hour drip-feed rotation slot so the social feed always surfaces fresh drops 24/7
+  const [dripSlot, setDripSlot] = useState<number>(() => Math.floor(Date.now() / (3 * 3600 * 1000)));
 
   // Locked to dark theme for the Celoris Server environment
   const [theme] = useState<ThemeMode>('dark');
@@ -854,8 +861,19 @@ export default function App() {
   const suggestedUsers = (communityUsers.length > 0 ? communityUsers : Object.values(usersMap)).filter(
     (u) => u.id !== currentUser.id
   );
+  // Rotate scraped reels smoothly every 3 hours so returning visitors always see fresh drops at the top,
+  // while keeping newly created/user posts pinned first.
+  const rotatedPosts = React.useMemo(() => {
+    const pinned = posts.filter((p) => !String(p.id).startsWith('reel_'));
+    const reels = posts.filter((p) => String(p.id).startsWith('reel_'));
+    if (reels.length <= 1) return posts;
+    const shift = (dripSlot * 2) % reels.length;
+    const orderedReels = [...reels.slice(shift), ...reels.slice(0, shift)];
+    return [...pinned, ...orderedReels];
+  }, [posts, dripSlot]);
+
   const filteredFeedPosts = feedSearchQuery.trim()
-    ? posts.filter((p) => {
+    ? rotatedPosts.filter((p) => {
         const q = feedSearchQuery.toLowerCase();
         return (
           (p.caption || '').toLowerCase().includes(q) ||
@@ -864,7 +882,7 @@ export default function App() {
           (p.tags || []).some((t) => t.toLowerCase().includes(q))
         );
       })
-    : posts;
+    : rotatedPosts;
 
   return (
     <div className="dark min-h-screen bg-[#05070A] text-neutral-100 flex flex-col md:flex-row transition-colors select-none">
@@ -1093,8 +1111,24 @@ export default function App() {
                 </div>
               </div>
 
-              {/* Live Community Simulator Status Bar (Pro Users Only) */}
-              {isProUser && (
+              {/* Real-Time Platform Pulse, Live Presence & Daily +10 XP Creator Poll */}
+              <CelorisLivePulseStrip
+                onDripSlotLoaded={setDripSlot}
+                onPollVoted={(xp) => {
+                  soundManager.playLikeSound();
+                  setActivePushToast({
+                    id: `poll_xp_${Date.now()}`,
+                    type: 'like',
+                    actor: currentUser,
+                    text: `Voted in Daily Creator Poll (+${xp} XP)`,
+                    createdAt: new Date().toISOString(),
+                    isRead: false,
+                  });
+                }}
+              />
+
+              {/* Admin-Only Community Controls (Hidden from regular & Pro users for an organic feed) */}
+              {isAdminUser && (
                 <div className="mb-4 p-3.5 rounded-2xl bg-neutral-950 border border-neutral-800 flex items-center justify-between text-xs shadow-md animate-in fade-in duration-300">
                   <div className="flex items-center gap-3">
                     <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center text-emerald-400 shrink-0">

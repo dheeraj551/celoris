@@ -3,6 +3,10 @@
     {
       "path": "/api/cron/daily-sheet-sync",
       "schedule": "30 15 * * *"
+    },
+    {
+      "path": "/api/cron/social-pulse",
+      "schedule": "0 */6 * * *"
     }
   ]
 }
