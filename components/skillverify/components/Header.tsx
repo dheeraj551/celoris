@@ -1,6 +1,7 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
 import { XpEvolvingAvatar, canUseCustomSocialPhoto } from '@/components/social/XpEvolvingAvatar';
+import { CELORIS_ECOSYSTEM_SERVICES } from './CelorisLobbyShowcase';
 import {
   ShieldCheck,
   Sparkles,
@@ -22,7 +23,9 @@ import {
   UserRound,
   Wallet,
   Video,
-  Check
+  Check,
+  Compass,
+  ArrowUpRight,
 } from 'lucide-react';
 import { UserProfile, UserTierLevel } from '../types';
 import { LEVEL_TIERS } from '../data/mockData';
@@ -53,7 +56,9 @@ export const Header: React.FC<HeaderProps> = ({
   onToggleSound,
 }) => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isExploreOpen, setIsExploreOpen] = useState(false);
   const menuRef = useRef<HTMLDivElement>(null);
+  const exploreRef = useRef<HTMLDivElement>(null);
 
   const { user: authUser, profile: authProfile, signOut } = useAuth();
   const avatarUrl = authProfile?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(authProfile?.full_name || authUser?.email || 'User')}&background=10b981&color=fff`;
@@ -85,9 +90,15 @@ export const Header: React.FC<HeaderProps> = ({
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setIsMenuOpen(false);
       }
+      if (exploreRef.current && !exploreRef.current.contains(event.target as Node)) {
+        setIsExploreOpen(false);
+      }
     };
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setIsMenuOpen(false);
+      if (e.key === 'Escape') {
+        setIsMenuOpen(false);
+        setIsExploreOpen(false);
+      }
     };
     document.addEventListener('mousedown', handleClickOutside);
     document.addEventListener('keydown', handleKeyDown);
@@ -210,6 +221,73 @@ export const Header: React.FC<HeaderProps> = ({
             <span className="hidden sm:inline">Profile</span>
           </button>
         </nav>
+
+        {/* Explore Celoris Ecosystem Switcher */}
+        <div className="relative hidden md:block" ref={exploreRef}>
+          <button
+            type="button"
+            onClick={() => {
+              soundFx.playClick();
+              setIsExploreOpen((prev) => !prev);
+            }}
+            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              isExploreOpen
+                ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-200'
+                : 'bg-white/[0.04] hover:bg-white/[0.08] border-white/10 hover:border-emerald-400/40 text-slate-200 hover:text-white'
+            }`}
+            title="Explore all Celoris Studios, Classes, Prompts & Creator Hub"
+          >
+            <Compass className="w-3.5 h-3.5 text-emerald-400" />
+            <span>Explore Celoris</span>
+            <ChevronDown className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isExploreOpen ? 'rotate-180' : ''}`} />
+          </button>
+
+          {isExploreOpen && (
+            <div className="absolute left-0 mt-2 w-[460px] rounded-2xl bg-[#0c0f17] border border-white/15 shadow-[0_24px_60px_rgba(0,0,0,0.85)] p-3.5 z-50">
+              <div className="flex items-center justify-between px-1 pb-2.5 mb-2.5 border-b border-white/10">
+                <div>
+                  <div className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                    Celoris Creative Cloud
+                  </div>
+                  <div className="text-xs font-bold text-white">Jump to any Celoris workspace</div>
+                </div>
+                <Link
+                  href="/"
+                  onClick={() => setIsExploreOpen(false)}
+                  className="text-[11px] font-semibold text-slate-400 hover:text-emerald-300 inline-flex items-center gap-1"
+                >
+                  <span>Home</span>
+                  <ArrowUpRight className="w-3 h-3" />
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                {CELORIS_ECOSYSTEM_SERVICES.map((svc) => {
+                  const Icon = svc.icon;
+                  return (
+                    <Link
+                      key={svc.id}
+                      href={svc.href}
+                      onClick={() => setIsExploreOpen(false)}
+                      className="group p-2.5 rounded-xl bg-white/[0.03] hover:bg-white/[0.08] border border-white/[0.06] hover:border-emerald-400/35 transition-all flex items-start gap-2.5"
+                    >
+                      <div className="w-7 h-7 rounded-lg bg-emerald-500/10 border border-emerald-500/25 flex items-center justify-center text-emerald-400 shrink-0 mt-0.5">
+                        <Icon className="w-3.5 h-3.5" />
+                      </div>
+                      <div className="min-w-0">
+                        <div className="text-xs font-bold text-white group-hover:text-emerald-300 truncate">
+                          {svc.label}
+                        </div>
+                        <div className="text-[10px] text-slate-400 line-clamp-1 mt-0.5">
+                          {svc.tag}
+                        </div>
+                      </div>
+                    </Link>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+        </div>
 
       </div>
 

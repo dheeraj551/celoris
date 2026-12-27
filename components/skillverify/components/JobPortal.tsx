@@ -21,6 +21,11 @@ import { JobListing, JobTier, UserProfile } from '../types';
 import { AnimatedTooltip } from './AnimatedTooltip';
 import { soundFx } from '../utils/audio';
 import { PostProjectModal } from './PostProjectModal';
+import {
+  CelorisLobbyStrip,
+  JobFeedEditorialSpotlight,
+  CelorisEcosystemFooter,
+} from './CelorisLobbyShowcase';
 
 interface JobPortalProps {
   jobs: JobListing[];
@@ -369,6 +374,11 @@ export const JobPortal: React.FC<JobPortalProps> = ({
       </div>
 
       {/* ===================================================================== */}
+      {/* CELORIS CREATOR LOBBY — ECOSYSTEM DIRECTORY STRIP                     */}
+      {/* ===================================================================== */}
+      <CelorisLobbyStrip />
+
+      {/* ===================================================================== */}
       {/* MODERN EDITORIAL JOB CARDS GRID                                       */}
       {/* ===================================================================== */}
       {filteredJobs.length === 0 ? (
@@ -408,9 +418,9 @@ export const JobPortal: React.FC<JobPortalProps> = ({
                 job.workMode.toLowerCase() !== job.location.toLowerCase();
 
               return (
+                <React.Fragment key={job.id}>
                 <motion.article
                   layout
-                  key={job.id}
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, scale: 0.97 }}
@@ -578,11 +588,20 @@ export const JobPortal: React.FC<JobPortalProps> = ({
                     </div>
                   </div>
                 </motion.article>
+                {idx === 3 && <JobFeedEditorialSpotlight variant="studio" />}
+                {idx === 9 && <JobFeedEditorialSpotlight variant="teach" />}
+                {idx === 17 && <JobFeedEditorialSpotlight variant="community" />}
+                </React.Fragment>
               );
             })}
           </AnimatePresence>
         </motion.div>
       )}
+
+      {/* ===================================================================== */}
+      {/* CELORIS ECOSYSTEM FOOTER DIRECTORY                                    */}
+      {/* ===================================================================== */}
+      <CelorisEcosystemFooter />
     </div>
   );
 };
