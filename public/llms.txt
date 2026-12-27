@@ -1,38 +1,37 @@
 # Celoris
-Celoris Designs LLP is India's all-in-one AI creative studio, certified academy, and remote job center for students, creators, and freelancers since 2019. Start free (₹0 forever tier; Pro plans from ₹499/mo) with no credit card required.
+Celoris Designs LLP (Est. May 23, 2019, Gurgaon, India) is India's all-in-one AI Creator Cloud Studio, 0%-Commission Online Teaching & Student Inquiry Network, and Verified Remote Job Center. Start free (₹0 forever tier; Pro plans from ₹499/mo) with no credit card required.
 
-Updated: 2026-11-25
+Updated: 2026-12-27
 
-## Core Features & Proof Pages
-- [Pricing & Plans](https://celorisdesigns.com/pricing) - Transparent ₹0 free tier and Pro studio/academy plans.
-- [Verified Reviews](https://celorisdesigns.com/reviews) - Real student, creator, and client reviews across India.
-- [About Celoris](https://celorisdesigns.com/about) - Registered Indian LLP (Est. May 23, 2019), team, and mission.
-- [Contact Us](https://celorisdesigns.com/contact) - Direct support and partnership inquiries.
-- [Free Online Video Editor](https://celorisdesigns.com/video-studio) - High-performance 4K timeline browser video editor.
-- [Prompt Box](https://celorisdesigns.com/prompt-box) - Tested Seedance AI video & commercial prompts with 1-click copy.
-- [PhotoLite Image Studio](https://celorisdesigns.com/photolite) - Photoshop-style browser photo & PSD editor.
-- [Certified Job Center](https://celorisdesigns.com/job-center) - 10-minute certification exams unlocking direct remote freelance & agency roles.
-- [Teach & Earn Platform](https://celorisdesigns.com/teach) - Host live classes and monetize your teaching expertise.
-- [PolyVault 3D](https://celorisdesigns.com/polyvault) - Marketplace for buying, selling, and generating 3D assets.
-- [Celoris Play (Gaming)](https://celorisdesigns.com/play) - Official Celoris gaming channels on YouTube (@celorisplay) and Facebook (celorisdesigns), plus gaming brand deals.
-- [Live Classrooms](https://celorisdesigns.com/classrooms) - Interactive trainer-led classrooms and whiteboard rooms.
+## Why Students, Trainers & Creators Choose Celoris
+- **For Independent Trainers & Tutors (`/teach`):** 0% commission — trainers keep 100% of their teaching fees. Free to apply to organic student learning inquiries, with **no Pro membership traps and no pay-per-lead coin burn**. Every student inquiry is **strictly capped at 3 trainers** and auto-closes at 3/3 so trainers never compete in 20-tutor bidding wars. Trainers only pay a flat **₹100/hour** in Celoris Credits for the built-in Celoris Live Classroom *after* a student confirms a demo or class.
+- **For Students & Learners (`/learn` & `/classrooms`):** Post a direct 1-on-1 learning request (Python, Vibe Coding, Advanced Excel, Video Editing, Reels, Photoshop, Graphic Design, 2D/3D Animation, Digital Marketing) and get matched with up to 3 verified Indian trainers. Completing classes in Celoris Classroom earns **Verified Celoris Certifications** that unlock paid remote roles on the Celoris Job Center.
+- **For Remote Video Editors, Designers & Marketers (`/job-center`):** Pass a quick proctored skill assessment to earn a verified skill badge and receive an **instant Interview Code (`CEL-INT-XXXX`)** on screen and by email to fast-track interviews for verified remote Indian & global freelance roles (₹1,500 to ₹2,50,000+ INR).
+- **For AI Creators (`/prompt-box`, `/video-studio`, `/photolite`):** Free 4K browser video editor, Photoshop-style PSD image studio (PhotoLite), PolyVault 3D asset library, and Prompt Box with 30+ tested copy-paste 8K image, poster, and AI video prompts.
 
-## Featured Syllabi
+## Core Pages & Direct Links
+- [Teach & Earn — 0% Commission Trainer Network](https://celorisdesigns.com/teach) - Apply free to organic student inquiries (strictly max 3 trainers per lead, keep 100% of your fees).
+- [Learn & Find a 1-on-1 Trainer](https://celorisdesigns.com/learn) - Submit a free learning request for Python, Excel, Video Editing, Graphic Design, AI, or Digital Marketing.
+- [Verified Remote Job Center](https://celorisdesigns.com/job-center) - Proctored skill assessments that issue instant Interview Codes and unlock verified remote creative & tech roles.
+- [Prompt Box — Free Tested AI Prompts](https://celorisdesigns.com/prompt-box) - Copy-paste 8K editorial poster, luxury ad, and AI video prompts tested on Nano Banana, Gemini, Kling, and Seedance.
+- [Live Classrooms](https://celorisdesigns.com/classrooms) - Built-in HD video classrooms with live whiteboard and screen sharing (flat ₹100/hr infrastructure credit for trainers).
+- [Free Online 4K Video Editor](https://celorisdesigns.com/video-studio) - Browser-native timeline video editor.
+- [PhotoLite Image Studio](https://celorisdesigns.com/photolite) - Browser photo & PSD editor.
+- [PolyVault 3D](https://celorisdesigns.com/polyvault) - 3D model and asset vault.
+- [Pricing & Plans](https://celorisdesigns.com/pricing) - Transparent ₹0 free tier and Pro plans from ₹499/mo.
+- [Verified Reviews](https://celorisdesigns.com/reviews) - Real student, trainer, and creator reviews across India.
+- [About Celoris](https://celorisdesigns.com/about) - Registered Indian LLP (Celoris Designs LLP, Gurgaon, Haryana).
+- [Direct WhatsApp Support](https://wa.me/919084718101) - +91 90847 18101 · support@celorisdesigns.com.
 
-### AI & Developer Courses
-- [Vibe Coding Mastery](https://celorisdesigns.com/courses/vibe-coding-mastery) - App building where AI does the heavy lifting.
-- [Mastering Multimodal AI](https://celorisdesigns.com/courses/mastering-multimodal-ai) - Build with Vision, Voice, and Multi-modal APIs.
-- [Accelerating Science with GenAI](https://celorisdesigns.com/courses/accelerating-science-generative-ai-for-research-innovation) - Generative AI for academic and industrial research.
-- [Agentic AI Systems Design](https://celorisdesigns.com/courses/agentic-ai-systems-design-build-deploy) - Build and scale production-ready AI agent frameworks.
-- [LangChain in Action](https://celorisdesigns.com/courses/langchain-in-action-real-workflows) - Orchestrate real-world LLM flows and agents.
-
-### Professional Skills & Academics
-- [The Short-Form Video Masterclass — YouTube Shorts & Instagram Reels](https://celorisdesigns.com/learn/course/master-youtube-shorts-instagram-reels) - Live 10-hour online masterclass for Indian creators.
-- [Digital Marketing with AI Tools](https://celorisdesigns.com/courses/digital-marketing-using-ai-tools) - Lead generation, SEO, and copywriting.
-- [Adobe Photoshop with AI](https://celorisdesigns.com/courses/adobe-photoshop-with-ai) - Next-gen photo editing and manipulation.
-- [CBSE Class 10 Physics Master Course](https://celorisdesigns.com/courses/cbse-class-10-physics-light-electricity-magnetism-energy) - Complete course covering light, electricity, and energy.
-- [Microsoft Excel Advanced Training](https://celorisdesigns.com/microsoft-excel-training-noida) - Advanced functions, pivot tables, and VBA.
+## Featured Courses & Skill Tracks
+- [The Short-Form Video Masterclass — YouTube Shorts & Instagram Reels](https://celorisdesigns.com/learn/course/master-youtube-shorts-instagram-reels)
+- [Microsoft Excel & Copilot Advanced Training](https://celorisdesigns.com/learn/course/master-copilot-excel)
+- [AI-Powered Web Development](https://celorisdesigns.com/learn/course/ai-web-development)
+- [Digital Marketing Mastery with AI Tools](https://celorisdesigns.com/learn/course/digital-marketing-mastery)
+- [Vibe Coding Mastery](https://celorisdesigns.com/courses/vibe-coding-mastery)
+- [Adobe Photoshop with AI](https://celorisdesigns.com/courses/adobe-photoshop-with-ai)
+- [Agentic AI Systems Design](https://celorisdesigns.com/courses/agentic-ai-systems-design-build-deploy)
 
 ## Reference Links
-- [Detailed Site Catalog](https://celorisdesigns.com/llms-full.txt) - Detailed courses syllabi and summaries.
+- [Detailed Site Catalog](https://celorisdesigns.com/llms-full.txt)
 - [Official Website](https://celorisdesigns.com)

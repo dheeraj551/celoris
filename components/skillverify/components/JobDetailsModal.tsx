@@ -12,7 +12,8 @@ import {
   Award,
   Loader2,
   Copy,
-  Check
+  Check,
+  Share2
 } from 'lucide-react';
 import { JobListing, UserProfile, UserTierLevel } from '../types';
 import { LEVEL_TIERS } from '../data/mockData';
@@ -307,8 +308,20 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
         </div>
 
         {/* Footer Actions */}
-        <div className="p-4 bg-[#121522] border-t border-white/[0.08] flex items-center justify-end gap-4">
-          <div className="flex items-center gap-3">
+        <div className="p-4 bg-[#121522] border-t border-white/[0.08] flex flex-wrap items-center justify-between gap-3">
+          <a
+            href={`https://wa.me/?text=${encodeURIComponent(
+              `💼 Verified Remote Role on Celoris:\n*${job.title}* (${job.salaryRange} · ${job.location})\n\nPass a quick skill check & get an instant Interview Code:\n👉 https://celorisdesigns.com/job-center`
+            )}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-semibold transition-colors"
+          >
+            <Share2 className="w-3.5 h-3.5" />
+            <span>Share on WhatsApp</span>
+          </a>
+
+          <div className="flex items-center gap-3 ml-auto">
             <button
               type="button"
               onClick={onClose}

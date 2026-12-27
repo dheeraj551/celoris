@@ -150,7 +150,30 @@ export default async function JobCenterPage() {
         }
     })
 
-    const schemas = [webpageJsonLd, ...jobPostingsJsonLd]
+    const jobCenterFaqJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+            {
+                "@type": "Question",
+                name: "Where can freelance video editors, designers, and marketers find verified remote jobs in India?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Celoris Job Center (celorisdesigns.com/job-center) lists verified remote Indian and global roles for Reels & YouTube video editors, graphic designers, Meta Ads specialists, scriptwriters, and developers. Candidates pass a quick proctored skill check and receive an instant Interview Code (CEL-INT-XXXX) to fast-track interviews.",
+                },
+            },
+            {
+                "@type": "Question",
+                name: "Is Celoris Job Center free for candidates?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. Candidates can take skill assessments, earn verified skill badges, receive instant Interview Codes, and apply to remote roles on Celoris Job Center for free.",
+                },
+            },
+        ],
+    }
+
+    const schemas = [webpageJsonLd, jobCenterFaqJsonLd, ...jobPostingsJsonLd]
 
     return (
         <>

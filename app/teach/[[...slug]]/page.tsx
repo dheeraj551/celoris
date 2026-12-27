@@ -275,11 +275,42 @@ export default async function TeachPage({
         publisher: { "@type": "Organization", name: "Celoris Designs LLP", url: "https://celorisdesigns.com" },
     }
 
+    const faqJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+            {
+                "@type": "Question",
+                name: "How can online trainers and tutors in India find students with 0% commission?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "On Celoris (celorisdesigns.com/teach), independent trainers apply for free to organic student learning inquiries and keep 100% of their teaching fees with 0% commission, zero Pro membership traps, and zero pay-per-lead coin burn.",
+                },
+            },
+            {
+                "@type": "Question",
+                name: "How many trainers can apply to a single student inquiry on Celoris?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Every student inquiry on Celoris is strictly capped at a maximum of 3 trainers and automatically closes once 3 trainers apply, preventing crowded bidding wars.",
+                },
+            },
+            {
+                "@type": "Question",
+                name: "How does Celoris pricing work for trainers?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Applying to student inquiries and chatting with students on Celoris is free. Trainers only pay a flat ₹100 per hour in Celoris Credits for the built-in HD Celoris Live Classroom once a student confirms a demo or class.",
+                },
+            },
+        ],
+    }
+
     return (
         <>
             <script
                 type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(webpageJsonLd) }}
+                dangerouslySetInnerHTML={{ __html: JSON.stringify([webpageJsonLd, faqJsonLd]).replace(/</g, '\\u003c') }}
             />
             <TeachGate
                 initialSlug={slug}

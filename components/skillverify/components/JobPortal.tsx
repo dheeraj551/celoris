@@ -15,6 +15,7 @@ import {
   Clock,
   SlidersHorizontal,
   Zap,
+  Share2,
 } from 'lucide-react';
 import { JobListing, JobTier, UserProfile } from '../types';
 import { AnimatedTooltip } from './AnimatedTooltip';
@@ -522,7 +523,19 @@ export const JobPortal: React.FC<JobPortalProps> = ({
                       </span>
                     )}
 
-                    <div className="shrink-0">
+                    <div className="shrink-0 flex items-center gap-2">
+                      <a
+                        href={`https://wa.me/?text=${encodeURIComponent(
+                          `💼 Verified Remote Role on Celoris:\n*${job.title}* (${job.salaryRange} · ${job.location})\n\nPass a quick skill check & get an instant Interview Code:\n👉 https://celorisdesigns.com/job-center`
+                        )}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={(e) => e.stopPropagation()}
+                        title="Share this role on WhatsApp"
+                        className="p-2 rounded-full bg-white/[0.06] hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-neutral-300 hover:text-emerald-300 transition-colors"
+                      >
+                        <Share2 className="w-3.5 h-3.5" />
+                      </a>
                       {isApplied ? (
                         <span className="px-3.5 py-2 rounded-full bg-emerald-500/15 text-emerald-300 text-xs font-bold inline-flex items-center gap-1.5 border border-emerald-500/30">
                           <CheckCircle2 className="w-3.5 h-3.5" />

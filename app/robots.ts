@@ -27,13 +27,21 @@ export default function robots(): MetadataRoute.Robots {
                     '/blog/',
                     '/courses/',
                     '/learn/',
+                    '/teach/',
+                    '/teach',
+                    '/classrooms',
+                    '/prompt-box',
+                    '/video-studio',
+                    '/image-studio',
                     '/ai-tools/',
                     '/free-image-editor',
                     '/open-psd-online',
                     '/cloud',
                     '/photolite',
                     '/job-center',
-                    '/free-courses-with-certificate'
+                    '/free-courses-with-certificate',
+                    '/llms.txt',
+                    '/llms-full.txt'
                 ],
                 disallow: ['/admin/', '/api/'],
             }

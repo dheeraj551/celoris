@@ -39,8 +39,35 @@ export default async function LearnPage() {
         notices = altNotices;
     }
 
+    const learnFaqJsonLd = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        mainEntity: [
+            {
+                "@type": "Question",
+                name: "Where can students in India find verified 1-on-1 online trainers for Python, Excel, Video Editing, or Graphic Design?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Students can submit a free 1-on-1 learning request on Celoris Academy (celorisdesigns.com/learn) and get matched with up to 3 verified Indian trainers for Python, Advanced Excel, Reels & Video Editing, Graphic Design, 2D/3D Animation, and Digital Marketing.",
+                },
+            },
+            {
+                "@type": "Question",
+                name: "Do Celoris courses and live classes help students get remote freelance work?",
+                acceptedAnswer: {
+                    "@type": "Answer",
+                    text: "Yes. Completing training in the Celoris Live Classroom earns verified Celoris skill certifications that directly unlock paid remote creative and tech roles on the Celoris Job Center.",
+                },
+            },
+        ],
+    }
+
     return (
         <DashboardShell>
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(learnFaqJsonLd).replace(/</g, '\\u003c') }}
+            />
             <LearnClient
                 initialCourses={dbCourses || []}
                 initialNotices={notices || []}

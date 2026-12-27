@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Search, Filter, Mail, Phone, Calendar, MoreVertical, CheckCircle, XCircle, Clock, RefreshCw, Loader2, ChevronLeft, ChevronRight, ClipboardCheck, X, PartyPopper, MessageSquare, Lock, Sparkles, Send, Shield, AlertCircle, PhoneCall, Video, Radio, ExternalLink, Users } from 'lucide-react';
+import { Search, Filter, Mail, Phone, Calendar, MoreVertical, CheckCircle, XCircle, Clock, RefreshCw, Loader2, ChevronLeft, ChevronRight, ClipboardCheck, X, PartyPopper, MessageSquare, Lock, Sparkles, Send, Shield, AlertCircle, PhoneCall, Video, Radio, ExternalLink, Users, Share2 } from 'lucide-react';
 import { createClient } from '@/lib/supabase-client';
 import { formatDistanceToNow } from 'date-fns';
 import { useAuth } from '@/components/providers/AuthProvider';
@@ -1115,6 +1115,20 @@ export function TrainerEnquiries() {
                                 <ClipboardCheck className="h-3.5 w-3.5" />
                                 Apply
                               </motion.button>
+                            )}
+
+                            {!isClosed && (
+                              <a
+                                href={`https://wa.me/?text=${encodeURIComponent(
+                                  `🎓 Live Student Teaching Inquiry on Celoris (0% Commission · Max 3 Trainers):\n*${enquiry.course || '1-on-1 Training'}* — ${enquiry.mode || 'Online'}${enquiry.location ? ` (${enquiry.location})` : ''}${enquiry.budget ? ` · ${enquiry.budget}` : ''}\nSlots: ${appliedCount}/${MAX_APPLICANTS} applied\n\nApply free & keep 100% of your fees:\n👉 https://celorisdesigns.com/teach`
+                                )}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                title="Share this open inquiry with another trainer on WhatsApp"
+                                className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-colors"
+                              >
+                                <Share2 className="h-4 w-4" />
+                              </a>
                             )}
 
                             <motion.button
