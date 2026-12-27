@@ -24,6 +24,46 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'photo-to-illustration-cozy-reading-memory-card',
+    title: 'Quiet Afternoon — 50/50 Real Photo + Storybook Illustration Memory Card',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '3:4 · Split Memory Card',
+    previewImage: '/api/social/media/promptbox_img17.jpg',
+    shortSummary:
+      'Collectible vertical 3:4 split memory card pairing a natural-light weekend reading photograph on top with a nostalgic hand-drawn pastel illustration on cream cotton paper below and vintage serif poetry.',
+    featured: true,
+    proTip:
+      'Upload your own candid photo (coffee date, travel window, or cozy reading nook) as an image reference and swap the [Scene Setup] description to turn any personal moment into a matching Photo + Storybook Illustration postcard.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `[Scene Setup] Vertical 3:4 "Real-life Photo + Minimalist Illustration" memory card. Scene: A reading corner in a living room on a weekend afternoon. A person is curled up on a beige sofa, covered by a knitted blanket and reading a book. Beside them, a wooden side table holds a cup of hot tea, a pair of glasses, and a plate of small cookies. A floor lamp is illuminated, and outside the window, it is a soft, overcast day.
+
+[Layout]
+- Divided into two equal 50% horizontal sections.
+- Top section: Realistic photographic quality, naturally cropped, preserving the soft indoor ambient light with subtle color grading.
+- Bottom section: A cream-white handmade paper background. The illustration is centered horizontally, occupying 63–67% of the width, with generous negative space.
+
+[Illustration Style]
+- Whimsical, "creamy" editorial style: Rounded, soft geometric color blocks combined with delicate hand-drawn lines, possessing a charming, slightly imperfect, artisanal quality.
+- The aesthetic is soft, clean, and tranquil—minimalist in approach, avoiding realistic rendering.
+- Lines may have a slight, intentional wobble; the figure is defined by their silhouette, posture, the blanket, and their hairstyle, with facial features simplified.
+
+[Color Palette]
+- Creamy, candy-inspired tones: milky apricot, oatmeal beige, peach pink, misty gray-blue, and warm yellow—characterized by low saturation and high brightness.
+- Flat color fills with soft, clear layering; no gradients, highlights, or 3D effects.
+
+[Texture]
+- Crayon and pastel-like textures: visible paper grain, fine speckling, uneven pigment application, and worn edges.
+- Evokes a page from a warm, vintage children’s book—soft, nostalgic, and collectible.
+
+[Typography]
+- Two short lines of English text positioned directly below the illustration, reflecting themes of leisure, afternoon, or solitude. Set in a small, vintage-style serif font, left-aligned; if the text cannot be rendered clearly, leave the space blank. No other readable text.
+
+[Negative Constraints]
+Do not add or remove primary subjects; avoid realism, watercolor, anime, manga, vector clip art, oil painting, heavy impasto, 3D, logos, watermarks, black borders, UI elements, or extraneous decorations.`,
+  },
+  {
     id: 'skyline-sunglasses-low-angle-street-editorial',
     title: 'Skyline Forced-Perspective — Low-Angle Street-Fashion Editorial',
     category: 'Image Prompts',
