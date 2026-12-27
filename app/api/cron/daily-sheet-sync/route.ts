@@ -125,6 +125,7 @@ function inferBadge(title: string, skills: string[]): string {
 }
 
 function buildDigestHtml(opts: {
+  recipientEmail?: string
   recipientName: string
   segment: string
   issueDate: string
@@ -475,7 +476,11 @@ function buildDigestHtml(opts: {
                   Celoris Designs LLP · Infinity Tower, Cyber City, Gurgaon, Haryana
                 </p>
                 <p style="font-size:11px;color:#6B7280;margin:0;">
-                  You received this dispatch from Celoris. Reply <strong>STOP</strong> anytime to unsubscribe.
+                  You received this dispatch from Celoris. ${
+                    opts.recipientEmail
+                      ? `<a href="https://celorisdesigns.com/api/newsletter/unsubscribe?email=${encodeURIComponent(opts.recipientEmail)}" style="color:#9CA3AF;text-decoration:underline;">Unsubscribe in 1 click</a> or reply <strong>STOP</strong> anytime.`
+                      : 'Reply <strong>STOP</strong> anytime to unsubscribe.'
+                  }
                 </p>
               </td>
             </tr>
@@ -614,9 +619,27 @@ export async function GET(req: NextRequest) {
 
     const admin: any = createSupabaseClientForServer()
 
+    // Load global unsubscribe suppression list so unsubscribed users NEVER get re-emailed
+    // (even if they still exist in Google Sheets, profiles, or past applications)
+    const unsubscribedSet = new Set<string>()
+    try {
+      const { data: unsubRows } = await admin
+        .from('newsletter_subscribers')
+        .select('email')
+        .or('is_active.eq.false,unsubscribed_at.not.is.null')
+        .limit(2000)
+      for (const r of unsubRows || []) {
+        const e = cleanEmail(r.email)
+        if (e) unsubscribedSet.add(e)
+      }
+    } catch (unsubErr) {
+      console.error('[daily-sheet-sync] unsubscribe lookup failed:', unsubErr)
+    }
+
     // Auto-feed unique emails from registered trainers, lead applicants & platform profiles (capped at 300/day)
     const contactMap = new Map<string, { email: string; name: string; segment: string; active: boolean }>()
     for (const c of sheetContacts) {
+      if (unsubscribedSet.has(c.email)) continue
       if (!contactMap.has(c.email)) contactMap.set(c.email, c)
     }
     const sheetContactCount = contactMap.size
@@ -632,6 +655,7 @@ export async function GET(req: NextRequest) {
       const addPlatformContact = (rawEmail: unknown, rawName: unknown, segment: string) => {
         const email = cleanEmail(rawEmail)
         if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return
+        if (unsubscribedSet.has(email)) return
         if (contactMap.has(email) || contactMap.size >= BREVO_DAILY_CAP) return
         contactMap.set(email, {
           email,
@@ -802,6 +826,7 @@ export async function GET(req: NextRequest) {
       for (const c of recipients) {
         try {
           const htmlContent = buildDigestHtml({
+            recipientEmail: c.email,
             recipientName: c.name,
             segment: c.segment,
             issueDate,
