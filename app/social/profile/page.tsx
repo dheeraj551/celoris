@@ -33,12 +33,19 @@ import {
 } from "lucide-react"
 import { useAuth } from "@/components/providers/AuthProvider"
 import { motion, AnimatePresence } from "framer-motion"
+import {
+  XpEvolvingAvatar,
+  AVATAR_STAGES,
+  getAvatarStageForXp,
+  canUseCustomSocialPhoto,
+} from "@/components/social/XpEvolvingAvatar"
 import { PageWrapper } from "@/components/PageWrapper"
 import { EliteUpgradeDialog } from "@/components/EliteUpgradeDialog"
 
 export default function SocialProfilePage() {
   const { user, profile: authProfile, refreshProfile, loading: authLoading } = useAuth()
   const [profile, setProfile] = useState<any>(null)
+  const [lifetimeXp, setLifetimeXp] = useState<number>(0)
   const [preferences, setPreferences] = useState<any>(null)
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
@@ -78,10 +85,14 @@ export default function SocialProfilePage() {
     if (!user) return
     try {
       const supabase = createClient()
-      const [{ data: profile }, { data: userProfile }] = await Promise.all([
+      const [{ data: profile }, { data: userProfile }, { data: xpWallet }] = await Promise.all([
         supabase.from('users').select('*').eq('id', user.id).maybeSingle(),
         supabase.from('profiles').select('contact').eq('id', user.id).maybeSingle(),
+        (supabase as any).from('xp_wallets').select('lifetime_xp').eq('user_id', user.id).maybeSingle(),
       ])
+      if (xpWallet && typeof xpWallet.lifetime_xp === 'number') {
+        setLifetimeXp(xpWallet.lifetime_xp)
+      }
 
       if (profile) {
         const profileData = profile as any
@@ -249,6 +260,13 @@ export default function SocialProfilePage() {
   }
 
   const uploadProfilePhoto = async (file: File) => {
+    if (!canUseCustomSocialPhoto(profile)) {
+      setMessage({
+        type: 'error',
+        text: 'Personal Photo DP is unlocked for Pro members, Credit holders, and Verified Trainers. Free accounts evolve their Celoris XP Avatar automatically!',
+      })
+      return
+    }
     try {
       setUploadingPhoto(true)
       const supabase = createClient()
@@ -309,6 +327,8 @@ export default function SocialProfilePage() {
   }
 
   const isPremium = profile?.subscription_status === 'premium'
+  const canCustomPhoto = canUseCustomSocialPhoto(profile)
+  const avatarStage = getAvatarStageForXp(lifetimeXp)
   const currentRole = (profile?.role || authProfile?.role || '').toLowerCase()
   const isAdminUser = currentRole === 'admin' || currentRole === 'superadmin'
   const requestedRole = (profile?.requested_role || '').toLowerCase()
@@ -384,35 +404,44 @@ export default function SocialProfilePage() {
         </AnimatePresence>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-          {/* Sidebar: Photo & Stats */}
+          {/* Sidebar: XP-Evolving Avatar & Pro Custom Photo */}
           <div className="space-y-6">
-            <Card className="relative overflow-hidden bg-gradient-to-br from-[#131b2e] to-[#0c1120] border border-white/10 rounded-[2rem] p-8 shadow-2xl">
-              <div className="absolute -top-10 -right-10 w-56 h-56 bg-gradient-to-br from-teal-400/30 via-blue-500/20 to-purple-500/10 rounded-full blur-3xl pointer-events-none" />
+            <Card className="relative overflow-hidden bg-gradient-to-br from-[#0e151c] to-[#080c12] border border-white/10 rounded-[2rem] p-7 shadow-2xl">
+              <div className="absolute -top-10 -right-10 w-56 h-56 bg-gradient-to-br from-emerald-400/20 via-teal-500/10 to-amber-500/10 rounded-full blur-3xl pointer-events-none" />
               <div className="relative z-10 flex flex-col items-center text-center">
                 <div className="relative">
-                  <div className="w-40 h-40 rounded-full p-[3px] bg-gradient-to-tr from-teal-400 via-blue-500 to-purple-500 shadow-xl">
-                    <div className="w-full h-full rounded-full bg-[#0a0e1f] flex items-center justify-center overflow-hidden relative">
-                      <img
-                        src={profile?.profile_pic_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(formData.full_name || 'User')}&background=0a0e1f&color=2dd4bf&size=256&format=png`}
-                        alt="Profile"
-                        className="w-full h-full object-cover rounded-full"
-                        onError={(e) => {
-                          (e.target as HTMLImageElement).src = `https://ui-avatars.com/api/?name=${encodeURIComponent(formData.full_name || 'User')}&background=0a0e1f&color=2dd4bf&size=256&format=png`;
-                        }}
+                  <div className="w-40 h-40 rounded-full p-[3px] bg-gradient-to-tr from-emerald-400 via-teal-400 to-[#FACC15] shadow-xl">
+                    <div className="w-full h-full rounded-full bg-[#070b10] flex items-center justify-center overflow-hidden relative">
+                      <XpEvolvingAvatar
+                        lifetimeXp={lifetimeXp}
+                        customPhotoUrl={profile?.profile_pic_url}
+                        allowCustomPhoto={canCustomPhoto}
+                        alt={formData.full_name || 'Celoris Creator'}
                       />
                       {uploadingPhoto && (
-                        <div className="absolute inset-0 bg-[#0a0e1f]/80 flex items-center justify-center rounded-full">
-                          <div className="animate-spin rounded-full h-8 w-8 border-4 border-blue-400 border-t-transparent"></div>
+                        <div className="absolute inset-0 bg-[#070b10]/80 flex items-center justify-center rounded-full">
+                          <div className="animate-spin rounded-full h-8 w-8 border-4 border-emerald-400 border-t-transparent"></div>
                         </div>
                       )}
                     </div>
                   </div>
-                  <button
-                    onClick={() => fileInputRef.current?.click()}
-                    className="absolute bottom-1 right-1 w-10 h-10 rounded-full bg-white/10 backdrop-blur border border-white/20 flex items-center justify-center hover:bg-white/20 transition-all"
-                  >
-                    <Camera className="h-4 w-4 text-white" />
-                  </button>
+                  {canCustomPhoto ? (
+                    <button
+                      onClick={() => fileInputRef.current?.click()}
+                      title="Upload custom photo"
+                      className="absolute bottom-1 right-1 w-10 h-10 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#05070A] border-2 border-[#080c12] flex items-center justify-center transition-all shadow-lg cursor-pointer"
+                    >
+                      <Camera className="h-4 w-4" />
+                    </button>
+                  ) : (
+                    <Link
+                      href="/pricing"
+                      title="Upgrade to Pro to unlock Personal Photo DP"
+                      className="absolute bottom-1 right-1 w-10 h-10 rounded-full bg-[#0B0F14] hover:bg-[#141b24] text-[#FACC15] border-2 border-[#FACC15]/50 flex items-center justify-center transition-all shadow-lg"
+                    >
+                      <Lock className="h-4 w-4" />
+                    </Link>
+                  )}
                   <input
                     ref={fileInputRef}
                     type="file"
@@ -421,16 +450,71 @@ export default function SocialProfilePage() {
                     className="hidden"
                   />
                 </div>
-                <h3 className="mt-6 text-lg font-bold text-white">Your Profile Picture</h3>
-                <p className="text-sm text-slate-400 mt-1">A picture helps others recognize you.</p>
-                <Button
-                  onClick={() => fileInputRef.current?.click()}
-                  disabled={uploadingPhoto}
-                  className="mt-6 w-full h-12 rounded-full bg-gradient-to-r from-teal-400 via-blue-500 to-purple-600 hover:opacity-90 text-white font-semibold text-sm shadow-lg shadow-blue-500/20 border-none transition-opacity"
-                >
-                  <Camera className="h-4 w-4 mr-2" />
-                  {uploadingPhoto ? 'Uploading...' : 'Change Photo'}
-                </Button>
+
+                {/* Current XP Evolution Stage */}
+                <div className="mt-5 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/[0.06] border border-white/10 text-[11px] font-bold tracking-wide" style={{ color: avatarStage.current.accent }}>
+                  <span>Lv {avatarStage.level}</span>
+                  <span className="text-white/30">·</span>
+                  <span>{avatarStage.current.name}</span>
+                </div>
+
+                <h3 className="mt-3 text-lg font-bold text-white">
+                  {canCustomPhoto ? 'Your Creator Identity' : 'XP-Evolving Avatar'}
+                </h3>
+                <p className="text-xs text-slate-400 mt-1 leading-relaxed max-w-[240px]">
+                  {avatarStage.next
+                    ? `${avatarStage.current.tagline}. Earn ${avatarStage.xpToNextStage.toLocaleString('en-IN')} more XP to evolve into ${avatarStage.next.name}!`
+                    : `${avatarStage.current.tagline}. Maximum evolution unlocked!`}
+                </p>
+
+                {/* 6-Stage Mini Evolution Strip */}
+                <div className="mt-5 w-full grid grid-cols-6 gap-1.5 pt-4 border-t border-white/10">
+                  {AVATAR_STAGES.map((s) => {
+                    const unlocked = avatarStage.level >= s.minLevel
+                    const isCurrent = s.stage === avatarStage.current.stage
+                    return (
+                      <div
+                        key={s.stage}
+                        title={`Lv ${s.minLevel}: ${s.name} — ${s.tagline}`}
+                        className={`relative rounded-full p-0.5 transition-all ${
+                          isCurrent
+                            ? 'ring-2 ring-emerald-400 scale-105'
+                            : unlocked
+                              ? 'opacity-90'
+                              : 'opacity-30 grayscale'
+                        }`}
+                      >
+                        <div className="w-full aspect-square rounded-full overflow-hidden">
+                          <XpEvolvingAvatar lifetimeXp={s.minXp} allowCustomPhoto={false} />
+                        </div>
+                      </div>
+                    )
+                  })}
+                </div>
+
+                {canCustomPhoto ? (
+                  <Button
+                    onClick={() => fileInputRef.current?.click()}
+                    disabled={uploadingPhoto}
+                    className="mt-5 w-full h-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-[#05070A] font-bold text-sm shadow-lg shadow-emerald-500/20 border-none transition-colors cursor-pointer"
+                  >
+                    <Camera className="h-4 w-4 mr-2" />
+                    {uploadingPhoto ? 'Uploading...' : 'Upload Personal Photo'}
+                  </Button>
+                ) : (
+                  <div className="mt-5 w-full space-y-2">
+                    <Link
+                      href="/pricing"
+                      className="w-full h-11 rounded-full bg-[#FACC15] hover:bg-[#fde047] text-[#05070A] font-extrabold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg transition-colors"
+                    >
+                      <Crown className="h-4 w-4" />
+                      <span>Unlock Personal Photo (Pro)</span>
+                    </Link>
+                    <p className="text-[11px] text-slate-500">
+                      Free Creator Hub accounts use evolving XP avatars to keep the community fun &amp; spam-free.
+                    </p>
+                  </div>
+                )}
               </div>
             </Card>
 

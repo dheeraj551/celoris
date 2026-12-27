@@ -33,6 +33,7 @@ import {
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { XpEvolvingAvatar, canUseCustomSocialPhoto } from "@/components/social/XpEvolvingAvatar"
 import { useRouter } from "next/navigation"
 import { AdUnit } from "@/components/AdUnit"
 import InstagramPosts from "@/components/InstagramPosts"
@@ -88,18 +89,25 @@ export function UserProfileDialog({ userId, open, onOpenChange }: UserProfileDia
         try {
             setLoading(true)
             const supabase = createClient()
-            const { data: profileData, error: profileError } = await supabase
-                .from('users')
-                .select('*')
-                .eq('id', userId)
-                .maybeSingle()
+            const [{ data: profileData, error: profileError }, { data: xpWallet }] = await Promise.all([
+                supabase
+                    .from('users')
+                    .select('*')
+                    .eq('id', userId)
+                    .maybeSingle(),
+                (supabase as any)
+                    .from('xp_wallets')
+                    .select('lifetime_xp')
+                    .eq('user_id', userId)
+                    .maybeSingle(),
+            ])
 
             if (profileError) throw profileError
             if (!profileData) {
                 setError('Profile not found')
                 return
             }
-            setProfile(profileData)
+            setProfile({ ...(profileData as any), lifetime_xp: xpWallet?.lifetime_xp ?? 0 })
 
             if (currentUser && profileData) {
                 const { data: match } = await supabase
@@ -296,12 +304,13 @@ export function UserProfileDialog({ userId, open, onOpenChange }: UserProfileDia
                                         whileHover={{ scale: 1.05 }}
                                         className="w-40 h-40 rounded-[2.5rem] border-8 border-[#080808] overflow-hidden shadow-2xl bg-[#0d1321] relative group"
                                     >
-                                        <img
-                                            src={profile.profile_pic_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile.full_name || profile.username)}&background=10b981&color=fff&size=200`}
-                                            alt={profile.full_name}
-                                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                                            onContextMenu={(e) => e.preventDefault()}
-                                            draggable={false}
+                                        <XpEvolvingAvatar
+                                            lifetimeXp={profile.lifetime_xp ?? 0}
+                                            customPhotoUrl={profile.profile_pic_url}
+                                            allowCustomPhoto={canUseCustomSocialPhoto(profile)}
+                                            alt={profile.full_name || profile.username}
+                                            className="rounded-none"
+                                            showStageBadge={!canUseCustomSocialPhoto(profile)}
                                         />
                                         <div className="absolute inset-0 bg-gradient-to-t from-black/20 via-transparent to-transparent pointer-events-none" />
                                     </motion.div>
