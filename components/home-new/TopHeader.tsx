@@ -53,6 +53,7 @@ import {
     DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { XpEvolvingAvatar, canUseCustomSocialPhoto } from "@/components/social/XpEvolvingAvatar";
 import { Button } from '@/components/ui/button';
 import { MandatoryPhoneModal } from '@/components/auth/MandatoryPhoneModal';
 
@@ -408,15 +409,14 @@ export function TopHeader({ headerContent }: { headerContent?: React.ReactNode }
                                     variant="ghost"
                                     className="relative h-8 w-8 rounded-full p-0 border border-white/20 hover:border-emerald-400/60 transition-all duration-300 hover:scale-105 shadow-[0_0_12px_rgba(0,0,0,0.5)] hover:shadow-[0_0_16px_rgba(16,185,129,0.35)] cursor-pointer overflow-hidden group"
                                 >
-                                    <Avatar className="h-8 w-8">
-                                        <AvatarImage
-                                            src={profile?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.full_name || user.email || 'User')}&background=10b981&color=fff`}
+                                    <div className="h-8 w-8 rounded-full overflow-hidden">
+                                        <XpEvolvingAvatar
+                                            lifetimeXp={(profile as any)?.lifetime_xp ?? 0}
+                                            customPhotoUrl={(profile as any)?.profile_pic_url || profile?.avatar_url}
+                                            allowCustomPhoto={canUseCustomSocialPhoto(profile)}
                                             alt={profile?.full_name || 'User'}
                                         />
-                                        <AvatarFallback className="bg-gradient-to-tr from-emerald-500 to-teal-400 text-black font-bold text-[10px]">
-                                            {profile?.full_name?.charAt(0) || user.email?.charAt(0) || 'U'}
-                                        </AvatarFallback>
-                                    </Avatar>
+                                    </div>
                                 </Button>
                             </DropdownMenuTrigger>
                             <DropdownMenuContent
@@ -425,15 +425,14 @@ export function TopHeader({ headerContent }: { headerContent?: React.ReactNode }
                             >
                                 {/* User Profile Card */}
                                 <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/[0.08] mb-2 flex items-center gap-2.5">
-                                    <Avatar className="h-9 w-9 border border-white/15 shrink-0 shadow-sm">
-                                        <AvatarImage
-                                            src={profile?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.full_name || user.email || 'User')}&background=10b981&color=fff`}
+                                    <div className="h-9 w-9 rounded-full overflow-hidden border border-white/15 shrink-0 shadow-sm">
+                                        <XpEvolvingAvatar
+                                            lifetimeXp={(profile as any)?.lifetime_xp ?? 0}
+                                            customPhotoUrl={(profile as any)?.profile_pic_url || profile?.avatar_url}
+                                            allowCustomPhoto={canUseCustomSocialPhoto(profile)}
                                             alt={profile?.full_name || 'User'}
                                         />
-                                        <AvatarFallback className="bg-gradient-to-tr from-emerald-500 to-teal-400 text-black font-bold text-xs">
-                                            {profile?.full_name?.charAt(0) || user.email?.charAt(0) || 'U'}
-                                        </AvatarFallback>
-                                    </Avatar>
+                                    </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center justify-between gap-1">
                                             <p className="text-xs font-bold text-white tracking-tight truncate">
@@ -826,15 +825,14 @@ export function TopHeader({ headerContent }: { headerContent?: React.ReactNode }
                                 {user ? (
                                     <div className="pt-4 mt-2 border-t border-white/10 space-y-3 pb-6">
                                         <div className="flex items-center gap-3 p-3 rounded-2xl bg-white/[0.04] border border-white/[0.08]">
-                                            <Avatar className="h-10 w-10 border border-white/15 shrink-0 shadow-sm">
-                                                <AvatarImage
-                                                    src={profile?.avatar_url || `https://ui-avatars.com/api/?name=${encodeURIComponent(profile?.full_name || user.email || 'User')}&background=10b981&color=fff`}
+                                            <div className="h-10 w-10 rounded-full overflow-hidden border border-white/15 shrink-0 shadow-sm">
+                                                <XpEvolvingAvatar
+                                                    lifetimeXp={(profile as any)?.lifetime_xp ?? 0}
+                                                    customPhotoUrl={(profile as any)?.profile_pic_url || profile?.avatar_url}
+                                                    allowCustomPhoto={canUseCustomSocialPhoto(profile)}
                                                     alt={profile?.full_name || 'User'}
                                                 />
-                                                <AvatarFallback className="bg-gradient-to-tr from-emerald-500 to-teal-400 text-black font-bold text-xs">
-                                                    {profile?.full_name?.charAt(0) || user.email?.charAt(0) || 'U'}
-                                                </AvatarFallback>
-                                            </Avatar>
+                                            </div>
                                             <div className="flex-1 min-w-0">
                                                 <p className="text-xs font-bold text-white tracking-tight truncate">
                                                     {profile?.full_name || user.email?.split('@')[0]}

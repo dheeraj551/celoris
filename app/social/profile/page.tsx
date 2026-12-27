@@ -374,11 +374,11 @@ export default function SocialProfilePage() {
               <Button
                 variant="ghost"
                 size="sm"
-                onClick={() => router.push('/social')}
+                onClick={() => router.push('/')}
                 className="bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white rounded-full border border-white/10 px-5 mb-4"
               >
                 <ArrowLeft className="h-4 w-4 mr-2" />
-                Go Back
+                Back to Home
               </Button>
             </motion.div>
             <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight">
@@ -841,7 +841,7 @@ export default function SocialProfilePage() {
                   asChild
                   className="w-full sm:w-auto h-12 px-10 bg-white/5 border border-white/10 hover:bg-white/10 text-slate-300 hover:text-white rounded-full font-semibold text-sm"
                 >
-                  <Link href="/social">Cancel</Link>
+                  <Link href="/">Cancel</Link>
                 </Button>
               </motion.div>
               <motion.div whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} className="w-full sm:w-auto">

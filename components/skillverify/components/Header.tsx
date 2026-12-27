@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import { XpEvolvingAvatar, canUseCustomSocialPhoto } from '@/components/social/XpEvolvingAvatar';
 import {
   ShieldCheck,
   Sparkles,
@@ -280,11 +281,14 @@ export const Header: React.FC<HeaderProps> = ({
             }`}
           >
             <div className="relative w-7 h-7 shrink-0">
-              <img
-                src={avatarUrl}
-                alt={authProfile?.full_name || 'User'}
-                className="w-7 h-7 rounded-full object-cover border border-white/20 shadow-inner"
-              />
+              <div className="w-7 h-7 rounded-full overflow-hidden border border-white/20 shadow-inner">
+                <XpEvolvingAvatar
+                  lifetimeXp={user.currentXP}
+                  customPhotoUrl={authProfile?.profile_pic_url || authProfile?.avatar_url}
+                  allowCustomPhoto={canUseCustomSocialPhoto(authProfile)}
+                  alt={authProfile?.full_name || 'User'}
+                />
+              </div>
               <span
                 className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold text-black border border-black shadow-xs"
                 style={{ backgroundColor: currentTierInfo.color }}
@@ -316,11 +320,14 @@ export const Header: React.FC<HeaderProps> = ({
                 <div className="flex items-center justify-between">
                   <div className="flex items-center gap-2">
                     <div className="relative w-8 h-8 shrink-0">
-                      <img
-                        src={avatarUrl}
-                        alt={authProfile?.full_name || 'User'}
-                        className="w-8 h-8 rounded-full object-cover border border-white/20 shadow-xs"
-                      />
+                      <div className="w-8 h-8 rounded-full overflow-hidden border border-white/20 shadow-xs">
+                        <XpEvolvingAvatar
+                          lifetimeXp={user.currentXP}
+                          customPhotoUrl={authProfile?.profile_pic_url || authProfile?.avatar_url}
+                          allowCustomPhoto={canUseCustomSocialPhoto(authProfile)}
+                          alt={authProfile?.full_name || 'User'}
+                        />
+                      </div>
                       <span
                         className="absolute -bottom-1 -right-1 w-4 h-4 rounded-full flex items-center justify-center text-[8px] font-bold text-black border border-black shadow-xs"
                         style={{ backgroundColor: currentTierInfo.color }}
