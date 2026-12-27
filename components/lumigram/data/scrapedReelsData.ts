@@ -1,8 +1,2238 @@
 import { Post } from "../types";
 
-// 78 Trending Viral Reels hosted on Cloudflare R2 (/api/social/media/)
+// 98 Trending Viral Reels hosted on Cloudflare R2 (/api/social/media/)
 // With automated realistic contextual comments & engagement
 export const SCRAPED_VIRAL_REELS: Post[] = [
+  {
+    "id": "reel_DAlPtEYISfI",
+    "userId": "user_filmy.humour_",
+    "user": {
+      "id": "user_filmy.humour_",
+      "username": "filmy.humour_",
+      "name": "Filmy.humour",
+      "avatar": "/api/social/media/avatar_filmy.humour_.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 890403,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DAlPtEYISfI.mp4"
+    ],
+    "thumbnail": "/api/social/media/DAlPtEYISfI_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Chota chatri comedy scene \n\n#comedy #bollywood #legendary #viral #trending",
+    "likesCount": 1978674,
+    "commentsCount": 4657,
+    "createdAt": "2026-12-27T17:13:39.417Z",
+    "tags": [
+      "comedy",
+      "bollywood",
+      "legendary",
+      "viral",
+      "trending"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DAlPtEYISfI_1",
+        "postId": "reel_DAlPtEYISfI",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 9613,
+          "followingCount": 260,
+          "postsCount": 52,
+          "isOnline": true
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T17:27:39.417Z",
+        "likesCount": 107,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DAlPtEYISfI_2",
+        "postId": "reel_DAlPtEYISfI",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10472,
+          "followingCount": 177,
+          "postsCount": 61,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T17:41:39.417Z",
+        "likesCount": 254,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DAlPtEYISfI_3",
+        "postId": "reel_DAlPtEYISfI",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 4131,
+          "followingCount": 485,
+          "postsCount": 26,
+          "isOnline": true
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T17:55:39.417Z",
+        "likesCount": 367,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DAlPtEYISfI_4",
+        "postId": "reel_DAlPtEYISfI",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 13511,
+          "followingCount": 533,
+          "postsCount": 14,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T18:09:39.417Z",
+        "likesCount": 81,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DZtUFJrhhUg",
+    "userId": "user_peakcinehub",
+    "user": {
+      "id": "user_peakcinehub",
+      "username": "peakcinehub",
+      "name": "PEAKCINEHUB",
+      "avatar": "/api/social/media/avatar_peakcinehub.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 4060994,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DZtUFJrhhUg.mp4"
+    ],
+    "thumbnail": "/api/social/media/DZtUFJrhhUg_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🎬 Bumm Bumm Bole (2010)\n\n​A heartwarming story of sibling love and sacrifice that proves even the smallest acts of care can overcome the biggest struggles. If you love emotional family dramas and innocent childhood stories, Bumm Bumm Bole is a must-watch.\n\n​When young Pinu accidentally loses his sister Rimzim's only pair of shoes, the two siblings decide to share a single pair of sneakers to save their impoverished family from extra burden. What follows is an innocent race against time every single day, where a pair of shoes carries the weight of sibling devotion and unconditional love.\n\n​IMDb: 5.6/10\nCast: Darsheel Safary, Ziyah Vastani, Atul Kulkarni, Rituparna Sengupta\nDirector: Priyadarshan\nOTT Platform: Amazon Prime Video / YouTube\n​.\n.\nDisclaimer: We do not own the audio and video assets used in the reel above. We do not claim any ownership of the content. No copyright infringement intended. All rights reserved with the rightful owner. DM/Email for credit or removal 🎥\n\n#reelsinstagram #explorepage✨ #bummbummbole #movies #fyp",
+    "likesCount": 9024433,
+    "commentsCount": 73554,
+    "createdAt": "2026-12-27T16:13:43.936Z",
+    "tags": [
+      "reelsinstagram",
+      "explorepage",
+      "bummbummbole",
+      "movies",
+      "fyp"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DZtUFJrhhUg_1",
+        "postId": "reel_DZtUFJrhhUg",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 13934,
+          "followingCount": 292,
+          "postsCount": 44,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T16:27:43.936Z",
+        "likesCount": 146,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DZtUFJrhhUg_2",
+        "postId": "reel_DZtUFJrhhUg",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 8547,
+          "followingCount": 364,
+          "postsCount": 50,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T16:41:43.936Z",
+        "likesCount": 170,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DZtUFJrhhUg_3",
+        "postId": "reel_DZtUFJrhhUg",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10331,
+          "followingCount": 444,
+          "postsCount": 35,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T16:55:43.936Z",
+        "likesCount": 509,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DZtUFJrhhUg_4",
+        "postId": "reel_DZtUFJrhhUg",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 15707,
+          "followingCount": 327,
+          "postsCount": 57,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T17:09:43.936Z",
+        "likesCount": 387,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DZtUFJrhhUg_5",
+        "postId": "reel_DZtUFJrhhUg",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 16608,
+          "followingCount": 344,
+          "postsCount": 46,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T17:23:43.936Z",
+        "likesCount": 133,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DT-ET_4Enix",
+    "userId": "user_filmiwifex",
+    "user": {
+      "id": "user_filmiwifex",
+      "username": "filmiwifex",
+      "name": "FilmiWifeX",
+      "avatar": "/api/social/media/avatar_filmiwifex.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 2423283,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DT-ET_4Enix.mp4"
+    ],
+    "thumbnail": "/api/social/media/DT-ET_4Enix_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🎬 Movie: Action Replayy (2010)\n\nBunty, disillusioned by his parents’ constant fights, develops a fear of marriage. When his girlfriend Tanya pressures him to commit, he visits her eccentric grandfather Professor Anthony Gonsalves, who has built a time-machine. Bunty impulsively travels back to 1975 — the time before his parents, Kishen and Mala, were married — and attempts to bring the two together in love.\n\nAlong the way, he contends with past misunderstandings, rival suitors (including Kundan), and social obstacles of the era. Eventually, Bunty helps his parents fall in love, returns to the present, and finds the family relationships transformed for the better.\n\n🎥 Director: Vipul Amrutlal Shah\n\n🎭 Cast:\nAkshay Kumar as Kishen Kumar Chopra \nAishwarya Rai Bachchan as Mala Malhotra Chopra \nAditya Roy Kapur as Bunty Chopra \nNeha Dhupia as Mona / Maa Jogeshwari \nRannvijay Singh as Kundanlal “Kundan” Kapoor \nOm Puri as Rai Bahadur Dhyanchand Chopra \nKirron Kher as Bholi Devi Malhotra \nRajpal Yadav as Bhiku \nRandhir Kapoor as Professor Anthony Gonsalves \nSudeepa Singh as Tanya Gonsalves \n\n📺 Streaming Platforms: Netflix \n Amazon Prime Video (rent / buy) \n\n#viral #movie #trending #actor #actress #bestmovies #explorepage✨ #cinema #clip #film #bollywood #movies",
+    "likesCount": 5385075,
+    "commentsCount": 11687,
+    "createdAt": "2026-12-27T15:13:49.477Z",
+    "tags": [
+      "viral",
+      "movie",
+      "trending",
+      "actor",
+      "actress",
+      "bestmovies"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DT-ET_4Enix_1",
+        "postId": "reel_DT-ET_4Enix",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 14890,
+          "followingCount": 400,
+          "postsCount": 28,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T15:27:49.477Z",
+        "likesCount": 116,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DT-ET_4Enix_2",
+        "postId": "reel_DT-ET_4Enix",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 4619,
+          "followingCount": 322,
+          "postsCount": 23,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T15:41:49.477Z",
+        "likesCount": 297,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DT-ET_4Enix_3",
+        "postId": "reel_DT-ET_4Enix",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 1438,
+          "followingCount": 503,
+          "postsCount": 48,
+          "isOnline": true
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T15:55:49.477Z",
+        "likesCount": 30,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DT-ET_4Enix_4",
+        "postId": "reel_DT-ET_4Enix",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 6888,
+          "followingCount": 268,
+          "postsCount": 32,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T16:09:49.477Z",
+        "likesCount": 217,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DUmvJIxD-gO",
+    "userId": "user_wag_guy",
+    "user": {
+      "id": "user_wag_guy",
+      "username": "wag_guy",
+      "name": "Harsh",
+      "avatar": "/api/social/media/avatar_wag_guy.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 765801,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DUmvJIxD-gO.mp4"
+    ],
+    "thumbnail": "/api/social/media/DUmvJIxD-gO_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Mummmmmyyyyyyyyy 😭😭😭😭😭😭😭😭\n.\n.\n.\n.\n#animation #hindimemes #connectwithcommunity #wagguy #humor",
+    "likesCount": 1701782,
+    "commentsCount": 6487,
+    "createdAt": "2026-12-27T14:13:54.032Z",
+    "tags": [
+      "animation",
+      "hindimemes",
+      "connectwithcommunity",
+      "wagguy",
+      "humor"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DUmvJIxD-gO_1",
+        "postId": "reel_DUmvJIxD-gO",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 11565,
+          "followingCount": 391,
+          "postsCount": 35,
+          "isOnline": false
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T14:27:54.032Z",
+        "likesCount": 239,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DUmvJIxD-gO_2",
+        "postId": "reel_DUmvJIxD-gO",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 12139,
+          "followingCount": 251,
+          "postsCount": 22,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T14:41:54.032Z",
+        "likesCount": 93,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DUmvJIxD-gO_3",
+        "postId": "reel_DUmvJIxD-gO",
+        "user": {
+          "id": "u_c3",
+          "username": "arjun_cinematics",
+          "name": "Arjun Verma",
+          "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 4846,
+          "followingCount": 235,
+          "postsCount": 28,
+          "isOnline": false
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T14:55:54.032Z",
+        "likesCount": 394,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DUmvJIxD-gO_4",
+        "postId": "reel_DUmvJIxD-gO",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 14432,
+          "followingCount": 322,
+          "postsCount": 48,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T15:09:54.032Z",
+        "likesCount": 114,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DbYqAmBvyRn",
+    "userId": "user_archive.emotion",
+    "user": {
+      "id": "user_archive.emotion",
+      "username": "archive.emotion",
+      "name": "Archive Emotion🎬",
+      "avatar": "/api/social/media/avatar_archive.emotion.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 858122,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DbYqAmBvyRn.mp4"
+    ],
+    "thumbnail": "/api/social/media/DbYqAmBvyRn_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🎬The Great Weddings of Munnes\nThe Great Weddings of Munnes is a Hindi comedy-drama web series directed by Sunil Subramani. Starring Abhishek Banerjee, Barkha Singh, and Aakash Dabhade, the series humorously explores the challenges of arranged marriage through the life of an ordinary man searching for his perfect match.\n\nCast\n• Abhishek Banerjee\n• Barkha Singh\n• Aakash Dabhade\n\nDirector\n• Sunil Subramani\n\nPlot\n\nMunnes, a kind-hearted but unlucky bachelor from a small town, dreams of getting married. However, every potential match falls apart due to unexpected misunderstandings, family pressures, and social expectations. As he continues his search for the ideal life partner, Munnes finds himself in a series of hilarious and heartfelt situations that redefine his understanding of love, relationships, and happiness.\n\nKeywords\n\nComedy, romance, arranged marriage, family, relationships, bachelor life, small-town India, humor, emotions, self-discovery, love, heartwarming.",
+    "likesCount": 1906938,
+    "commentsCount": 4427,
+    "createdAt": "2026-12-27T13:14:01.914Z",
+    "tags": [
+      "Trending",
+      "DelhiNCR",
+      "Reels"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DbYqAmBvyRn_1",
+        "postId": "reel_DbYqAmBvyRn",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 2955,
+          "followingCount": 310,
+          "postsCount": 38,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T13:28:01.914Z",
+        "likesCount": 178,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbYqAmBvyRn_2",
+        "postId": "reel_DbYqAmBvyRn",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 1758,
+          "followingCount": 271,
+          "postsCount": 43,
+          "isOnline": true
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T13:42:01.914Z",
+        "likesCount": 479,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbYqAmBvyRn_3",
+        "postId": "reel_DbYqAmBvyRn",
+        "user": {
+          "id": "u_c3",
+          "username": "arjun_cinematics",
+          "name": "Arjun Verma",
+          "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 1854,
+          "followingCount": 347,
+          "postsCount": 24,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T13:56:01.914Z",
+        "likesCount": 126,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbYqAmBvyRn_4",
+        "postId": "reel_DbYqAmBvyRn",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10354,
+          "followingCount": 326,
+          "postsCount": 30,
+          "isOnline": false
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T14:10:01.914Z",
+        "likesCount": 500,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DgPJ4f9t0bU",
+    "userId": "user_sitaarestudios",
+    "user": {
+      "id": "user_sitaarestudios",
+      "username": "sitaarestudios",
+      "name": "Sitaare Studios",
+      "avatar": "/api/social/media/avatar_sitaarestudios.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 73955,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DgPJ4f9t0bU.mp4"
+    ],
+    "thumbnail": "/api/social/media/DgPJ4f9t0bU_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Main Kon Hun 😂 Bhoot Bangla Funny\n\nLekin kya sirf ek purani haveli ko bechne ke liye ek aadmi bhooton se panga le sakta hai? Kya ek bangla, ek bhoot aur ek jhootha tantrik, in teeno ko ek hi raat me aapas me takra dega?\n\nEnd me aaya wo bhoot wala twist jiska kisi ne socha bhi nahi tha! Aur us twist ke baad Akshay Kumar ka wo ek dialogue sun kar pura theatre taali baja baja ke pagal ho gaya tha!\n\nWatch till end!\n\n#BhootBangla #BhootBanglaExplained #AkshayKumar #BhootBanglaFullMovie #BollywoodMovie HorrorComedy SitaareStudioz",
+    "likesCount": 164346,
+    "commentsCount": 590,
+    "createdAt": "2026-12-27T12:14:05.717Z",
+    "tags": [
+      "BhootBangla",
+      "BhootBanglaExplained",
+      "AkshayKumar",
+      "BhootBanglaFullMovie",
+      "BollywoodMovie"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DgPJ4f9t0bU_1",
+        "postId": "reel_DgPJ4f9t0bU",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 2649,
+          "followingCount": 288,
+          "postsCount": 45,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T12:28:05.717Z",
+        "likesCount": 298,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DgPJ4f9t0bU_2",
+        "postId": "reel_DgPJ4f9t0bU",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 8660,
+          "followingCount": 260,
+          "postsCount": 54,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T12:42:05.717Z",
+        "likesCount": 185,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DgPJ4f9t0bU_3",
+        "postId": "reel_DgPJ4f9t0bU",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 6855,
+          "followingCount": 378,
+          "postsCount": 39,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T12:56:05.717Z",
+        "likesCount": 336,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DgPJ4f9t0bU_4",
+        "postId": "reel_DgPJ4f9t0bU",
+        "user": {
+          "id": "u_c3",
+          "username": "arjun_cinematics",
+          "name": "Arjun Verma",
+          "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 6660,
+          "followingCount": 536,
+          "postsCount": 46,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T13:10:05.717Z",
+        "likesCount": 222,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DBZIicSMABY",
+    "userId": "user_pristinemagindia",
+    "user": {
+      "id": "user_pristinemagindia",
+      "username": "pristinemagindia",
+      "name": "pristine",
+      "avatar": "/api/social/media/avatar_pristinemagindia.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 1494104,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DBZIicSMABY.mp4"
+    ],
+    "thumbnail": "/api/social/media/DBZIicSMABY_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Jada Tez Chalne ki Jarurt Nahi Hai 🤣😂..\n\nFollow For More - @best.comedy.scence \n\n#viral #comedy #trending",
+    "likesCount": 3320233,
+    "commentsCount": 7387,
+    "createdAt": "2026-12-27T11:14:10.967Z",
+    "tags": [
+      "viral",
+      "comedy",
+      "trending"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DBZIicSMABY_1",
+        "postId": "reel_DBZIicSMABY",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 4348,
+          "followingCount": 355,
+          "postsCount": 29,
+          "isOnline": true
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T11:28:10.967Z",
+        "likesCount": 478,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DBZIicSMABY_2",
+        "postId": "reel_DBZIicSMABY",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 4106,
+          "followingCount": 342,
+          "postsCount": 34,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T11:42:10.967Z",
+        "likesCount": 358,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DBZIicSMABY_3",
+        "postId": "reel_DBZIicSMABY",
+        "user": {
+          "id": "u_c3",
+          "username": "arjun_cinematics",
+          "name": "Arjun Verma",
+          "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10235,
+          "followingCount": 234,
+          "postsCount": 28,
+          "isOnline": true
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T11:56:10.967Z",
+        "likesCount": 504,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DRoYbdQiH75",
+    "userId": "user_thetwistedthoughts",
+    "user": {
+      "id": "user_thetwistedthoughts",
+      "username": "thetwistedthoughts",
+      "name": "The Twisted Thoughts",
+      "avatar": "/api/social/media/avatar_thetwistedthoughts.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 1173453,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DRoYbdQiH75.mp4"
+    ],
+    "thumbnail": "/api/social/media/DRoYbdQiH75_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "My Friend on his wedding 🤣🤣\n\n🎬 : Mad Square \n\nMad Square — A 2025 Telugu action-comedy directed by Kalyan Shankar — picks up a few years after the events of its prequel. The film follows friends Manoj, Ashok and Damodar, who get pulled into a chaotic mess after their buddy Laddu’s wedding goes off the rails. When the bride elopes, the trio — hoping to cheer Laddu up — drag him to Goa, but the trip spirals into hilarious trouble, involving a stolen locket, quirky gangsters, and absurd misadventures. ￼\n\nWhile the film thrives on slapstick humour, colorful camaraderie, and energetic performances — especially from Vishnu Oi as Laddu and the trio’s chemistry — many critics felt the comedy grew repetitive, and the second half wandered into a less engaging, loosely-plotted spree. ￼\n\nIMDb rating: 5.7/10 ￼\nOTT availability: Netflix\n\n[ Movie, Comedy, Action, Friendship, Bollywood ]\n\n#explore #viral #trending #fyp #bollywood",
+    "likesCount": 2607674,
+    "commentsCount": 11165,
+    "createdAt": "2026-12-27T10:14:18.190Z",
+    "tags": [
+      "explore",
+      "viral",
+      "trending",
+      "fyp",
+      "bollywood"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DRoYbdQiH75_1",
+        "postId": "reel_DRoYbdQiH75",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 17938,
+          "followingCount": 502,
+          "postsCount": 48,
+          "isOnline": false
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T10:28:18.190Z",
+        "likesCount": 273,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DRoYbdQiH75_2",
+        "postId": "reel_DRoYbdQiH75",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 11319,
+          "followingCount": 364,
+          "postsCount": 24,
+          "isOnline": true
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T10:42:18.190Z",
+        "likesCount": 88,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DRoYbdQiH75_3",
+        "postId": "reel_DRoYbdQiH75",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 13263,
+          "followingCount": 157,
+          "postsCount": 26,
+          "isOnline": false
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T10:56:18.190Z",
+        "likesCount": 320,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DRoYbdQiH75_4",
+        "postId": "reel_DRoYbdQiH75",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 1667,
+          "followingCount": 239,
+          "postsCount": 22,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T11:10:18.190Z",
+        "likesCount": 416,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DRoYbdQiH75_5",
+        "postId": "reel_DRoYbdQiH75",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 16695,
+          "followingCount": 189,
+          "postsCount": 18,
+          "isOnline": true
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T11:24:18.190Z",
+        "likesCount": 509,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_Dax_16-vdVt",
+    "userId": "user_movie8yte",
+    "user": {
+      "id": "user_movie8yte",
+      "username": "movie8yte",
+      "name": "moviebyte 📸",
+      "avatar": "/api/social/media/avatar_movie8yte.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 3302741,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/Dax_16-vdVt.mp4"
+    ],
+    "thumbnail": "/api/social/media/Dax_16-vdVt_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Tag your bro 😂\n.\n🎬 Movie: Rahu Ketu (2026)\n.\nRahu Ketu is a Hindi fantasy-comedy film that follows two goofy and lovable characters, Rahu and Ketu, who mysteriously come to life from a magical notebook created by writer Churu Lal. When the notebook falls into the hands of the clever Meenu Taxi, the duo embarks on a chaotic adventure to get it back. Along the way, they uncover secrets about their own existence, become entangled with a dangerous drug mafia, and face a series of hilarious and unpredictable challenges. Packed with comedy, fantasy, and action, the film explores destiny, friendship, and self-discovery as Rahu and Ketu try to take control of their own fate. \n.\nDay [17/30]\n.\n📽️ Director:\nVipul Vig \n.\n🎭 Cast:\nVarun Sharma\nPulkit Samrat\nShalini Pandey\nPiyush Mishra\nChunky Panday\nAmit Sial\nManu Rishi Chaddha\nSumit Gulati \n.\n📺 Streaming Platforms:\nAmazon Prime Video\n.\n[Movie, Indiancinema, cinema, webseries, ott]\n.\n#emotionalreels #reelsinstagram #explorepage✨ #moviescene #lovescene",
+    "likesCount": 7339426,
+    "commentsCount": 27781,
+    "createdAt": "2026-12-27T09:14:24.833Z",
+    "tags": [
+      "emotionalreels",
+      "reelsinstagram",
+      "explorepage",
+      "moviescene",
+      "lovescene"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_Dax_16-vdVt_1",
+        "postId": "reel_Dax_16-vdVt",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 6287,
+          "followingCount": 342,
+          "postsCount": 12,
+          "isOnline": false
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T09:28:24.833Z",
+        "likesCount": 409,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_Dax_16-vdVt_2",
+        "postId": "reel_Dax_16-vdVt",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10934,
+          "followingCount": 387,
+          "postsCount": 45,
+          "isOnline": false
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T09:42:24.833Z",
+        "likesCount": 191,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_Dax_16-vdVt_3",
+        "postId": "reel_Dax_16-vdVt",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 14025,
+          "followingCount": 290,
+          "postsCount": 38,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T09:56:24.833Z",
+        "likesCount": 290,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DbsSZJmTTAN",
+    "userId": "user_9.6_ajay_g",
+    "user": {
+      "id": "user_9.6_ajay_g",
+      "username": "9.6_ajay_g",
+      "name": "5UBSCENE🪐",
+      "avatar": "/api/social/media/avatar_9.6_ajay_g.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 257226,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DbsSZJmTTAN.mp4"
+    ],
+    "thumbnail": "/api/social/media/DbsSZJmTTAN_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Me core💢😭\n.\n.\n.\n\n🎬Movie: welcome back\n\nPlot\n\nWelcome Back is a 2015 Hindi action-comedy film directed by Anees Bazmee and serves as the sequel to the 2007 hit Welcome.\n\nThe story follows reformed underworld dons Uday Shetty (Nana Patekar) and Majnu Pandey (Anil Kapoor), who have left their criminal lives behind to become honest, wealthy hotel businessmen in Dubai. Chaos erupts when they are forced to find a respectable husband for their newly discovered sister while navigating their own complicated love lives.\n\nMain cast @thejohnabraham @shrutzhaasan\n\nDirector: Anees Bazmee\n\nProducer: Firoz Nadiadwala\n\nWriters: Anees Bazmee, Rajeev Kaul, and Rajan\n\nAgarwal\n\nMusic Directors: Meet Bros Anjjan, Anu Malik, and Abhishek Ray\n\n#acting #relatable #welcomeback",
+    "likesCount": 571615,
+    "commentsCount": 1804,
+    "createdAt": "2026-12-27T08:14:29.794Z",
+    "tags": [
+      "acting",
+      "relatable",
+      "welcomeback"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DbsSZJmTTAN_1",
+        "postId": "reel_DbsSZJmTTAN",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 18663,
+          "followingCount": 474,
+          "postsCount": 48,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T08:28:29.794Z",
+        "likesCount": 148,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbsSZJmTTAN_2",
+        "postId": "reel_DbsSZJmTTAN",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 1759,
+          "followingCount": 383,
+          "postsCount": 48,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T08:42:29.794Z",
+        "likesCount": 148,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbsSZJmTTAN_3",
+        "postId": "reel_DbsSZJmTTAN",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 7280,
+          "followingCount": 408,
+          "postsCount": 53,
+          "isOnline": false
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T08:56:29.794Z",
+        "likesCount": 251,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbsSZJmTTAN_4",
+        "postId": "reel_DbsSZJmTTAN",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 3181,
+          "followingCount": 533,
+          "postsCount": 48,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T09:10:29.794Z",
+        "likesCount": 82,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DX95QGKOrCE",
+    "userId": "user_true_movie.vibes",
+    "user": {
+      "id": "user_true_movie.vibes",
+      "username": "true_movie.vibes",
+      "name": "The Movie Finder 👇",
+      "avatar": "/api/social/media/avatar_true_movie.vibes.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": false,
+      "followersCount": 18028,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DX95QGKOrCE.mp4"
+    ],
+    "thumbnail": "/api/social/media/DX95QGKOrCE_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🎬Day 65/100: Hindi Medium (2017)\n\nIMDb Rating : 7.9/10\n\nShort Story ↓\n\nThe story revolves around Raj Batra (Irrfan Khan) and his wife Mita (Saba Qamar), a prosperous couple living in Delhi. Desperate to provide their young daughter, Pia, with the best education and acceptance into the city's elite society, they become obsessed with getting her admitted to a prestigious English-medium school. \n\nWhen their background creates obstacles, they go to extreme lengths—including pretending to be impoverished and moving to a modest neighborhood—to secure a spot under the EWS (Economically Weaker Section) quota. The film is a heartwarming and humorous take on the Indian education system, class divide, and the sacrifices parents make for their children.\n\nThe Cast ↓\n\nIrrfan Khan as Raj Batra \nSaba Qamar as Mita Malhotra Batra \nDeepak Dobriyal as Shyam Prakash \nDishita Sehgal as Pia Batra \nAmrita Singh as Principal Lodha Singhania \nTillotama Shome as Saumya \nSanjay Suri and Neha Dhupia in special appearances \n\nDirector: Saket Chaudhary \n\n16🚩🚩\n\n📺Where to watch: Amezon prime video \n.\n.\n.\n.\n.\n.\n#hindimedium #irrfankhan #bollywoodmovie #comedydrama #explorepage",
+    "likesCount": 40064,
+    "commentsCount": 86,
+    "createdAt": "2026-12-27T07:14:35.153Z",
+    "tags": [
+      "hindimedium",
+      "irrfankhan",
+      "bollywoodmovie",
+      "comedydrama",
+      "explorepage"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DX95QGKOrCE_1",
+        "postId": "reel_DX95QGKOrCE",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 19117,
+          "followingCount": 316,
+          "postsCount": 60,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T07:28:35.153Z",
+        "likesCount": 140,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DX95QGKOrCE_2",
+        "postId": "reel_DX95QGKOrCE",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 11498,
+          "followingCount": 200,
+          "postsCount": 61,
+          "isOnline": false
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T07:42:35.153Z",
+        "likesCount": 389,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DX95QGKOrCE_3",
+        "postId": "reel_DX95QGKOrCE",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 15037,
+          "followingCount": 212,
+          "postsCount": 52,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T07:56:35.153Z",
+        "likesCount": 463,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DX95QGKOrCE_4",
+        "postId": "reel_DX95QGKOrCE",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 6954,
+          "followingCount": 367,
+          "postsCount": 45,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T08:10:35.153Z",
+        "likesCount": 83,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DUA2QuuEpHn",
+    "userId": "user_movie_masalaaaa",
+    "user": {
+      "id": "user_movie_masalaaaa",
+      "username": "movie_masalaaaa",
+      "name": "Indiann Movies",
+      "avatar": "/api/social/media/avatar_movie_masalaaaa.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 122454,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DUA2QuuEpHn.mp4"
+    ],
+    "thumbnail": "/api/social/media/DUA2QuuEpHn_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🤣🤣#masti #movies #newmovies #bollywood",
+    "likesCount": 272122,
+    "commentsCount": 3675,
+    "createdAt": "2026-12-27T06:14:39.973Z",
+    "tags": [
+      "masti",
+      "movies",
+      "newmovies",
+      "bollywood"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DUA2QuuEpHn_1",
+        "postId": "reel_DUA2QuuEpHn",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 7937,
+          "followingCount": 186,
+          "postsCount": 38,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T06:28:39.973Z",
+        "likesCount": 331,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DUA2QuuEpHn_2",
+        "postId": "reel_DUA2QuuEpHn",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 16978,
+          "followingCount": 355,
+          "postsCount": 13,
+          "isOnline": true
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T06:42:39.973Z",
+        "likesCount": 512,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DUA2QuuEpHn_3",
+        "postId": "reel_DUA2QuuEpHn",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 18975,
+          "followingCount": 168,
+          "postsCount": 24,
+          "isOnline": false
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T06:56:39.973Z",
+        "likesCount": 28,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DUA2QuuEpHn_4",
+        "postId": "reel_DUA2QuuEpHn",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 10016,
+          "followingCount": 509,
+          "postsCount": 42,
+          "isOnline": false
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T07:10:39.973Z",
+        "likesCount": 429,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DacsctZv34b",
+    "userId": "user_ak_facts_world",
+    "user": {
+      "id": "user_ak_facts_world",
+      "username": "ak_facts_world",
+      "name": "Amazing facts",
+      "avatar": "/api/social/media/avatar_ak_facts_world.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 65110,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DacsctZv34b.mp4"
+    ],
+    "thumbnail": "/api/social/media/DacsctZv34b_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Movie Scenes That Were 100% Real! \n#bollywood",
+    "likesCount": 144689,
+    "commentsCount": 95,
+    "createdAt": "2026-12-27T05:14:45.892Z",
+    "tags": [
+      "bollywood"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DacsctZv34b_1",
+        "postId": "reel_DacsctZv34b",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10351,
+          "followingCount": 249,
+          "postsCount": 56,
+          "isOnline": true
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T05:28:45.892Z",
+        "likesCount": 317,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DacsctZv34b_2",
+        "postId": "reel_DacsctZv34b",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 11392,
+          "followingCount": 153,
+          "postsCount": 31,
+          "isOnline": false
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T05:42:45.892Z",
+        "likesCount": 95,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DacsctZv34b_3",
+        "postId": "reel_DacsctZv34b",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 18174,
+          "followingCount": 227,
+          "postsCount": 24,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T05:56:45.892Z",
+        "likesCount": 366,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DacsctZv34b_4",
+        "postId": "reel_DacsctZv34b",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 1920,
+          "followingCount": 454,
+          "postsCount": 19,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T06:10:45.892Z",
+        "likesCount": 339,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DacsctZv34b_5",
+        "postId": "reel_DacsctZv34b",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 1635,
+          "followingCount": 445,
+          "postsCount": 49,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-27T06:24:45.892Z",
+        "likesCount": 511,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DgwT8o-z8zw",
+    "userId": "user_comfortscinema",
+    "user": {
+      "id": "user_comfortscinema",
+      "username": "comfortscinema",
+      "name": "Comforts Cinema 🎥",
+      "avatar": "/api/social/media/avatar_comfortscinema.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 200534,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DgwT8o-z8zw.mp4"
+    ],
+    "thumbnail": "/api/social/media/DgwT8o-z8zw_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Isse bhi bura hoyega 😭😭",
+    "likesCount": 445633,
+    "commentsCount": 2903,
+    "createdAt": "2026-12-27T04:14:49.090Z",
+    "tags": [
+      "Trending",
+      "DelhiNCR",
+      "Reels"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DgwT8o-z8zw_1",
+        "postId": "reel_DgwT8o-z8zw",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 12440,
+          "followingCount": 161,
+          "postsCount": 38,
+          "isOnline": false
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-27T04:28:49.090Z",
+        "likesCount": 294,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DgwT8o-z8zw_2",
+        "postId": "reel_DgwT8o-z8zw",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 4038,
+          "followingCount": 474,
+          "postsCount": 13,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T04:42:49.090Z",
+        "likesCount": 178,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DgwT8o-z8zw_3",
+        "postId": "reel_DgwT8o-z8zw",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 1367,
+          "followingCount": 247,
+          "postsCount": 53,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T04:56:49.090Z",
+        "likesCount": 280,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_Db-uULPTwlz",
+    "userId": "user_thevintage.vagabond",
+    "user": {
+      "id": "user_thevintage.vagabond",
+      "username": "thevintage.vagabond",
+      "name": "The Vintage Vagabond",
+      "avatar": "/api/social/media/avatar_thevintage.vagabond.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 1473240,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/Db-uULPTwlz.mp4"
+    ],
+    "thumbnail": "/api/social/media/Db-uULPTwlz_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🎬Chup Chup Ke is a cult-classic 2006 Indian Hindi-language comedy-drama film directed by Priyadarshan. The story follows Jeetu (played by Shahid Kapoor), a debt-ridden young man who fakes his own death so his family can claim insurance money, only to be rescued by fishermen and forced to pretend to be deaf and mute to hide his identity. \nPlot summary:- The plot complicates when Mangal arranges for Jeetu to marry Shruti, believing he is a well-mannered mute match for her. However, Jeetu's past catches up with him when his family and original fiancé discover he is alive and trace him to the mansion. After a series of dramatic confrontations regarding his double life, love conquers all as Jeetu’s debts are cleared, his past relationships find closure, and he is ultimately united with Shruti.\nIn the mansion, Jeetu falls into endless comedic mishaps alongside Bandya, who bears the brunt of the hard labor. Jeetu catches the attention of Shruti (Kareena Kapoor), Prabhaldas's niece, who actually is mute. Shruti and her protective cousin Mangal (Suniel Shetty) eventually discover Jeetu is faking his disability when they catch him speaking on the phone. Instead of exposing him, Shruti keeps his secret and the two gradually fall in love.\nJeetu is rescued by fishermen Gundya (Paresh Rawal) and Bandya (Rajpal Yadav). Finding a note in his pocket detailing his massive debts, they assume he is a wealthy man who can pay them back. To avoid revealing his true identity and ruining his family's insurance payout, Jeetu pretends to be deaf and mute. Gundya takes Jeetu and Bandya to a wealthy Gujarati household owned by Prabhaldas (Om Puri) to work off a debt.\nWhere to watch:-\nAmazon Prime Video (Available with a regular subscription)Netflix (Available with a regular subscription)\n.\n.\n.\n#comedy #explore #reels #fyp #rajpalyadav \n.\n.\n.\nCopyright Disclaimer:\n(Copyright Disclaimer Under Section 107 Of The Copyright Act 1976: This Content Is Used Fair Use Purposes Such As Criticism, Comment And Entertainment.\nAll Rights Belong To Their Respective Owners )",
+    "likesCount": 3273867,
+    "commentsCount": 4796,
+    "createdAt": "2026-12-27T03:14:54.670Z",
+    "tags": [
+      "comedy",
+      "explore",
+      "reels",
+      "fyp",
+      "rajpalyadav"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_Db-uULPTwlz_1",
+        "postId": "reel_Db-uULPTwlz",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 17446,
+          "followingCount": 492,
+          "postsCount": 24,
+          "isOnline": false
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T03:28:54.670Z",
+        "likesCount": 377,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_Db-uULPTwlz_2",
+        "postId": "reel_Db-uULPTwlz",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 3596,
+          "followingCount": 153,
+          "postsCount": 36,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T03:42:54.670Z",
+        "likesCount": 255,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_Db-uULPTwlz_3",
+        "postId": "reel_Db-uULPTwlz",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 5809,
+          "followingCount": 235,
+          "postsCount": 31,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T03:56:54.670Z",
+        "likesCount": 268,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DbIrOEHzLj6",
+    "userId": "user_arredekho",
+    "user": {
+      "id": "user_arredekho",
+      "username": "arredekho",
+      "name": "Arre Dekho | Movies • Series • Songs",
+      "avatar": "/api/social/media/avatar_arredekho.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 1189694,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DbIrOEHzLj6.mp4"
+    ],
+    "thumbnail": "/api/social/media/DbIrOEHzLj6_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Sometimes the funniest Bollywood comedies start with the simplest idea...\n\n...and end in complete chaos. 😂🔥\n\nDhoondte Reh Jaaoge is exactly that.\n\nStarring Paresh Rawal, Kunal Khemu, Sonu Sood, Soha Ali Khan, and Johny Lever, the film follows two struggling dreamers who come up with the craziest plan imaginable—make the world's worst movie to claim the insurance money. (\"en.wikipedia.org\" (https://en.wikipedia.org/wiki/Dhoondte_Reh_Jaaoge?utm_source=chatgpt.com))\n\nBut as expected...\n\nNothing goes according to plan. 😭\n\n🎬 A fake film that refuses to fail\n😂 Endless misunderstandings\n🎭 Hilarious performances by the entire cast\n💥 One ridiculous situation after another\n\nThe movie doesn't try to be realistic.\n\nIt embraces the madness, making every twist even more unexpected than the last.\n\nFor fans of 2000s Bollywood comedies, Dhoondte Reh Jaaoge is one of those underrated films that's packed with laugh-out-loud moments and memorable characters.\n\nBecause sometimes...\n\nthe harder you try to fail... the bigger the success becomes. 😂🎬\n\n#bollywood #bollywoodmemes #hindimovie #moviememes #moviescenes",
+    "likesCount": 2643766,
+    "commentsCount": 10136,
+    "createdAt": "2026-12-27T02:15:00.618Z",
+    "tags": [
+      "bollywood",
+      "bollywoodmemes",
+      "hindimovie",
+      "moviememes",
+      "moviescenes"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DbIrOEHzLj6_1",
+        "postId": "reel_DbIrOEHzLj6",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 13385,
+          "followingCount": 356,
+          "postsCount": 55,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T02:29:00.618Z",
+        "likesCount": 71,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbIrOEHzLj6_2",
+        "postId": "reel_DbIrOEHzLj6",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 11786,
+          "followingCount": 385,
+          "postsCount": 56,
+          "isOnline": true
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-27T02:43:00.618Z",
+        "likesCount": 381,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DbIrOEHzLj6_3",
+        "postId": "reel_DbIrOEHzLj6",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 17724,
+          "followingCount": 339,
+          "postsCount": 18,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T02:57:00.618Z",
+        "likesCount": 323,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DN2h-xN5JJK",
+    "userId": "user_m.e.m.e.s4u_",
+    "user": {
+      "id": "user_m.e.m.e.s4u_",
+      "username": "m.e.m.e.s4u_",
+      "name": "Relatable Memes",
+      "avatar": "/api/social/media/avatar_m.e.m.e.s4u_.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 185232,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DN2h-xN5JJK.mp4"
+    ],
+    "thumbnail": "/api/social/media/DN2h-xN5JJK_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Tag That Friend😂\n-\n-\n-\n-\n-\n-\nNo Copyright infringement intended. The clips & audio credit goes to their respective owners, just using them for entertainment.\n-\n-\n-\n@abueditzz_ Follow For More\n-\n-\n-\n-\n-\n-\n-\n#comedy #funny #comedyreelsindia #instagram #trending #virals #viral #edits #comedyvideo #meme #memes #memesdaily #memes😂 #memer #comedymemes #comedyshow  #bollywood #instareels #reelsdaily #reelstrend #reels #reelitfeelit #foryou #fyp #akshaykumarmemes #bhulbhulaiya",
+    "likesCount": 411627,
+    "commentsCount": 15877,
+    "createdAt": "2026-12-27T01:15:04.921Z",
+    "tags": [
+      "comedy",
+      "funny",
+      "comedyreelsindia",
+      "instagram",
+      "trending",
+      "virals"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DN2h-xN5JJK_1",
+        "postId": "reel_DN2h-xN5JJK",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 16837,
+          "followingCount": 186,
+          "postsCount": 16,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T01:29:04.921Z",
+        "likesCount": 479,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DN2h-xN5JJK_2",
+        "postId": "reel_DN2h-xN5JJK",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 3887,
+          "followingCount": 202,
+          "postsCount": 50,
+          "isOnline": false
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T01:43:04.921Z",
+        "likesCount": 58,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DN2h-xN5JJK_3",
+        "postId": "reel_DN2h-xN5JJK",
+        "user": {
+          "id": "u_c3",
+          "username": "arjun_cinematics",
+          "name": "Arjun Verma",
+          "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 8381,
+          "followingCount": 462,
+          "postsCount": 46,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T01:57:04.921Z",
+        "likesCount": 480,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DPDpjQZjIA-",
+    "userId": "user_srkian2002",
+    "user": {
+      "id": "user_srkian2002",
+      "username": "srkian2002",
+      "name": "THE EMPEROR 👑",
+      "avatar": "/api/social/media/avatar_srkian2002.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 843890,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DPDpjQZjIA-.mp4"
+    ],
+    "thumbnail": "/api/social/media/DPDpjQZjIA-_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Free Ka Jo Mile Utha Lo 😂\n.\n.\n.\n#ShahRukhKhan #aryankhan \n#thebadsofbollywoodonnetflix #thebadsofbollywood #shahrukhkhanedits #bollywood #bollywoodmovies #shahrukhkhanfans #trending #reelsinstagram #reelkarofeelkaro #explorepage #baadshah #meme #memes",
+    "likesCount": 1875313,
+    "commentsCount": 4255,
+    "createdAt": "2026-12-27T00:15:09.750Z",
+    "tags": [
+      "ShahRukhKhan",
+      "aryankhan",
+      "thebadsofbollywoodonnetflix",
+      "thebadsofbollywood",
+      "shahrukhkhanedits",
+      "bollywood"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DPDpjQZjIA-_1",
+        "postId": "reel_DPDpjQZjIA-",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 2866,
+          "followingCount": 395,
+          "postsCount": 29,
+          "isOnline": false
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-27T00:29:09.750Z",
+        "likesCount": 152,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DPDpjQZjIA-_2",
+        "postId": "reel_DPDpjQZjIA-",
+        "user": {
+          "id": "u_c6",
+          "username": "ananya_reels",
+          "name": "Ananya Roy",
+          "avatar": "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 10525,
+          "followingCount": 526,
+          "postsCount": 54,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-27T00:43:09.750Z",
+        "likesCount": 324,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DPDpjQZjIA-_3",
+        "postId": "reel_DPDpjQZjIA-",
+        "user": {
+          "id": "u_c7",
+          "username": "kabir_visuals",
+          "name": "Kabir Mehta",
+          "avatar": "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 8204,
+          "followingCount": 276,
+          "postsCount": 59,
+          "isOnline": false
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T00:57:09.750Z",
+        "likesCount": 230,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DPDpjQZjIA-_4",
+        "postId": "reel_DPDpjQZjIA-",
+        "user": {
+          "id": "u_c5",
+          "username": "vikram.singh.07",
+          "name": "Vikram Singh",
+          "avatar": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 6229,
+          "followingCount": 500,
+          "postsCount": 54,
+          "isOnline": true
+        },
+        "text": "Pure energy and storytelling ✨",
+        "createdAt": "2026-12-27T01:11:09.750Z",
+        "likesCount": 455,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DcSuzIrz3p4",
+    "userId": "user_notyourprxm",
+    "user": {
+      "id": "user_notyourprxm",
+      "username": "notyourprxm",
+      "name": "Prxm",
+      "avatar": "/api/social/media/avatar_notyourprxm.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 145201,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DcSuzIrz3p4.mp4"
+    ],
+    "thumbnail": "/api/social/media/DcSuzIrz3p4_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "Kesa diya😂\n\n😂 Welcome To The Jungle is bringing a full dose of madness, comedy, chaos and entertainment! With Akshay Kumar leading the madness, this one looks like the kind of comedy ride that will keep you laughing from start to finish. 🤣🔥\n\nGet ready for crazy situations, hilarious characters, unexpected twists and non-stop comedy as the jungle gets crazier than ever! 🌴😂\n\n🎬 Welcome To The Jungle\n⭐ Starring: Akshay Kumar & Ensemble Cast\n📺 Streaming on JioHotstar\n\nCopyright Disclaimer:\nThis video is created for entertainment, promotional and transformative purposes. All rights to the original footage, music, characters and other copyrighted material belong to their respective owners. No copyright infringement is intended. Credits belong to the original copyright holders.\n\n📌 Credit: JioHotstar\n\n#WelcomeToTheJungle #AkshayKumar #JioHotstar #BollywoodComedy #Comedy",
+    "likesCount": 322670,
+    "commentsCount": 570,
+    "createdAt": "2026-12-26T23:15:14.620Z",
+    "tags": [
+      "WelcomeToTheJungle",
+      "AkshayKumar",
+      "JioHotstar",
+      "BollywoodComedy",
+      "Comedy"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DcSuzIrz3p4_1",
+        "postId": "reel_DcSuzIrz3p4",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 8643,
+          "followingCount": 424,
+          "postsCount": 31,
+          "isOnline": true
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-26T23:29:14.620Z",
+        "likesCount": 347,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DcSuzIrz3p4_2",
+        "postId": "reel_DcSuzIrz3p4",
+        "user": {
+          "id": "u_c3",
+          "username": "arjun_cinematics",
+          "name": "Arjun Verma",
+          "avatar": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 10056,
+          "followingCount": 402,
+          "postsCount": 23,
+          "isOnline": false
+        },
+        "text": "The framing and color grading on this is pure gold! 🔥",
+        "createdAt": "2026-12-26T23:43:14.620Z",
+        "likesCount": 276,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DcSuzIrz3p4_3",
+        "postId": "reel_DcSuzIrz3p4",
+        "user": {
+          "id": "u_c2",
+          "username": "priya_edits",
+          "name": "Priya Nair",
+          "avatar": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": true,
+          "followersCount": 14947,
+          "followingCount": 280,
+          "postsCount": 21,
+          "isOnline": true
+        },
+        "text": "Delhi NCR vibes hit different! 🙌",
+        "createdAt": "2026-12-26T23:57:14.620Z",
+        "likesCount": 292,
+        "isLiked": false
+      }
+    ]
+  },
+  {
+    "id": "reel_DYfX7KxhqXQ",
+    "userId": "user_movie_loopz",
+    "user": {
+      "id": "user_movie_loopz",
+      "username": "movie_loopz",
+      "name": "𝗠𝗼𝘃𝗶𝗲 𝗟𝗼𝗼𝗽𝗭",
+      "avatar": "/api/social/media/avatar_movie_loopz.jpg",
+      "bio": "Digital Creator · Featured on Celoris Creator Hub",
+      "isVerified": true,
+      "followersCount": 130148,
+      "followingCount": 160,
+      "postsCount": 32,
+      "isOnline": true
+    },
+    "images": [
+      "/api/social/media/DYfX7KxhqXQ.mp4"
+    ],
+    "thumbnail": "/api/social/media/DYfX7KxhqXQ_thumb.jpg",
+    "mediaType": "video",
+    "aspectRatio": "9:16",
+    "caption": "🎬Movie Name :- Hera Pheri (2000)\n\nGenre: Comedy / Drama CBFC: U\n\nDuration: 2h 36m\n\nRating: IMDb - 8.2/10\n\nOverview: A legendary Bollywood comedy directed by Priyadarshan, famous for its hilarious dialogues, unforgettable characters, and nonstop entertainment. The film became a cult classic and is still one of India's most loved comedy movies.\n\nStory: Two tenants, Raju and Shyam, along with their quirky landlord Baburao, are struggling financially. Their lives suddenly change after they receive a mysterious ransom phone call, leading to chaos, misunderstandings, and hilarious situations filled with comedy and madness.\n\nCast:\n\nAkshay Kumar\n\nSuniel Shetty\n\nParesh Rawal\n\nTabu\n\nOm Puri\n\nGulshan Grover\n\nHashtags:\n\n#moviescenes #comedyclips #viralreels #movieclips #herapheri",
+    "likesCount": 289218,
+    "commentsCount": 729,
+    "createdAt": "2026-12-26T22:15:23.179Z",
+    "tags": [
+      "moviescenes",
+      "comedyclips",
+      "viralreels",
+      "movieclips",
+      "herapheri"
+    ],
+    "isLiked": false,
+    "isSaved": false,
+    "comments": [
+      {
+        "id": "c_reel_DYfX7KxhqXQ_1",
+        "postId": "reel_DYfX7KxhqXQ",
+        "user": {
+          "id": "u_c4",
+          "username": "sneha_creates",
+          "name": "Sneha Patel",
+          "avatar": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 16595,
+          "followingCount": 549,
+          "postsCount": 50,
+          "isOnline": false
+        },
+        "text": "How did you shoot this? Looks so crisp! 📸",
+        "createdAt": "2026-12-26T22:29:23.179Z",
+        "likesCount": 511,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DYfX7KxhqXQ_2",
+        "postId": "reel_DYfX7KxhqXQ",
+        "user": {
+          "id": "u_c1",
+          "username": "rohit_vfx",
+          "name": "Rohit Sharma",
+          "avatar": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 5000,
+          "followingCount": 407,
+          "postsCount": 28,
+          "isOnline": true
+        },
+        "text": "Watched this twice already, super clean edit 💯",
+        "createdAt": "2026-12-26T22:43:23.179Z",
+        "likesCount": 279,
+        "isLiked": false
+      },
+      {
+        "id": "c_reel_DYfX7KxhqXQ_3",
+        "postId": "reel_DYfX7KxhqXQ",
+        "user": {
+          "id": "u_c8",
+          "username": "tanvi_art",
+          "name": "Tanvi Kapoor",
+          "avatar": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=150",
+          "bio": "Creative Member · Celoris Creator Hub",
+          "isVerified": false,
+          "followersCount": 6052,
+          "followingCount": 182,
+          "postsCount": 32,
+          "isOnline": false
+        },
+        "text": "Algorithm finally blessed my feed today 🚀",
+        "createdAt": "2026-12-26T22:57:23.179Z",
+        "likesCount": 345,
+        "isLiked": false
+      }
+    ]
+  },
   {
     "id": "reel_DdvzmDUsVK-",
     "userId": "user_uncut.delhi",

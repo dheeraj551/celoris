@@ -116,7 +116,8 @@ function generateComments(postId, postCreatedAt) {
   return comments;
 }
 
-const newDataset = JSON.parse(fs.readFileSync('dataset_instagram-search-reels_2026-11-12_11-20-45-301.json', 'utf-8'));
+const datasetFile = process.argv[2] || 'dataset_instagram-search-reels_2026-12-27_17-54-31-769.json';
+const newDataset = JSON.parse(fs.readFileSync(datasetFile, 'utf-8'));
 
 // Read existing posts from scrapedReelsData.ts
 const existingRaw = fs.readFileSync('components/lumigram/data/scrapedReelsData.ts', 'utf-8');
@@ -132,14 +133,14 @@ const newPosts = [];
 
 for (let idx = 0; idx < newDataset.length; idx++) {
   const item = newDataset[idx];
-  const code = item.code || `reel_nov12_${idx + 1}`;
+  const code = item.code || `reel_${Date.now()}_${idx + 1}`;
   const postId = `reel_${code}`;
-  const user = item.user || {};
+  const user = item.user || item.caption?.user || {};
   const username = (user.username || `creator_${code.toLowerCase()}`).replace(/[^a-zA-Z0-9_.]/g, '_');
   const name = user.full_name || username;
 
-  const videoUrl = item.video_versions?.[0]?.url;
-  const thumbUrl = item.image_versions?.items?.[0]?.url || item.image_versions2?.candidates?.[0]?.url;
+  const videoUrl = item.video_versions?.[0]?.url || item.video_url;
+  const thumbUrl = item.image_versions?.items?.[0]?.url || item.image_versions2?.candidates?.[0]?.url || item.thumbnail_url;
   const avatarUrl = user.profile_pic_url;
 
   try {
