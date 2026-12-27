@@ -146,8 +146,19 @@ export const JobPortal: React.FC<JobPortalProps> = ({
             </p>
           </div>
 
-          {/* Right Controls: Post a Project + Animated Dual-Tier Switcher */}
+          {/* Right Controls: WhatsApp Alerts + Post a Project + Animated Dual-Tier Switcher */}
           <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
+            <a
+              href="https://whatsapp.com/channel/0029Vb6AQiOBA1ew8sbuot2z"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-300 text-xs font-bold transition-all cursor-pointer"
+              title="Follow Celoris WhatsApp Channel for instant remote job alerts (100% private)"
+            >
+              <Zap className="w-3.5 h-3.5 text-emerald-400" />
+              <span>WhatsApp Job Alerts</span>
+            </a>
+
             <button
               type="button"
               onClick={() => {

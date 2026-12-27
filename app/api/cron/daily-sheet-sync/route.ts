@@ -432,16 +432,21 @@ function buildDigestHtml(opts: {
                         <tr>
                           <td align="left" valign="middle" style="padding-right:12px;">
                             <div style="font-size:13.5px;font-weight:800;color:#064E3B;line-height:1.3;">
-                              Questions about a role, exam, or student inquiry?
+                              Get Instant Daily Job &amp; Student Alerts on WhatsApp
                             </div>
                             <div style="font-size:12px;color:#047857;margin-top:3px;">
-                              Message Celoris Support directly on WhatsApp: <strong>+91 90847 18101</strong>
+                              Follow our official Channel (private, no spam) or chat with Support: <strong>+91 90847 18101</strong>
                             </div>
                           </td>
-                          <td align="right" valign="middle" width="155" style="white-space:nowrap;">
-                            <a href="https://wa.me/919084718101?text=Hi%20Celoris!%20I%20saw%20today's%20Celoris%20Dispatch%20and%20had%20a%20quick%20question." style="display:inline-block;background:#059669;color:#FFFFFF;font-size:12px;font-weight:800;padding:9px 14px;border-radius:6px;text-decoration:none;">
-                              WhatsApp Support →
+                          <td align="right" valign="middle" width="165" style="white-space:nowrap;">
+                            <a href="https://whatsapp.com/channel/0029Vb6AQiOBA1ew8sbuot2z" style="display:inline-block;background:#059669;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:6px;text-decoration:none;">
+                              Follow Channel →
                             </a>
+                            <div style="margin-top:5px;">
+                              <a href="https://wa.me/919084718101?text=Hi%20Celoris!%20I%20saw%20today's%20Celoris%20Dispatch%20and%20had%20a%20quick%20question." style="font-size:11px;font-weight:700;color:#047857;text-decoration:underline;">
+                                Message Support
+                              </a>
+                            </div>
                           </td>
                         </tr>
                       </table>

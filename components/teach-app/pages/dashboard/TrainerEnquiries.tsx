@@ -889,6 +889,18 @@ export function TrainerEnquiries() {
             </svg>
             Support
           </motion.a>
+          <motion.a
+            whileHover={{ scale: 1.03 }}
+            whileTap={{ scale: 0.96 }}
+            href="https://whatsapp.com/channel/0029Vb6AQiOBA1ew8sbuot2z"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Follow Celoris WhatsApp Channel for instant student lead alerts (private, no spam)"
+            className="flex items-center gap-1.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-xl px-3.5 py-2 hover:bg-emerald-100 transition-colors text-sm font-semibold shadow-sm"
+          >
+            <Radio className="w-4 h-4 text-emerald-600" />
+            Lead Alerts
+          </motion.a>
           <select className="border border-gray-300 rounded-xl px-4 py-2 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 bg-white text-sm">
             <option>All Status</option>
             <option>Open</option>
