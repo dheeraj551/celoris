@@ -515,9 +515,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     'free-portfolio-hosting-students-india-2026',
     'best-free-image-editing-software-pc-web-2026',
     'how-to-open-and-edit-psd-files-online-without-photoshop-2026',
+    'verified-remote-video-editing-graphic-design-jobs-india-2026',
+    'zero-commission-online-tutoring-india-2026',
   ]
   const EXTRA_PAGES: { path: string; priority: number; changeFrequency: 'daily' | 'weekly' | 'monthly' }[] = [
-    { path: '/blog', priority: 0.8, changeFrequency: 'daily' },
+    { path: '/blog', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/prompt-box', priority: 0.92, changeFrequency: 'daily' },
+    { path: '/social', priority: 0.85, changeFrequency: 'daily' },
+    { path: '/community/contests', priority: 0.85, changeFrequency: 'weekly' },
+    { path: '/reviews', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/become-trainer', priority: 0.9, changeFrequency: 'weekly' },
     { path: '/video-editing-course-noida', priority: 0.8, changeFrequency: 'weekly' },
     { path: '/wordpress-course-noida', priority: 0.8, changeFrequency: 'weekly' },

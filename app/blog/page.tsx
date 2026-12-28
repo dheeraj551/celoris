@@ -26,6 +26,28 @@ export default async function BlogPage({
 
   const STATIC_POSTS: BlogPost[] = [
     {
+      id: 'verified-remote-video-editing-graphic-design-jobs-india-2026',
+      title: "How to Get Verified Remote Video Editing & Graphic Design Jobs in India (2026 Guide)",
+      slug: 'verified-remote-video-editing-graphic-design-jobs-india-2026',
+      excerpt: "Real 2026 INR freelance and retainer rate benchmarks for Indian video editors, Reels creators, and graphic designers — plus how proctored skill badges and instant Interview Codes (CEL-INT-XXXX) skip 300-applicant queues.",
+      featured_image_url: "/blog-video-editor-india-2026.png",
+      author_name: 'Celoris Career & Talent Research Desk',
+      category: 'Remote Careers • 2026 Guide',
+      reading_time: 6,
+      published_at: '2026-12-28T09:00:00Z',
+    },
+    {
+      id: 'zero-commission-online-tutoring-india-2026',
+      title: "0% Commission Online Tutoring in India (2026): How Independent Trainers Keep 100% of Their Fees",
+      slug: 'zero-commission-online-tutoring-india-2026',
+      excerpt: "How independent Indian tutors teach Python, Excel, Video Editing, Graphic Design, and Digital Marketing online with 0% commission, organic student inquiries strictly capped at 3 trainers, and flat ₹100/hr Live Classrooms.",
+      featured_image_url: "/teach.jpg",
+      author_name: 'Celoris Educator Network Desk',
+      category: 'Online Teaching • 2026 Guide',
+      reading_time: 5,
+      published_at: '2026-12-28T09:15:00Z',
+    },
+    {
       id: 'enterprise-ai-agent-orchestration-secure-rag-aws-2026',
       title: "Architecting Enterprise AI Agent Orchestration and Secure RAG on AWS: Sub-20s Latency, 90%+ Accuracy & Zero-Trust Guardrails",
       slug: 'enterprise-ai-agent-orchestration-secure-rag-aws-2026',

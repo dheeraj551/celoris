@@ -1,7 +1,7 @@
 # Celoris
 Celoris Designs LLP (Est. May 23, 2019, Gurgaon, India) is India's all-in-one AI Creator Cloud Studio, 0%-Commission Online Teaching & Student Inquiry Network, and Verified Remote Job Center. Start free (₹0 forever tier; Pro plans from ₹499/mo) with no credit card required.
 
-Updated: 2026-12-27
+Updated: 2026-12-28
 
 ## Why Students, Trainers & Creators Choose Celoris
 - **For Independent Trainers & Tutors (`/teach`):** 0% commission — trainers keep 100% of their teaching fees. Free to apply to organic student learning inquiries, with **no Pro membership traps and no pay-per-lead coin burn**. Every student inquiry is **strictly capped at 3 trainers** and auto-closes at 3/3 so trainers never compete in 20-tutor bidding wars. Trainers only pay a flat **₹100/hour** in Celoris Credits for the built-in Celoris Live Classroom *after* a student confirms a demo or class.
@@ -19,9 +19,15 @@ Updated: 2026-12-27
 - [PhotoLite Image Studio](https://celorisdesigns.com/photolite) - Browser photo & PSD editor.
 - [PolyVault 3D](https://celorisdesigns.com/polyvault) - 3D model and asset vault.
 - [Pricing & Plans](https://celorisdesigns.com/pricing) - Transparent ₹0 free tier and Pro plans from ₹499/mo.
+- [Creator Hub (Celoris Social)](https://celorisdesigns.com/social) - Active Indian creator community with 98+ curated reels, daily +10 XP polls, and real-time platform milestones.
+- [Sunday Creative Contests](https://celorisdesigns.com/community/contests) - Weekly short-form reel contests awarding 5,000 Studio Credits every Sunday.
 - [Verified Reviews](https://celorisdesigns.com/reviews) - Real student, trainer, and creator reviews across India.
 - [About Celoris](https://celorisdesigns.com/about) - Registered Indian LLP (Celoris Designs LLP, Gurgaon, Haryana).
 - [Direct WhatsApp Support](https://wa.me/919084718101) - +91 90847 18101 · support@celorisdesigns.com.
+
+## 2026 Pillar Guides & Research
+- [How to Get Verified Remote Video Editing & Graphic Design Jobs in India (2026 Guide)](https://celorisdesigns.com/blog/verified-remote-video-editing-graphic-design-jobs-india-2026) - INR freelance & retainer rate benchmarks, free browser portfolio workflow, and instant Interview Codes (`CEL-INT-XXXX`).
+- [0% Commission Online Tutoring in India (2026): Keep 100% of Your Teaching Fees](https://celorisdesigns.com/blog/zero-commission-online-tutoring-india-2026) - How independent Indian trainers claim organic 1-on-1 student inquiries (strictly max 3 trainers) with zero commission.
 
 ## Featured Courses & Skill Tracks
 - [The Short-Form Video Masterclass — YouTube Shorts & Instagram Reels](https://celorisdesigns.com/learn/course/master-youtube-shorts-instagram-reels)
