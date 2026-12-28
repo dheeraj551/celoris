@@ -24,6 +24,27 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'day-in-japan-handheld-pov-memory-film',
+    title: 'A Day in Japan — 30s Ultra-Realistic Handheld POV Memory Film',
+    category: 'Video & Reels',
+    modelTag: 'Tested on Seedance / Kling',
+    aspectRatio: '9:16 · 30s POV Short Film',
+    previewImage: '/api/social/media/promptbox_clip23_thumb.jpg',
+    videoUrl: '/api/social/media/promptbox_clip23.mp4',
+    shortSummary:
+      'Intimate 30-second 9:16 live-action POV memory film following one Japanese woman across a golden countryside train platform, ramen shop, cozy manga bookstore, Nara deer encounter, sunset run, and glowing Tokyo night streets with Japanese-indie scoring.',
+    featured: true,
+    proTip:
+      'Lock a single reference portrait for the subject and specify "18–24mm handheld POV, 24fps motion blur, autofocus breathing, no beauty filter" to preserve natural skin texture and eliminate face drift across rapid location cuts.',
+    relatedLinkLabel: 'Open 4K Video Studio',
+    relatedLinkHref: '/video-studio',
+    promptText: `Create a 30s, 9:16 ultra-realistic live-action POV film following the same cute young Japanese woman through one unforgettable day in Japan. Keep her exact identity consistent throughout. Show quick, natural moments: meeting at a countryside train platform, her pulling the cameraman by the hand through golden fields, playful train/station moments, steaming ramen, browsing manga in a cozy bookstore, quietly reading, feeding a deer, running together at sunset, then exploring glowing Japanese streets at night before returning to a beautiful golden countryside finale.
+
+Make it feel like real memories filmed by the person spending the day with her, not staged shots. Natural laughter, eye contact, windblown hair, imperfect handheld movement, realistic running and hand interactions, real pedestrians and environments. Use intimate 18–24mm POV shots mixed with natural close-ups, 24fps motion blur, subtle autofocus breathing and organic film grain. Dreamy Japanese-film grading: creamy natural skin, warm golden backlight, muted greens, soft highlights, slightly faded blacks and rich but restrained night colors. No beauty filter, plastic skin, face drift, warped hands, CGI or visible AI artifacts.
+
+No narration. Use authentic train sounds, footsteps, wind, ramen-shop ambience, page turns, deer sounds and nighttime street ambience beneath an original nostalgic Japanese-indie score with soft guitar, piano and light percussion, building warmly toward the sunset ending.`,
+  },
+  {
     id: 'photo-to-illustration-cozy-reading-memory-card',
     title: 'Quiet Afternoon — 50/50 Real Photo + Storybook Illustration Memory Card',
     category: 'Image Prompts',
