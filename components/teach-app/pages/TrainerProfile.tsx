@@ -132,7 +132,7 @@ export function TrainerProfile() {
 
       const merged = { ...userRow, ...profileRow };
       let avatarUrl: string | null = merged.profile_pic_url || merged.avatar_url || null;
-      if (avatarUrl && !avatarUrl.startsWith('http')) {
+      if (avatarUrl && !avatarUrl.startsWith('http') && !avatarUrl.startsWith('/')) {
         const { data: publicUrlData } = supabase.storage.from('avatars').getPublicUrl(avatarUrl);
         avatarUrl = publicUrlData.publicUrl;
       }
@@ -157,6 +157,12 @@ export function TrainerProfile() {
       });
       setReviews(Array.isArray(reviewRows) ? reviewRows : []);
       setLoading(false);
+      // If opened via a trainer's "Ask for Student Reviews" link (?review=1), open the review modal automatically
+      try {
+        if (typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('review') === '1') {
+          setShowReviewModal(true);
+        }
+      } catch {}
     })();
   }, [routeParam]);
 

@@ -34,6 +34,7 @@ async function sendTrainerApplyConfirmationEmail(opts: {
   const senderName = process.env.BREVO_SENDER_NAME?.trim() || 'Celoris Trainer Desk'
   const firstName = (opts.toName || '').trim().split(/\s+/)[0] || 'Trainer'
   const inboxUrl = `${SITE}/teach/dashboard/trainer/inbox`
+  const profileUrl = `${SITE}/teach/dashboard/trainer/profile`
 
   const htmlContent = `<!DOCTYPE html>
 <html>
@@ -76,16 +77,25 @@ async function sendTrainerApplyConfirmationEmail(opts: {
                 </div>
               </div>
 
-              <div style="background:#F9F7F2;border-left:3px solid #10B981;padding:14px 16px;border-radius:6px;margin-bottom:22px;font-size:13px;line-height:1.65;color:#374151;">
+              <div style="background:#F9F7F2;border-left:3px solid #10B981;padding:14px 16px;border-radius:6px;margin-bottom:18px;font-size:13px;line-height:1.65;color:#374151;">
                 <div style="font-weight:700;color:#0D1117;margin-bottom:6px;">Your 3-Step Celoris Teaching Flow:</div>
                 <div><strong>1. Student Reviews Up to 3 Trainers:</strong> Every inquiry is strictly capped at 3 trainers for fair conversion.</div>
                 <div><strong>2. Reply Arrives in Your Inbox:</strong> When the student responds, it lands straight in your Celoris Trainer Inbox.</div>
                 <div><strong>3. Teach &amp; Keep 100% of Fees:</strong> Schedule your 1-on-1 demo/class in Celoris Live Classroom (0% commission — flat ₹100/hr classroom credit only when booked).</div>
               </div>
 
+              <!-- Complete Your Trainer Profile Checklist -->
+              <div style="background:#ECFDF5;border:1px solid #A7F3D0;padding:14px 16px;border-radius:10px;margin-bottom:22px;font-size:13px;line-height:1.6;color:#065F46;">
+                <div style="font-weight:800;color:#064E3B;margin-bottom:4px;">Pro Tip — Complete Your Trainer Profile to Get Picked First:</div>
+                <div>Students compare profiles before replying. Make sure your <a href="${escHtml(profileUrl)}" style="color:#047857;font-weight:700;text-decoration:underline;">Trainer Profile</a> has a clear <strong>profile photo</strong>, your <strong>education qualification</strong>, and at least <strong>5–10 verified student reviews</strong> (use the "Ask for Reviews" button inside your profile).</div>
+              </div>
+
               <div style="text-align:center;margin-bottom:18px;">
-                <a href="${escHtml(inboxUrl)}" style="display:inline-block;background:#10B981;color:#0B0F14;font-size:13px;font-weight:800;padding:12px 24px;border-radius:8px;text-decoration:none;">
-                  Open Your Trainer Inbox →
+                <a href="${escHtml(inboxUrl)}" style="display:inline-block;background:#10B981;color:#0B0F14;font-size:13px;font-weight:800;padding:12px 22px;border-radius:8px;text-decoration:none;margin:0 6px 8px;">
+                  Open Trainer Inbox →
+                </a>
+                <a href="${escHtml(profileUrl)}" style="display:inline-block;background:#0B0F14;color:#FFFFFF;font-size:13px;font-weight:800;padding:12px 22px;border-radius:8px;text-decoration:none;margin:0 6px 8px;">
+                  Complete Trainer Profile
                 </a>
               </div>
 
@@ -289,7 +299,7 @@ export async function POST(request: NextRequest) {
             sender_name: 'Celoris Trainer Desk',
             sender_email: 'support@celorisdesigns.com',
             subject: `Application Submitted: ${course} (${studentFirstName})`,
-            body: `Your application for ${course} (${studentFirstName} · ${mode}, ${location}) has been received.\n\nPlease wait until the student gives a response — you will receive the student's reply directly inside this same Celoris Inbox.\n\nNext steps once the student replies:\n• Confirm a demo/class schedule right here in your Inbox\n• Conduct your 1-on-1 session in Celoris Live Classroom (0% commission — keep 100% of your fees; flat ₹100/hr classroom credit only when booked)\n• Need assistance? WhatsApp Celoris Support: +91 90847 18101`,
+            body: `Your application for ${course} (${studentFirstName} · ${mode}, ${location}) has been received.\n\nPlease wait until the student gives a response — you will receive the student's reply directly inside this same Celoris Inbox.\n\nWhile you wait — boost your chances of getting picked:\n• Complete your Trainer Profile (/teach/dashboard/trainer/profile)\n• Upload a clear profile photo & add your education qualification\n• Collect 5–10 verified student reviews using the "Ask for Reviews" link in your profile\n\nOnce the student replies, schedule your 1-on-1 demo/class in Celoris Live Classroom (0% commission — keep 100% of your fees; flat ₹100/hr classroom credit only when booked). Need help? WhatsApp Celoris Support: +91 90847 18101.`,
             status: 'unread',
             message_type: 'system',
           },

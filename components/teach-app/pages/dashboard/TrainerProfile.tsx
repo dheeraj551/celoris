@@ -5,6 +5,7 @@ import {
   ExternalLink, CheckCircle,
   Share2, Copy, Link as LinkIcon, Download,
   Eye, EyeOff, ShieldCheck, Award, Shield,
+  GraduationCap, Star, MessageCircle, Lock, Loader2,
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { createClient } from '@/lib/supabase-client';
@@ -56,10 +57,15 @@ export function TrainerProfile() {
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [reviewCopied, setReviewCopied] = useState(false);
   const [resumeLoaded, setResumeLoaded] = useState(false);
   const [deletionLoading, setDeletionLoading] = useState(false);
   const [deletionRequested, setDeletionRequested] = useState(false);
   const [shieldError, setShieldError] = useState<string | null>(null);
+  const [avatarUploading, setAvatarUploading] = useState(false);
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [uploadedAvatarUrl, setUploadedAvatarUrl] = useState<string | null>(null);
+  const [approvedReviewsCount, setApprovedReviewsCount] = useState<number>(0);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const supabase = createClient();
 
@@ -89,13 +95,21 @@ export function TrainerProfile() {
     if (!user?.id) return;
     let cancelled = false;
     (async () => {
-      const { data } = await supabase
-        .from('trainer_resumes')
-        .select('*')
-        .eq('id', user.id)
-        .maybeSingle();
+      const [{ data }, { count: reviewCount }] = await Promise.all([
+        supabase
+          .from('trainer_resumes')
+          .select('*')
+          .eq('id', user.id)
+          .maybeSingle(),
+        supabase
+          .from('trainer_reviews')
+          .select('id', { count: 'exact', head: true })
+          .eq('trainer_id', user.id)
+          .eq('is_approved', true),
+      ]);
 
       if (cancelled) return;
+      if (typeof reviewCount === 'number') setApprovedReviewsCount(reviewCount);
 
       if (data) {
         setFormData((prev) => ({
@@ -133,14 +147,15 @@ export function TrainerProfile() {
 
   const calculateStrength = () => {
     let score = 0;
-    const totalFields = 7;
-    if (profile?.avatar_url || profile?.profile_pic_url) score += 1;
+    const totalFields = 8;
+    if (uploadedAvatarUrl || profile?.avatar_url || profile?.profile_pic_url) score += 1;
     if (formData.full_name) score += 1;
     if (formData.headline) score += 1;
     if (formData.bio) score += 1;
     if (formData.expertise) score += 1;
     if (formData.experience) score += 1;
     if (formData.location) score += 1;
+    if (formData.educationEntries.some((e) => e.degree.trim() || e.institution.trim())) score += 1;
     return Math.round((score / totalFields) * 100);
   };
 
@@ -233,7 +248,85 @@ export function TrainerProfile() {
   };
 
   const handleAvatarUpload = () => {
+    if (avatarUploading) return;
     fileInputRef.current?.click();
+  };
+
+  const handleAvatarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type.toLowerCase())) {
+      setAvatarError('Please select a JPG, PNG, or WebP image.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setAvatarError('Image must be 5 MB or smaller.');
+      return;
+    }
+
+    setAvatarError(null);
+    setAvatarUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/trainer/upload-avatar', {
+        method: 'POST',
+        body: fd,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.avatarUrl) {
+        throw new Error(data?.error || 'Could not upload photo. Please try again.');
+      }
+      setUploadedAvatarUrl(data.avatarUrl);
+      await refreshProfile();
+    } catch (err: any) {
+      console.error('Avatar upload failed:', err);
+      setAvatarError(err?.message || 'Upload failed. Please try again.');
+    } finally {
+      setAvatarUploading(false);
+    }
+  };
+
+  const reviewRequestUrl = resumeUrl ? `${resumeUrl}?review=1` : '';
+
+  const handleCopyReviewLink = () => {
+    if (!reviewRequestUrl) return;
+    navigator.clipboard.writeText(reviewRequestUrl);
+    setReviewCopied(true);
+    setTimeout(() => setReviewCopied(false), 2000);
+  };
+
+  const addEducationEntry = () => {
+    setFormData((prev) => ({
+      ...prev,
+      educationEntries: [
+        ...prev.educationEntries,
+        {
+          id: `edu_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          degree: '',
+          institution: '',
+          year: '',
+        },
+      ],
+    }));
+  };
+
+  const updateEducationEntry = (id: string, field: keyof EducationEntry, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      educationEntries: prev.educationEntries.map((entry) =>
+        entry.id === id ? { ...entry, [field]: value } : entry
+      ),
+    }));
+  };
+
+  const removeEducationEntry = (id: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      educationEntries: prev.educationEntries.filter((entry) => entry.id !== id),
+    }));
   };
 
   const handleCopyLink = () => {
@@ -371,19 +464,34 @@ export function TrainerProfile() {
 
             <div className="relative mt-4">
               <TrainerAvatar
-                src={profile?.avatar_url || profile?.profile_pic_url}
+                src={uploadedAvatarUrl || profile?.avatar_url || profile?.profile_pic_url}
                 name={formData.full_name || profile?.full_name}
                 className="w-32 h-32 rounded-[2rem] border-4 border-white shadow-lg"
                 textClassName="text-3xl"
               />
               <button
+                type="button"
                 onClick={handleAvatarUpload}
-                className="absolute -bottom-2 -right-2 bg-emerald-600 p-3 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform cursor-pointer"
+                disabled={avatarUploading}
+                title="Upload trainer profile photo (JPG, PNG, WebP up to 5 MB)"
+                className="absolute -bottom-2 -right-2 bg-emerald-600 hover:bg-emerald-700 p-3 rounded-2xl text-white shadow-lg hover:scale-110 transition-transform cursor-pointer disabled:opacity-60"
               >
-                <Camera size={18} />
+                {avatarUploading ? <Loader2 size={18} className="animate-spin" /> : <Camera size={18} />}
               </button>
-              <input type="file" ref={fileInputRef} className="hidden" accept="image/*" />
+              <input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleAvatarFileChange}
+                className="hidden"
+                accept="image/jpeg,image/png,image/webp"
+              />
             </div>
+
+            {avatarError && (
+              <p className="mt-3 text-xs font-bold text-rose-600 bg-rose-50 border border-rose-200 rounded-xl px-3 py-1.5">
+                {avatarError}
+              </p>
+            )}
 
             <div className="mt-8 relative w-full">
               <input
@@ -398,9 +506,17 @@ export function TrainerProfile() {
               </p>
 
               <div className="mt-6 pt-6 border-t border-gray-50 flex flex-col gap-4 text-left">
-                <div className="flex items-center gap-3 text-gray-500">
-                  <Mail size={16} className="text-emerald-500" />
-                  <span className="text-sm font-bold line-clamp-1">{user?.email}</span>
+                <div className="flex items-center justify-between gap-2 text-gray-500">
+                  <div className="flex items-center gap-3 min-w-0">
+                    <Mail size={16} className="text-emerald-500 shrink-0" />
+                    <span className="text-sm font-bold truncate">{user?.email}</span>
+                  </div>
+                  <span
+                    title="Your email address is strictly private and never shown on your public trainer profile"
+                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-gray-100 text-[10px] font-bold text-gray-600 shrink-0"
+                  >
+                    <Lock size={10} /> Private
+                  </span>
                 </div>
                 <div className="flex items-center gap-3 text-gray-500">
                   <MapPin size={16} className="text-emerald-500" />
@@ -463,6 +579,53 @@ export function TrainerProfile() {
             </a>
           </motion.div>
 
+          {/* Ask for Student Reviews (5–10 Reviews Recommended) */}
+          <motion.div variants={fadeUpItem} className="bg-white p-8 rounded-[2.5rem] border border-amber-200/80 shadow-xl shadow-gray-200/50 space-y-4">
+            <div className="flex items-center justify-between gap-2">
+              <h4 className="font-black text-sm text-gray-900 uppercase tracking-widest italic flex items-center gap-2">
+                <Star className="text-amber-500 fill-amber-400" size={18} /> Ask for Student Reviews
+              </h4>
+              <span className="px-2.5 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-black">
+                {approvedReviewsCount} / 10
+              </span>
+            </div>
+
+            <p className="text-xs text-gray-600 leading-relaxed">
+              Profiles with <strong>5–10 verified student reviews</strong> look far more trustworthy and win 3× more demo bookings. Share your direct review link with past or current students:
+            </p>
+
+            <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
+              <div
+                className="h-full bg-amber-400 rounded-full transition-all duration-500"
+                style={{ width: `${Math.min(100, Math.round((approvedReviewsCount / 5) * 100))}%` }}
+              />
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onClick={handleCopyReviewLink}
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition-all cursor-pointer"
+              >
+                <Copy size={14} /> {reviewCopied ? 'Link Copied!' : 'Copy Review Link'}
+              </button>
+              <a
+                href={
+                  reviewRequestUrl
+                    ? `https://wa.me/?text=${encodeURIComponent(
+                        `Hi! Hope you enjoyed our sessions together. Could you take 30 seconds to leave a quick review on my verified Celoris trainer profile? It really helps new students find me:\n👉 ${reviewRequestUrl}`
+                      )}`
+                    : undefined
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold transition-all"
+              >
+                <MessageCircle size={14} /> Ask on WhatsApp
+              </a>
+            </div>
+          </motion.div>
+
           <motion.div variants={fadeUpItem} className="bg-emerald-900 p-8 rounded-[2.5rem] text-white shadow-xl shadow-emerald-900/20 relative overflow-hidden">
             <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -translate-y-16 translate-x-16" />
             <h4 className="font-black text-xs uppercase tracking-widest text-emerald-400 mb-6 italic">Resume Strength</h4>
@@ -490,6 +653,9 @@ export function TrainerProfile() {
               </li>
               <li className={`flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest ${formData.expertise ? 'text-emerald-400' : 'opacity-60'}`}>
                 {formData.expertise ? <CheckCircle size={12} /> : <Plus size={12} className="animate-pulse" />} Add Specialties
+              </li>
+              <li className={`flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest ${formData.educationEntries.some((e) => e.degree.trim() || e.institution.trim()) ? 'text-emerald-400' : 'opacity-60'}`}>
+                {formData.educationEntries.some((e) => e.degree.trim() || e.institution.trim()) ? <CheckCircle size={12} /> : <Plus size={12} />} Add Education
               </li>
             </ul>
           </motion.div>
@@ -559,6 +725,86 @@ export function TrainerProfile() {
                 />
               </div>
             </div>
+          </motion.div>
+
+          {/* Education & Qualifications */}
+          <motion.div variants={fadeUpItem} className="bg-white p-10 rounded-[2.5rem] border border-gray-100 shadow-xl shadow-gray-200/50">
+            <div className="flex items-center justify-between gap-4 mb-6 flex-wrap">
+              <div>
+                <h3 className="text-2xl font-black text-gray-900 flex items-center gap-3 italic">
+                  <GraduationCap className="text-emerald-600" size={24} /> Education &amp; Qualifications
+                </h3>
+                <p className="text-xs text-gray-500 font-medium mt-1">
+                  Add your degrees, diplomas, or certifications — shown on your public trainer resume.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={addEducationEntry}
+                className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-700 text-xs font-extrabold transition-colors cursor-pointer"
+              >
+                <Plus size={15} /> Add Qualification
+              </button>
+            </div>
+
+            {formData.educationEntries.length === 0 ? (
+              <div className="p-6 rounded-2xl bg-gray-50 border border-dashed border-gray-200 text-center space-y-2">
+                <p className="text-sm font-bold text-gray-500">No education qualifications added yet.</p>
+                <button
+                  type="button"
+                  onClick={addEducationEntry}
+                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition-colors cursor-pointer"
+                >
+                  <Plus size={14} /> Add Your First Degree / Qualification
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-4">
+                {formData.educationEntries.map((edu, idx) => (
+                  <div
+                    key={edu.id}
+                    className="p-5 rounded-2xl bg-gray-50 border border-gray-200/80 space-y-4 relative"
+                  >
+                    <div className="flex items-center justify-between">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-emerald-700">
+                        Qualification #{idx + 1}
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => removeEducationEntry(edu.id)}
+                        className="p-1.5 rounded-lg text-gray-400 hover:text-rose-600 hover:bg-rose-50 transition-colors cursor-pointer"
+                        title="Remove qualification"
+                      >
+                        <X size={15} />
+                      </button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <input
+                        type="text"
+                        value={edu.degree}
+                        onChange={(e) => updateEducationEntry(edu.id, 'degree', e.target.value)}
+                        placeholder="e.g. B.Tech / MBA / M.Sc"
+                        className="w-full bg-white border border-gray-200 focus:border-emerald-500 px-4 py-3 rounded-xl outline-none text-sm font-bold text-gray-900"
+                      />
+                      <input
+                        type="text"
+                        value={edu.institution}
+                        onChange={(e) => updateEducationEntry(edu.id, 'institution', e.target.value)}
+                        placeholder="University / Institute"
+                        className="w-full bg-white border border-gray-200 focus:border-emerald-500 px-4 py-3 rounded-xl outline-none text-sm font-bold text-gray-900"
+                      />
+                      <input
+                        type="text"
+                        value={edu.year}
+                        onChange={(e) => updateEducationEntry(edu.id, 'year', e.target.value)}
+                        placeholder="Year (e.g. 2019 – 2023)"
+                        className="w-full bg-white border border-gray-200 focus:border-emerald-500 px-4 py-3 rounded-xl outline-none text-sm font-bold text-gray-900"
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
           </motion.div>
 
           {/* Verified Certifications (from Progression) */}
