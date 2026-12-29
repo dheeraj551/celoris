@@ -5,6 +5,131 @@ import { createRouteClient } from '@/lib/supabase-server'
 export const dynamic = 'force-dynamic'
 
 const MAX_APPLICANTS = 3
+const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://celorisdesigns.com').replace(/\/$/, '')
+
+function escHtml(value: unknown): string {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
+
+async function sendTrainerApplyConfirmationEmail(opts: {
+  toEmail: string
+  toName: string
+  studentFirstName: string
+  course: string
+  location: string
+  mode: string
+  budget: string
+}): Promise<void> {
+  const apiKey = process.env.BREVO_API_KEY?.trim()
+  if (!apiKey || !opts.toEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(opts.toEmail)) {
+    return
+  }
+
+  const senderEmail = process.env.BREVO_SENDER_EMAIL?.trim() || 'support@celorisdesigns.com'
+  const senderName = process.env.BREVO_SENDER_NAME?.trim() || 'Celoris Trainer Desk'
+  const firstName = (opts.toName || '').trim().split(/\s+/)[0] || 'Trainer'
+  const inboxUrl = `${SITE}/teach/dashboard/trainer/inbox`
+
+  const htmlContent = `<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:0;background:#F4F1EA;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#111827;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F4F1EA;padding:28px 14px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px;width:100%;background:#FFFFFF;border-radius:14px;overflow:hidden;border:1px solid #E5E1D8;">
+          <tr>
+            <td style="background:#0B0F14;padding:22px 28px;border-bottom:3px solid #10B981;">
+              <table width="100%" cellpadding="0" cellspacing="0" border="0">
+                <tr>
+                  <td align="left">
+                    <img src="${SITE}/celoris-logo.png" alt="Celoris" height="28" style="display:block;height:28px;width:auto;" />
+                  </td>
+                  <td align="right" style="font-size:11px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;color:#34D399;">
+                    APPLICATION RECEIVED
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:28px;">
+              <p style="margin:0 0 10px;font-size:15px;color:#374151;">Hi ${escHtml(firstName)},</p>
+              <h1 style="margin:0 0 12px;font-family:Georgia,'Times New Roman',serif;font-size:23px;line-height:1.25;color:#0D1117;">
+                You applied for ${escHtml(opts.course)}
+              </h1>
+              <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#4B5563;">
+                Your trainer application for <strong>${escHtml(opts.studentFirstName)}</strong> (${escHtml(opts.mode)} · ${escHtml(opts.location)} · ${escHtml(opts.budget)}) has been submitted successfully.
+              </p>
+
+              <!-- Clear Next-Steps Highlight Box -->
+              <div style="background:#0B0F14;color:#FFFFFF;border-radius:12px;padding:18px 20px;margin:0 0 20px;">
+                <div style="font-size:10px;font-weight:800;letter-spacing:0.18em;text-transform:uppercase;color:#34D399;margin-bottom:6px;">
+                  WHAT HAPPENS NEXT
+                </div>
+                <div style="font-size:14px;line-height:1.6;color:#F3F4F6;">
+                  <strong>Please wait until the student gives a response.</strong> You will receive the student&apos;s reply directly inside your <strong>Celoris Trainer Inbox</strong> — no need to chase or follow up externally.
+                </div>
+              </div>
+
+              <div style="background:#F9F7F2;border-left:3px solid #10B981;padding:14px 16px;border-radius:6px;margin-bottom:22px;font-size:13px;line-height:1.65;color:#374151;">
+                <div style="font-weight:700;color:#0D1117;margin-bottom:6px;">Your 3-Step Celoris Teaching Flow:</div>
+                <div><strong>1. Student Reviews Up to 3 Trainers:</strong> Every inquiry is strictly capped at 3 trainers for fair conversion.</div>
+                <div><strong>2. Reply Arrives in Your Inbox:</strong> When the student responds, it lands straight in your Celoris Trainer Inbox.</div>
+                <div><strong>3. Teach &amp; Keep 100% of Fees:</strong> Schedule your 1-on-1 demo/class in Celoris Live Classroom (0% commission — flat ₹100/hr classroom credit only when booked).</div>
+              </div>
+
+              <div style="text-align:center;margin-bottom:18px;">
+                <a href="${escHtml(inboxUrl)}" style="display:inline-block;background:#10B981;color:#0B0F14;font-size:13px;font-weight:800;padding:12px 24px;border-radius:8px;text-decoration:none;">
+                  Open Your Trainer Inbox →
+                </a>
+              </div>
+
+              <p style="margin:0;font-size:12.5px;color:#6B7280;text-align:center;">
+                Questions? Message Celoris Support on <a href="https://wa.me/919084718101" style="color:#059669;font-weight:700;text-decoration:none;">WhatsApp (+91 90847 18101)</a>.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td style="background:#F9F7F2;padding:16px 28px;border-top:1px solid #E5E1D8;font-size:11.5px;color:#6B7280;text-align:center;">
+              Celoris Designs LLP · 0% Commission Trainer Network · <a href="${SITE}/teach" style="color:#059669;text-decoration:none;">celorisdesigns.com/teach</a>
+            </td>
+          </tr>
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>`
+
+  try {
+    const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+      method: 'POST',
+      headers: {
+        accept: 'application/json',
+        'content-type': 'application/json',
+        'api-key': apiKey,
+      },
+      body: JSON.stringify({
+        sender: { name: senderName, email: senderEmail },
+        to: [{ email: opts.toEmail, name: opts.toName || firstName }],
+        replyTo: { email: 'support@celorisdesigns.com', name: 'Celoris Support' },
+        subject: `Application Received: ${opts.course} — Next Steps | Celoris`,
+        htmlContent,
+      }),
+    })
+    if (!res.ok) {
+      const errText = await res.text().catch(() => '')
+      console.error('[TrainerApplyEmail] Brevo error:', res.status, errText)
+    }
+  } catch (err) {
+    console.error('[TrainerApplyEmail] Send failed:', err)
+  }
+}
 
 function getAdminClient() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL
@@ -138,6 +263,53 @@ export async function POST(request: NextRequest) {
 
     if (!result.ok) {
       return NextResponse.json(result, { status: result.closed ? 409 : 400 })
+    }
+
+    // On a fresh application, automatically drop a next-steps confirmation into the trainer's Inbox
+    // AND send an automatic confirmation email so the trainer knows exactly what happens next.
+    if (!result.alreadyApplied) {
+      try {
+        const { data: leadRow } = await admin
+          .from('leads')
+          .select('name, course, location, mode, budget')
+          .eq('id', leadId)
+          .maybeSingle()
+
+        const studentFirstName =
+          String(leadRow?.name || 'Student').trim().split(/\s+/)[0] || 'Student'
+        const course = String(leadRow?.course || '1-on-1 Training').trim()
+        const location = String(leadRow?.location || 'India').trim()
+        const mode = String(leadRow?.mode || 'Online').trim()
+        const budget = String(leadRow?.budget || 'Direct Fee').trim()
+
+        // 1. Insert confirmation message into Trainer Inbox (public.inbox_messages)
+        await admin.from('inbox_messages').insert([
+          {
+            trainer_id: trainerId,
+            sender_name: 'Celoris Trainer Desk',
+            sender_email: 'support@celorisdesigns.com',
+            subject: `Application Submitted: ${course} (${studentFirstName})`,
+            body: `Your application for ${course} (${studentFirstName} · ${mode}, ${location}) has been received.\n\nPlease wait until the student gives a response — you will receive the student's reply directly inside this same Celoris Inbox.\n\nNext steps once the student replies:\n• Confirm a demo/class schedule right here in your Inbox\n• Conduct your 1-on-1 session in Celoris Live Classroom (0% commission — keep 100% of your fees; flat ₹100/hr classroom credit only when booked)\n• Need assistance? WhatsApp Celoris Support: +91 90847 18101`,
+            status: 'unread',
+            message_type: 'system',
+          },
+        ])
+
+        // 2. Send automatic Brevo confirmation email to the trainer
+        if (trainerEmail) {
+          await sendTrainerApplyConfirmationEmail({
+            toEmail: trainerEmail,
+            toName: trainerName || 'Trainer',
+            studentFirstName,
+            course,
+            location,
+            mode,
+            budget,
+          })
+        }
+      } catch (notifyErr) {
+        console.error('[POST /api/leads/apply] Post-apply notification error:', notifyErr)
+      }
     }
 
     return NextResponse.json(result)
