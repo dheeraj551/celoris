@@ -23,6 +23,8 @@ import {
   Megaphone,
   Code2,
   Sparkles,
+  BookOpen,
+  LayoutGrid,
 } from 'lucide-react';
 import { JobListing, JobTier, UserProfile } from '../types';
 import { AnimatedTooltip } from './AnimatedTooltip';
@@ -33,6 +35,7 @@ import {
   JobFeedEditorialSpotlight,
   CelorisEcosystemFooter,
 } from './CelorisLobbyShowcase';
+import { JobBriefBook } from './JobBriefBook';
 
 interface JobPortalProps {
   jobs: JobListing[];
@@ -77,6 +80,7 @@ export const JobPortal: React.FC<JobPortalProps> = ({
   const [postProjectOpen, setPostProjectOpen] = useState<boolean>(false);
   const [currentPage, setCurrentPage] = useState<number>(1);
   const [pageDirection, setPageDirection] = useState<number>(1);
+  const [viewMode, setViewMode] = useState<'book' | 'grid'>('book');
   const jobsSectionRef = useRef<HTMLDivElement>(null);
 
   // /job-center?post=1 opens the Post a Project modal directly
@@ -467,47 +471,87 @@ export const JobPortal: React.FC<JobPortalProps> = ({
       <CelorisLobbyStrip />
 
       {/* ===================================================================== */}
-      {/* KINETIC EDITORIAL JOB BOARD (10 ROLES PER PAGE + ANIMATED TRANSITIONS) */}
+      {/* KINETIC EDITORIAL JOB BOARD (3D BOOK VIEW DEFAULT + 10/PAGE GRID)     */}
       {/* ===================================================================== */}
       <div ref={jobsSectionRef} className="scroll-mt-20 space-y-6">
-        {/* Top Live Page Strip */}
+        {/* Top Live Page Strip + Book / Grid Switcher */}
         {filteredJobs.length > 0 && (
           <div className="flex items-center justify-between gap-3 flex-wrap px-1">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-300">
                 <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                Live Briefs · Page {safePage} / {totalPages}
+                {viewMode === 'book'
+                  ? `Brief Book · ${filteredJobs.length} Roles`
+                  : `Grid View · Page ${safePage} / ${totalPages}`}
               </span>
               <span className="text-xs text-neutral-500 hidden sm:inline">
-                Top {JOBS_PER_PAGE} per page · Click any brief to inspect &amp; unlock
+                {viewMode === 'book'
+                  ? 'Click Turn Page or use ← / → keys to flip through every brief'
+                  : `Top ${JOBS_PER_PAGE} per page · Click any brief to inspect & unlock`}
               </span>
             </div>
 
-            {totalPages > 1 && (
-              <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-2.5">
+              {/* Book View vs Grid View Toggle */}
+              <div className="inline-flex items-center p-1 rounded-full bg-[#0c1018] border border-white/10">
                 <button
                   type="button"
-                  disabled={safePage <= 1}
-                  onClick={() => goToPage(safePage - 1)}
-                  className="p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-neutral-300 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-                  aria-label="Previous page"
+                  onClick={() => {
+                    soundFx.playClick();
+                    setViewMode('book');
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                    viewMode === 'book'
+                      ? 'bg-[#d9ff00] text-black shadow-sm'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
                 >
-                  <ChevronLeft className="w-4 h-4" />
+                  <BookOpen className="w-3.5 h-3.5" />
+                  <span>Book View</span>
                 </button>
-                <span className="text-[11px] font-mono font-bold text-neutral-300 px-2">
-                  {safePage} / {totalPages}
-                </span>
                 <button
                   type="button"
-                  disabled={safePage >= totalPages}
-                  onClick={() => goToPage(safePage + 1)}
-                  className="p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-neutral-300 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
-                  aria-label="Next page"
+                  onClick={() => {
+                    soundFx.playClick();
+                    setViewMode('grid');
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-bold transition-all cursor-pointer ${
+                    viewMode === 'grid'
+                      ? 'bg-emerald-400 text-black shadow-sm'
+                      : 'text-neutral-400 hover:text-white'
+                  }`}
                 >
-                  <ChevronRight className="w-4 h-4" />
+                  <LayoutGrid className="w-3.5 h-3.5" />
+                  <span>Grid (10/pg)</span>
                 </button>
               </div>
-            )}
+
+              {viewMode === 'grid' && totalPages > 1 && (
+                <div className="flex items-center gap-1.5">
+                  <button
+                    type="button"
+                    disabled={safePage <= 1}
+                    onClick={() => goToPage(safePage - 1)}
+                    className="p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-neutral-300 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                    aria-label="Previous page"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  <span className="text-[11px] font-mono font-bold text-neutral-300 px-2">
+                    {safePage} / {totalPages}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={safePage >= totalPages}
+                    onClick={() => goToPage(safePage + 1)}
+                    className="p-1.5 rounded-full bg-white/[0.04] hover:bg-white/[0.1] border border-white/10 text-neutral-300 hover:text-white disabled:opacity-30 disabled:pointer-events-none transition-colors cursor-pointer"
+                    aria-label="Next page"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
         )}
 
@@ -531,6 +575,13 @@ export const JobPortal: React.FC<JobPortalProps> = ({
             Reset Filters
           </button>
         </div>
+      ) : viewMode === 'book' ? (
+        <JobBriefBook
+          jobs={filteredJobs}
+          user={user}
+          onSelectJob={onSelectJob}
+          onLaunchExamForBadge={onLaunchExamForBadge}
+        />
       ) : (
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
@@ -771,9 +822,9 @@ export const JobPortal: React.FC<JobPortalProps> = ({
       )}
 
       {/* ===================================================================== */}
-      {/* KINETIC ANIMATED PAGINATION DOCK (10 ROLES PER PAGE)                  */}
+      {/* KINETIC ANIMATED PAGINATION DOCK (GRID VIEW — 10 ROLES PER PAGE)      */}
       {/* ===================================================================== */}
-      {totalPages > 1 && (
+      {viewMode === 'grid' && totalPages > 1 && (
         <div className="pt-2">
           <div className="rounded-3xl border border-white/[0.09] bg-[#0a0d14]/95 backdrop-blur-xl p-4 sm:p-5 space-y-3.5 shadow-[0_18px_50px_rgba(0,0,0,0.5)]">
             <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
