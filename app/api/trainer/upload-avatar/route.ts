@@ -98,13 +98,17 @@ export async function POST(request: NextRequest) {
 
     const avatarUrl = `/api/social/media/${fileName}`;
 
-    // Persist on public.users & public.profiles (if a row exists)
+    // Persist on public.users (uses profile_pic_url) & public.profiles (uses avatar_url)
     const admin = getAdminSupabase();
     if (admin) {
-      await admin
+      const { error: usersUpdateErr } = await admin
         .from('users')
-        .update({ avatar_url: avatarUrl, profile_pic_url: avatarUrl })
+        .update({ profile_pic_url: avatarUrl })
         .eq('id', user.id);
+
+      if (usersUpdateErr) {
+        console.error('[POST /api/trainer/upload-avatar] users update error:', usersUpdateErr);
+      }
 
       const { data: existingProfile } = await admin
         .from('profiles')
