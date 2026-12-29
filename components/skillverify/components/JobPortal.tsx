@@ -106,13 +106,18 @@ export const JobPortal: React.FC<JobPortalProps> = ({
 
   const workModes = ['All', 'Remote', 'Hybrid', 'On-site'];
 
-  const calculateMatchScore = (job: JobListing) => {
-    if (!job.requiredSkills || job.requiredSkills.length === 0) return 85;
+  const calculateMatchScore = (job: JobListing): number | null => {
+    if (!user.skills || user.skills.length === 0) return null;
+    if (!job.requiredSkills || job.requiredSkills.length === 0) return null;
     const matching = job.requiredSkills.filter((req) =>
-      user.skills.some((us) => us.toLowerCase() === req.toLowerCase())
+      user.skills.some((us) => {
+        const a = us.toLowerCase();
+        const b = req.toLowerCase();
+        return a === b || a.includes(b) || b.includes(a);
+      })
     );
-    const score = Math.round((matching.length / job.requiredSkills.length) * 100);
-    return Math.max(35, score);
+    if (matching.length === 0) return null;
+    return Math.min(100, Math.round((matching.length / job.requiredSkills.length) * 100));
   };
 
   const filteredJobs = useMemo(() => {
@@ -628,9 +633,21 @@ export const JobPortal: React.FC<JobPortalProps> = ({
                         </div>
                       </div>
 
-                      <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10.5px] font-bold shrink-0">
-                        {matchScore}% Match
-                      </div>
+                      {isUnlocked && job.tier === 'certified' ? (
+                        <div className="px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/40 text-emerald-300 text-[10.5px] font-bold shrink-0">
+                          Ready to Apply
+                        </div>
+                      ) : matchScore !== null ? (
+                        <div className="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-[10.5px] font-bold shrink-0">
+                          {matchScore}% Skill Match
+                        </div>
+                      ) : (
+                        <div className="px-2.5 py-1 rounded-full bg-white/[0.04] border border-white/10 text-neutral-300 text-[10.5px] font-semibold shrink-0">
+                          {job.postedAgo?.includes('hour') || job.postedAgo?.includes('minute') || job.postedAgo === 'Just now'
+                            ? 'New Brief'
+                            : 'Verified Role'}
+                        </div>
+                      )}
                     </div>
 
                     {/* Role Title & Concise Excerpt */}
