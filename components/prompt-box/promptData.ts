@@ -24,6 +24,27 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'crimson-drapery-theatrical-fashion-editorial-portrait',
+    title: 'Crimson Drapery — 85mm Theatrical Fashion Editorial Portrait',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '3:4 · 85mm Studio Editorial',
+    previewImage: '/api/social/media/promptbox_img18.jpg',
+    shortSummary:
+      'High-fashion photorealistic 3:4 studio portrait in a sculptural translucent crimson draped garment against layered velvet theatrical curtains, sculpted with a warm 3200K upper front-left softbox key and shallow 85mm depth of field.',
+    featured: true,
+    proTip:
+      'Attach your own portrait photo as a face reference and swap "crimson / scarlet" for emerald velvet, royal navy silk, or warm ivory organza while keeping the 3200K upper front-left softbox key and 85mm slightly low-angle framing.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `A poised woman in a sculptural translucent red draped garment grips a gathered curtain above her head while her other hand secures the fabric across her torso, creating an elegant diagonal composition. A warm directional key light from the upper front-left models her face, shoulders, and arms with soft chiaroscuro, revealing smooth skin, glossy red lipstick, and subtle specular highlights along the cheekbones. The satin-like crimson textile forms deep vertical folds and catches gradients of scarlet and near-black, merging with matching theatrical curtains in the background. Tight framing isolates her against the layered drapery, while shallow depth of field preserves facial detail and gently softens the peripheral folds.
+
+* **Style:** Photorealistic fashion editorial portrait, cinematic
+* **Key elements:** Woman, red drapery, satin folds, theatrical curtain, makeup
+* **Lighting:** Warm softbox key from upper front-left, red ambient fill, approximately 3200K
+* **Camera:** Tight medium portrait, 85mm lens, slightly low angle`,
+  },
+  {
     id: 'day-in-japan-handheld-pov-memory-film',
     title: 'A Day in Japan — 30s Ultra-Realistic Handheld POV Memory Film',
     category: 'Video & Reels',
