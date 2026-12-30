@@ -470,8 +470,7 @@ export function CommandDock() {
                 {/* FROSTED ARCTIC PIXEL-ART COMMAND DOCK CAPSULE */}
                 <div
                     className={cn(
-                        "relative flex flex-wrap sm:flex-nowrap items-center justify-center gap-1 sm:gap-1.5 overflow-hidden",
-                        "p-1 sm:p-1.5 rounded-full",
+                        "relative max-w-full overflow-hidden rounded-full",
                         "bg-[#080d14]/85 backdrop-blur-3xl",
                         "border border-sky-200/25",
                         "shadow-[0_20px_50px_rgba(0,0,0,0.85),0_0_24px_rgba(125,211,252,0.12),inset_0_1px_1px_rgba(224,242,254,0.35)]",
@@ -479,7 +478,8 @@ export function CommandDock() {
                     )}
                 >
                     <FrostPixelBarOverlay characterCount={5} density="compact" />
-                    {/* DOCK ITEMS (SLEEK IPHONE 18 CAPACITIVE GLASS BUTTONS) */}
+                    <div className="relative z-10 flex items-center gap-0.5 sm:gap-1 p-1 sm:p-1.5 overflow-x-auto no-scrollbar max-w-full">
+                    {/* DOCK ITEMS (SLEEK CAPACITIVE GLASS BUTTONS) */}
                     {DOCK_ITEMS.map((item) => {
                         const Icon = item.icon;
                         const isHovered = activeHoverId === item.id;
@@ -490,7 +490,7 @@ export function CommandDock() {
                                 href={item.href}
                                 onMouseEnter={() => setActiveHoverId(item.id)}
                                 onMouseLeave={() => setActiveHoverId(null)}
-                                className="relative block focus:outline-none"
+                                className="relative block shrink-0 focus:outline-none"
                             >
                                 <motion.div
                                     whileHover={{ y: -1, scale: 1.03 }}
@@ -527,12 +527,12 @@ export function CommandDock() {
 
                                     {/* Modern Clean Typography */}
                                     <span className="text-xs sm:text-[13px] font-medium tracking-tight text-neutral-200 group-hover:text-white transition-colors whitespace-nowrap">
-                                        <span className="hidden md:inline">{item.label}</span>
-                                        <span className="inline md:hidden">{item.shortLabel}</span>
+                                        <span className="hidden lg:inline">{item.label}</span>
+                                        <span className="inline lg:hidden">{item.shortLabel}</span>
                                     </span>
 
-                                    {/* Apple OLED Status Micro-Dot & Tag */}
-                                    <span className="hidden lg:inline-flex items-center gap-1 text-[9px] font-mono font-medium text-neutral-400 group-hover:text-neutral-200 transition-colors">
+                                    {/* Apple OLED Status Micro-Dot & Tag (2XL screens only so 1280px desktops never clip) */}
+                                    <span className="hidden 2xl:inline-flex items-center gap-1 text-[9px] font-mono font-medium text-neutral-400 group-hover:text-neutral-200 transition-colors whitespace-nowrap">
                                         <span
                                             className="w-1 h-1 rounded-full animate-pulse"
                                             style={{ background: item.glowRgba }}
@@ -540,8 +540,8 @@ export function CommandDock() {
                                         <span>{item.badge}</span>
                                     </span>
 
-                                    {/* Slim iOS-style Keyboard Indicator */}
-                                    <kbd className="hidden sm:inline-flex items-center justify-center min-w-[15px] h-3.5 px-1 rounded text-[9px] font-mono text-neutral-400 bg-white/[0.04] border border-white/[0.08] group-hover:text-neutral-200 group-hover:border-white/20 transition-colors">
+                                    {/* Slim Keyboard Indicator */}
+                                    <kbd className="hidden xl:inline-flex items-center justify-center min-w-[15px] h-3.5 px-1 rounded text-[9px] font-mono text-neutral-400 bg-white/[0.04] border border-white/[0.08] group-hover:text-neutral-200 group-hover:border-white/20 transition-colors">
                                         {item.hotkey}
                                     </kbd>
                                 </motion.div>
@@ -565,7 +565,7 @@ export function CommandDock() {
                             mass: 0.5,
                         }}
                         className={cn(
-                            "group relative flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-full",
+                            "group relative shrink-0 flex items-center gap-2 px-2.5 py-1.5 sm:px-3 sm:py-1.5 rounded-full",
                             "bg-white/[0.06] hover:bg-white/[0.1] text-neutral-300 hover:text-white",
                             "border border-white/[0.1] hover:border-white/[0.2]",
                             "shadow-[0_0_16px_rgba(255,255,255,0.05)] transition-all duration-200 cursor-pointer"
@@ -579,10 +579,11 @@ export function CommandDock() {
                         </span>
 
                         {/* Apple Micro-Chip */}
-                        <div className="flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono font-medium bg-white/[0.06] border border-white/[0.12] text-neutral-300">
+                        <div className="flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-mono font-medium bg-white/[0.06] border border-white/[0.12] text-neutral-300 whitespace-nowrap">
                             <span>{isMac ? "⌘K" : "Ctrl+K"}</span>
                         </div>
                     </motion.button>
+                    </div>
                 </div>
             </motion.div>
 
