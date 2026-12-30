@@ -423,7 +423,7 @@ function buildDigestHtml(opts: {
               </td>
             </tr>
 
-            <!-- Direct WhatsApp Support Strip -->
+            <!-- Direct WhatsApp & Telegram Alerts Strip -->
             <tr>
               <td style="padding:0 28px 24px;">
                 <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#ECFDF5;border:1px solid #A7F3D0;border-radius:10px;">
@@ -433,18 +433,19 @@ function buildDigestHtml(opts: {
                         <tr>
                           <td align="left" valign="middle" style="padding-right:12px;">
                             <div style="font-size:13.5px;font-weight:800;color:#064E3B;line-height:1.3;">
-                              Get Instant Daily Job &amp; Student Alerts on WhatsApp
+                              Get Instant Daily Job &amp; Student Alerts on WhatsApp &amp; Telegram
                             </div>
                             <div style="font-size:12px;color:#047857;margin-top:3px;">
-                              Follow our official Channel (private, no spam) or chat with Support: <strong>+91 90847 18101</strong>
+                              Follow our official Channels (100% private, zero spam) or chat with Support: <strong>+91 90847 18101</strong>
                             </div>
-                          </td>
-                          <td align="right" valign="middle" width="165" style="white-space:nowrap;">
-                            <a href="https://whatsapp.com/channel/0029Vb6AQiOBA1ew8sbuot2z" style="display:inline-block;background:#059669;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:6px;text-decoration:none;">
-                              Follow Channel →
-                            </a>
-                            <div style="margin-top:5px;">
-                              <a href="https://wa.me/919084718101?text=Hi%20Celoris!%20I%20saw%20today's%20Celoris%20Dispatch%20and%20had%20a%20quick%20question." style="font-size:11px;font-weight:700;color:#047857;text-decoration:underline;">
+                            <div style="margin-top:10px;">
+                              <a href="https://whatsapp.com/channel/0029Vb6AQiOBA1ew8sbuot2z" style="display:inline-block;background:#059669;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:6px;text-decoration:none;margin-right:6px;margin-bottom:4px;">
+                                WhatsApp Channel →
+                              </a>
+                              <a href="https://t.me/celorisupdates" style="display:inline-block;background:#0B0F14;color:#FFFFFF;font-size:11.5px;font-weight:800;padding:8px 13px;border-radius:6px;text-decoration:none;margin-right:6px;margin-bottom:4px;">
+                                Telegram Channel →
+                              </a>
+                              <a href="https://wa.me/919084718101?text=Hi%20Celoris!%20I%20saw%20today's%20Celoris%20Dispatch%20and%20had%20a%20quick%20question." style="display:inline-block;font-size:11.5px;font-weight:700;color:#047857;text-decoration:underline;padding:6px 4px;">
                                 Message Support
                               </a>
                             </div>
