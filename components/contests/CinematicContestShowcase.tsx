@@ -265,26 +265,102 @@ export const CinematicContestShowcase: React.FC<CinematicContestProps> = ({
             )}
           </motion.div>
 
-          {/* Animated Centerpiece Emblem Crest */}
+          {/* Outrageous Kinetic Cinema Emblem ("REEL CONTEST" — Per-Letter Wave + 3D Extrusion + Viewfinder Brackets) */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.92, y: 16 }}
+            initial={{ opacity: 0, scale: 0.9, y: 18 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-            className="relative inline-block mb-6"
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="relative inline-block mb-7 px-6 sm:px-12 py-5 sm:py-7"
           >
-            <div className="pointer-events-none absolute -inset-6 rounded-full bg-gradient-to-r from-emerald-500/25 via-[#d9ff00]/20 to-amber-400/25 blur-2xl animate-pulse" />
-            <div className="relative px-6 sm:px-10 py-4 sm:py-5 rounded-3xl bg-[#070a10]/90 border-2 border-[#d9ff00]/60 shadow-[0_0_50px_rgba(217,255,0,0.2)]">
-              <div className="text-[10px] sm:text-xs font-mono font-black uppercase tracking-[0.35em] text-emerald-400 mb-1">
-                CELORIS CREATOR ARENA
-              </div>
-              <h1 className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-[-0.04em] leading-[0.95] uppercase">
-                <span className="bg-gradient-to-b from-white via-white to-neutral-300 bg-clip-text text-transparent">
-                  REEL{" "}
-                </span>
-                <span className="bg-gradient-to-r from-[#d9ff00] via-emerald-300 to-[#FACC15] bg-clip-text text-transparent">
-                  CONTEST
-                </span>
-              </h1>
+            {/* Ambient Dual-Tone Cinema Backlight */}
+            <div className="pointer-events-none absolute -inset-8 rounded-full bg-gradient-to-r from-emerald-500/25 via-[#d9ff00]/25 to-amber-400/25 blur-3xl animate-pulse" />
+
+            {/* Cinema Viewfinder Corner Brackets */}
+            <span className="pointer-events-none absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-[#d9ff00]/80" />
+            <span className="pointer-events-none absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-emerald-400/80" />
+            <span className="pointer-events-none absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-emerald-400/80" />
+            <span className="pointer-events-none absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-[#d9ff00]/80" />
+
+            {/* Top Studio Eyebrow */}
+            <div className="relative z-10 flex items-center justify-center gap-2.5 text-[10px] sm:text-xs font-mono font-black uppercase tracking-[0.42em] text-emerald-300 mb-2">
+              <span className="inline-block w-1.5 h-1.5 rounded-full bg-rose-500 animate-ping" />
+              <span>CELORIS CREATOR ARENA</span>
+              <span className="text-[#d9ff00]">· 4K</span>
+            </div>
+
+            {/* Kinetic Skewed 3D-Extruded Per-Letter Animated Wordmark */}
+            <h1
+              aria-label="REEL CONTEST"
+              className="relative z-10 -skew-x-6 select-none flex flex-wrap items-center justify-center gap-x-4 sm:gap-x-6 gap-y-1"
+              style={{
+                fontFamily: "'Impact', 'Arial Black', 'Oswald', system-ui, sans-serif",
+              }}
+            >
+              {/* Word 1: REEL */}
+              <span className="inline-flex">
+                {"REEL".split("").map((char, i) => (
+                  <motion.span
+                    key={`r-${i}`}
+                    animate={{
+                      y: [0, -7, 0],
+                      color: ["#FFFFFF", "#d9ff00", "#FFFFFF"],
+                      textShadow: [
+                        "0 4px 0 #064E3B, 0 8px 24px rgba(16,185,129,0.35)",
+                        "0 6px 0 #059669, 0 0 32px rgba(217,255,0,0.95)",
+                        "0 4px 0 #064E3B, 0 8px 24px rgba(16,185,129,0.35)",
+                      ],
+                    }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      repeatDelay: 1.4,
+                      delay: i * 0.1,
+                      ease: "easeInOut",
+                    }}
+                    className="inline-block text-5xl sm:text-7xl lg:text-[92px] font-black tracking-[0.04em] leading-[0.95] uppercase"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+
+              {/* Word 2: CONTEST */}
+              <span className="inline-flex">
+                {"CONTEST".split("").map((char, i) => (
+                  <motion.span
+                    key={`c-${i}`}
+                    animate={{
+                      y: [0, -8, 0],
+                      color: ["#d9ff00", "#34D399", "#FACC15", "#d9ff00"],
+                      textShadow: [
+                        "0 5px 0 #065F46, 0 10px 30px rgba(217,255,0,0.4)",
+                        "0 7px 0 #047857, 0 0 38px rgba(52,211,153,0.95)",
+                        "0 5px 0 #92400E, 0 0 32px rgba(250,204,21,0.85)",
+                        "0 5px 0 #065F46, 0 10px 30px rgba(217,255,0,0.4)",
+                      ],
+                    }}
+                    transition={{
+                      duration: 2.6,
+                      repeat: Infinity,
+                      repeatDelay: 1.4,
+                      delay: (i + 4) * 0.1,
+                      ease: "easeInOut",
+                    }}
+                    className="inline-block text-5xl sm:text-7xl lg:text-[92px] font-black tracking-[0.04em] leading-[0.95] uppercase"
+                  >
+                    {char}
+                  </motion.span>
+                ))}
+              </span>
+            </h1>
+
+            {/* Sweeping Kinetic Laser Underline */}
+            <div className="relative z-10 mt-3 h-[3px] w-full max-w-md mx-auto rounded-full bg-white/10 overflow-hidden">
+              <motion.div
+                className="h-full w-1/2 rounded-full bg-gradient-to-r from-transparent via-[#d9ff00] to-emerald-400"
+                animate={{ x: ["-100%", "220%"] }}
+                transition={{ duration: 2.4, repeat: Infinity, ease: "easeInOut" }}
+              />
             </div>
           </motion.div>
 

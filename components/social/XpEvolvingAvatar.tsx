@@ -363,14 +363,30 @@ export function XpEvolvingAvatar({
   showStageBadge = false,
 }: XpEvolvingAvatarProps) {
   const { current, level } = getAvatarStageForXp(lifetimeXp);
-  const useCustom = Boolean(allowCustomPhoto && customPhotoUrl);
+  const [imgFailed, setImgFailed] = React.useState(false);
+
+  React.useEffect(() => {
+    setImgFailed(false);
+  }, [customPhotoUrl]);
+
+  const normalizedUrl = React.useMemo(() => {
+    const raw = (customPhotoUrl || '').trim();
+    if (!raw) return null;
+    if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/') || raw.startsWith('data:image/')) {
+      return raw;
+    }
+    return null;
+  }, [customPhotoUrl]);
+
+  const useCustom = Boolean(allowCustomPhoto && normalizedUrl && !imgFailed);
 
   return (
     <div className={cn('relative w-full h-full rounded-full overflow-hidden select-none', className)}>
       {useCustom ? (
         <img
-          src={customPhotoUrl!}
+          src={normalizedUrl!}
           alt={alt}
+          onError={() => setImgFailed(true)}
           className="w-full h-full object-cover rounded-full"
         />
       ) : (
