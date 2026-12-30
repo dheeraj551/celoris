@@ -24,6 +24,25 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'sunlit-park-candid-natural-smartphone-portrait',
+    title: 'Sunlit Park Candid — 4:5 Natural Smartphone Lifestyle Portrait',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '4:5 · Natural Smartphone Candid',
+    previewImage: '/api/social/media/promptbox_img19.jpg',
+    shortSummary:
+      'Ultra-natural 4:5 sunny-afternoon urban park lifestyle portrait featuring warm tree-filtered sunlight, subtle corner lens flare, earthy olive-and-burgundy styling, authentic smartphone optics, and gentle vintage film grain.',
+    featured: true,
+    proTip:
+      'Attach your own portrait as a face reference and keep "natural smartphone photography, wispy face-framing strands, gentle vintage film grain, muted earthy color palette" to avoid glossy studio-AI skin.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `A photorealistic candid outdoor portrait of a young woman standing in a peaceful urban park on a sunny afternoon. She has long dark-brown hair styled in a loose low ponytail, with wispy face-framing strands gently falling across her face. She gazes softly toward the side with a calm, thoughtful expression.
+She wears an olive-green cardigan over a delicate white textured ruffle camisole, paired with a long dark-green skirt. A deep burgundy-red shoulder bag hangs naturally at her side. One hand rests gently near her neck while the other is relaxed in front of her.
+She stands beside a paved walkway surrounded by green grass, mature leafy trees, and subtle urban buildings in the background. Strong sunlight filters through the trees, creating beautiful highlights in her hair, soft shadows, and a subtle lens flare in the upper corner.
+Natural smartphone photography, candid lifestyle aesthetic, warm sunlight, realistic skin texture, detailed hair strands, authentic fabric textures, soft atmospheric contrast, gentle vintage film grain, muted earthy color palette, shallow depth of field, cinematic natural lighting, peaceful summer mood, highly photorealistic, vertical 4:5 composition.`,
+  },
+  {
     id: 'crimson-drapery-theatrical-fashion-editorial-portrait',
     title: 'Crimson Drapery — 85mm Theatrical Fashion Editorial Portrait',
     category: 'Image Prompts',
