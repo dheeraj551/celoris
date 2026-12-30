@@ -91,34 +91,61 @@ export function TopHeader({ headerContent }: { headerContent?: React.ReactNode }
 
                 {/* Center: Desktop Navigation Links & Dropdowns */}
                 <nav className="hidden lg:flex items-center gap-1.5">
-                    {/* Creator Hub Nav Pill */}
+                    {/* Creator Hub Nav Pill — Living Sonar + Liquid Emerald Shimmer */}
                     <Link
                         href="/social"
                         className={cn(
-                            "inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 group relative",
+                            "relative overflow-hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold transition-all duration-300 group hover:-translate-y-0.5",
                             pathname.startsWith('/social')
-                                ? "bg-emerald-500/20 border border-emerald-400/50 text-emerald-200 shadow-[0_0_20px_rgba(16,185,129,0.3)]"
-                                : "text-emerald-300 hover:text-white bg-emerald-950/40 hover:bg-emerald-500/20 border border-emerald-500/30 hover:border-emerald-400/60 shadow-[0_0_12px_rgba(16,185,129,0.15)]"
+                                ? "bg-emerald-500/20 border border-emerald-400/60 text-emerald-100 shadow-[0_0_24px_rgba(16,185,129,0.4)]"
+                                : "text-emerald-200 hover:text-white bg-[#071913]/90 hover:bg-emerald-500/20 border border-emerald-400/40 hover:border-emerald-300/75 shadow-[0_0_18px_rgba(16,185,129,0.22)]"
                         )}
-                        title="Creator Hub — Community, Reels & Creators"
+                        title="Creator Hub — Live Reels, Polls & Creators"
                     >
-                        <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" />
-                        <span>Creator Hub</span>
+                        {/* Sweeping light shimmer */}
+                        <motion.span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-emerald-300/30 to-transparent"
+                            animate={{ x: ["-140%", "360%"] }}
+                            transition={{ duration: 3.4, repeat: Infinity, repeatDelay: 2.2, ease: "easeInOut" }}
+                        />
+                        {/* Dual-ring live sonar beacon */}
+                        <span className="relative flex h-2 w-2 shrink-0">
+                            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-80" />
+                            <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-400 shadow-[0_0_8px_#34D399]" />
+                        </span>
+                        <span className="relative z-10 tracking-tight">Creator Hub</span>
                     </Link>
 
-                    {/* Sunday Contests Nav Pill */}
+                    {/* Sunday Contests Nav Pill — Kinetic Gold Glint + Animated Trophy + 5K Tag */}
                     <Link
                         href="/community/contests"
                         className={cn(
-                            "inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all duration-200",
+                            "relative overflow-hidden inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-extrabold transition-all duration-300 group hover:-translate-y-0.5",
                             pathname.startsWith('/community/contests') || pathname.startsWith('/contests')
-                                ? "bg-[#FACC15]/20 border border-[#FACC15]/50 text-[#FACC15] shadow-[0_0_18px_rgba(250,204,21,0.25)]"
-                                : "text-[#FACC15] hover:text-black hover:bg-[#FACC15] bg-[#FACC15]/10 border border-[#FACC15]/30"
+                                ? "bg-gradient-to-r from-[#d9ff00]/25 via-[#FACC15]/20 to-emerald-400/20 border border-[#d9ff00]/70 text-[#d9ff00] shadow-[0_0_26px_rgba(217,255,0,0.35)]"
+                                : "text-[#FACC15] hover:text-black hover:bg-[#d9ff00] bg-gradient-to-r from-[#1a1707] to-[#12160a] border border-[#FACC15]/45 hover:border-[#d9ff00] shadow-[0_0_18px_rgba(250,204,21,0.18)]"
                         )}
                         title="Sunday Creative Reel Contests — Win 5,000 Credits"
                     >
-                        <Trophy className="w-3.5 h-3.5 shrink-0" />
-                        <span>Contests</span>
+                        {/* Diagonal golden sheen sweep */}
+                        <motion.span
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 w-10 -skew-x-12 bg-gradient-to-r from-transparent via-[#d9ff00]/35 to-transparent"
+                            animate={{ x: ["-140%", "380%"] }}
+                            transition={{ duration: 2.8, repeat: Infinity, repeatDelay: 2.6, ease: "easeInOut" }}
+                        />
+                        <motion.span
+                            className="relative z-10 inline-flex shrink-0"
+                            animate={{ rotate: [0, -10, 10, -4, 0], scale: [1, 1.12, 1] }}
+                            transition={{ duration: 2.6, repeat: Infinity, repeatDelay: 3, ease: "easeInOut" }}
+                        >
+                            <Trophy className="w-3.5 h-3.5" />
+                        </motion.span>
+                        <span className="relative z-10 tracking-tight">Contests</span>
+                        <span className="relative z-10 px-1.5 py-0.2 rounded-full bg-[#d9ff00] text-black text-[9px] font-mono font-black leading-tight group-hover:bg-black group-hover:text-[#d9ff00] transition-colors">
+                            5K
+                        </span>
                     </Link>
 
                     {/* Creative Studios Dropdown */}

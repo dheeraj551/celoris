@@ -428,29 +428,90 @@ export const CinematicContestShowcase: React.FC<CinematicContestProps> = ({
           </motion.div>
         </div>
 
-        {/* Bottom 5-Milestone Horizontal Dashed Timeline */}
-        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 pb-8">
-          <div className="relative grid grid-cols-2 sm:grid-cols-5 gap-3 pt-5 border-t border-dashed border-white/15">
-            {TIMELINE_MILESTONES.map((m, idx) => {
-              const Icon = m.icon
-              return (
-                <motion.div
-                  key={m.step}
-                  initial={{ opacity: 0, y: 12 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.3 + idx * 0.06 }}
-                  className="flex items-center gap-2.5 p-2.5 rounded-2xl bg-black/55 backdrop-blur-md border border-white/[0.08]"
-                >
-                  <div className="w-8 h-8 rounded-xl bg-emerald-500/15 border border-emerald-400/35 flex items-center justify-center text-emerald-300 shrink-0">
-                    <Icon className="w-4 h-4" />
-                  </div>
-                  <div className="min-w-0">
-                    <div className="text-[11px] font-black text-white truncate">{m.label}</div>
-                    <div className="text-[10px] font-mono text-neutral-400 truncate">{m.meta}</div>
-                  </div>
-                </motion.div>
-              )
-            })}
+        {/* Bottom 5-Milestone Living Kinetic Broadcast Timeline (Zero Generic Boxes) */}
+        <div className="relative z-10 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-10 pb-10 pt-2">
+          <div className="relative pt-4">
+            {/* Continuous Horizontal Laser Rail (Desktop) */}
+            <div className="pointer-events-none hidden sm:block absolute left-[8%] right-[8%] top-[34px] h-[2px] bg-white/10 overflow-hidden rounded-full">
+              {/* Traveling Glowing Energy Comet */}
+              <motion.div
+                className="h-full w-44 rounded-full bg-gradient-to-r from-transparent via-[#d9ff00] to-emerald-400 shadow-[0_0_18px_#d9ff00]"
+                animate={{ x: ["-30%", "560%"] }}
+                transition={{ duration: 4.8, repeat: Infinity, ease: "linear" }}
+              />
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-5 gap-y-6 gap-x-3 relative z-10">
+              {TIMELINE_MILESTONES.map((m, idx) => {
+                const Icon = m.icon
+                return (
+                  <motion.div
+                    key={m.step}
+                    initial={{ opacity: 0, y: 16 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ delay: 0.25 + idx * 0.08 }}
+                    whileHover={{ y: -5 }}
+                    className="group flex flex-col items-center text-center cursor-default"
+                  >
+                    {/* Floating Rotated Diamond Beacon Node */}
+                    <div className="relative mb-3.5 flex items-center justify-center">
+                      {/* Pulsing Outer Halo synced sequentially across the 5 milestones */}
+                      <motion.div
+                        aria-hidden="true"
+                        animate={{
+                          scale: [1, 1.45, 1],
+                          opacity: [0.15, 0.7, 0.15],
+                        }}
+                        transition={{
+                          duration: 2.2,
+                          repeat: Infinity,
+                          repeatDelay: 2.6,
+                          delay: idx * 0.85,
+                          ease: "easeInOut",
+                        }}
+                        className="absolute w-11 h-11 rotate-45 rounded-xl bg-gradient-to-br from-[#d9ff00]/40 to-emerald-400/40 blur-md"
+                      />
+
+                      {/* Crisp Geometric Diamond Frame */}
+                      <motion.div
+                        animate={{
+                          borderColor: [
+                            "rgba(255,255,255,0.16)",
+                            "rgba(217,255,0,0.95)",
+                            "rgba(52,211,153,0.7)",
+                            "rgba(255,255,255,0.16)",
+                          ],
+                          scale: [1, 1.09, 1],
+                        }}
+                        transition={{
+                          duration: 2.2,
+                          repeat: Infinity,
+                          repeatDelay: 2.6,
+                          delay: idx * 0.85,
+                          ease: "easeInOut",
+                        }}
+                        className="relative w-10 h-10 rotate-45 rounded-xl bg-[#070b10] border-2 flex items-center justify-center shadow-[0_8px_24px_rgba(0,0,0,0.7)] group-hover:border-[#d9ff00] transition-colors"
+                      >
+                        <Icon className="-rotate-45 w-4 h-4 text-emerald-300 group-hover:text-[#d9ff00] transition-colors" />
+                      </motion.div>
+
+                      {/* Floating Step Index Tag */}
+                      <span className="absolute -top-2 -right-3 px-1.5 py-0.2 rounded-md bg-[#05070A] border border-white/15 text-[9px] font-mono font-black text-[#d9ff00]">
+                        {m.step}
+                      </span>
+                    </div>
+
+                    {/* Clean Typography Directly Over Video Canvas (No Box!) */}
+                    <div className="text-xs sm:text-[13px] font-black uppercase tracking-wide text-white group-hover:text-[#d9ff00] transition-colors">
+                      {m.label}
+                    </div>
+                    <div className="text-[10px] font-mono text-emerald-300/80 mt-0.5 tracking-wider">
+                      {m.meta}
+                    </div>
+                  </motion.div>
+                )
+              })}
+            </div>
           </div>
         </div>
       </section>
