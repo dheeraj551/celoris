@@ -24,6 +24,7 @@ import {
   X,
 } from "lucide-react"
 import { DashboardShell } from "@/components/home-new/DashboardShell"
+import { CinematicContestShowcase } from "@/components/contests/CinematicContestShowcase"
 
 interface ContestEntry {
   id: string
@@ -381,56 +382,89 @@ export function SundayContestsClient() {
   return (
     <DashboardShell>
       <div className="min-h-screen bg-[#05070A] text-white relative overflow-x-clip">
-        {/* Subtle top emerald studio glow */}
-        <div
-          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[920px] h-[420px] rounded-full opacity-25 blur-[130px]"
-          style={{
-            background:
-              "radial-gradient(circle, rgba(16,185,129,0.45) 0%, rgba(250,204,21,0.12) 45%, transparent 72%)",
-          }}
+        {/* Persistent Contest Sub-Header Bar (Overview · Live Entries · Rules) */}
+        <div className="sticky top-16 z-30 border-b border-white/[0.08] bg-[#070a10]/90 backdrop-blur-xl">
+          <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 h-12 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2 text-xs font-mono">
+              <Trophy className="w-3.5 h-3.5 text-[#d9ff00]" />
+              <span className="font-bold text-white hidden sm:inline">Sunday Reel Contest</span>
+              <span className="text-neutral-500 hidden md:inline">·</span>
+              <span className="text-emerald-400 font-bold hidden md:inline">
+                {(featuredContest?.prize_pool_credits || 5000).toLocaleString()} Credits Pool
+              </span>
+            </div>
+
+            <div className="flex items-center gap-1 sm:gap-2">
+              <button
+                type="button"
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="px-3 py-1 rounded-full text-xs font-bold text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              >
+                Overview
+              </button>
+              <button
+                type="button"
+                onClick={() => submissionsRef.current?.scrollIntoView({ behavior: "smooth" })}
+                className="px-3 py-1 rounded-full text-xs font-bold text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer inline-flex items-center gap-1.5"
+              >
+                <span>Submissions</span>
+                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
+                  {entries.length}
+                </span>
+              </button>
+              <button
+                type="button"
+                onClick={() => rulesRef.current?.scrollIntoView({ behavior: "smooth" })}
+                className="px-3 py-1 rounded-full text-xs font-bold text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer"
+              >
+                Rules
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                alreadyEnteredFeatured
+                  ? submissionsRef.current?.scrollIntoView({ behavior: "smooth" })
+                  : openSubmitModal(featuredContest)
+              }
+              className="px-3.5 py-1.5 rounded-full bg-[#d9ff00] hover:bg-[#c8eb00] text-black text-[11px] font-black uppercase tracking-wider transition-colors cursor-pointer shrink-0"
+            >
+              {alreadyEnteredFeatured ? "View Entry" : "Participate"}
+            </button>
+          </div>
+        </div>
+
+        {/* ============================================================
+            1. CINEMATIC ANIMATED CONTEST SHOWCASE (6 SIGNATURE SECTIONS)
+           ============================================================ */}
+        <CinematicContestShowcase
+          contestTitle={featuredContest?.title || "Sunday Creative Reel Showdown"}
+          contestTheme={
+            featuredContest?.theme ||
+            "Drop your sharpest 15–60s vertical reel, AI commercial, or visual story"
+          }
+          prizePool={featuredContest?.prize_pool_credits || 5000}
+          prize1st={featuredContest?.prize_1st_credits || 3000}
+          prize2nd={featuredContest?.prize_2nd_credits || 1250}
+          prize3rd={featuredContest?.prize_3rd_credits || 750}
+          entryFee={featuredContest?.entry_fee_credits || 500}
+          entriesCount={featuredContest?.entries_count ?? entries.length}
+          alreadyEntered={alreadyEnteredFeatured}
+          signedIn={signedIn}
+          walletBalance={walletBalance}
+          countdown={countdown}
+          onParticipate={() =>
+            alreadyEnteredFeatured
+              ? submissionsRef.current?.scrollIntoView({ behavior: "smooth" })
+              : openSubmitModal(featuredContest)
+          }
+          onViewRules={() => rulesRef.current?.scrollIntoView({ behavior: "smooth" })}
+          onViewEntries={() => submissionsRef.current?.scrollIntoView({ behavior: "smooth" })}
         />
 
         {/* ============================================================
-            1. HERO BANNER (Higgsfield-inspired centered laurel hero)
-           ============================================================ */}
-        <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pt-14 sm:pt-20 pb-12 sm:pb-16 text-center">
-          <div className="inline-flex items-center justify-center mb-5 text-emerald-400">
-            <LaurelIcon className="w-12 h-8 sm:w-14 sm:h-9 drop-shadow-[0_0_20px_rgba(16,185,129,0.5)]" />
-          </div>
-
-          <h1 className="text-3xl sm:text-5xl lg:text-[56px] font-black tracking-[-0.03em] leading-[1.04] uppercase max-w-4xl mx-auto">
-            <span className="block text-white">WIN AWARDS AND CREDITS.</span>
-            <span className="block text-zinc-500 mt-1">PARTICIPATE EVERY SUNDAY.</span>
-          </h1>
-
-          {/* Compact wallet & format pill strip */}
-          <div className="mt-7 flex flex-wrap items-center justify-center gap-2.5 text-xs">
-            <span className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              500 Credits Entry Seat
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FACC15]/10 border border-[#FACC15]/30 text-[#FACC15] font-semibold">
-              <Trophy className="w-3.5 h-3.5" />
-              5,000 Credits Weekly Pool (Top 3)
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-300">
-              <ShieldCheck className="w-3.5 h-3.5" />
-              Skill-Based · In-App Credits Only
-            </span>
-            {signedIn && walletBalance !== null && (
-              <Link
-                href="/pricing"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/[0.06] hover:bg-white/[0.1] border border-white/[0.12] text-white font-semibold transition-colors"
-              >
-                <Wallet className="w-3.5 h-3.5 text-[#FACC15]" />
-                <span>{Math.floor(walletBalance).toLocaleString()} Credits</span>
-              </Link>
-            )}
-          </div>
-        </section>
-
-        {/* ============================================================
-            2. CONTESTS 2-COLUMN ASYMMETRIC SHOWCASE GRID
+            2. LIVE CONTESTS & SUBMISSIONS SHOWCASE GRID
            ============================================================ */}
         <section className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-10 pb-16 sm:pb-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
