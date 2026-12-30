@@ -375,24 +375,19 @@ export const CinematicContestShowcase: React.FC<CinematicContestProps> = ({
             <strong className="text-[#d9ff00]">{prizePool.toLocaleString()} Credit Pool</strong>.
           </motion.p>
 
-          {/* Split Metadata + Live Countdown Strip */}
+          {/* Live Countdown Strip (Ticks Backward to Friday 12:00 PM IST) */}
           <motion.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.45, delay: 0.18 }}
             className="flex flex-wrap items-center justify-center gap-3 sm:gap-5 mb-8 text-xs font-mono"
           >
-            <div className="px-4 py-2 rounded-2xl bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-2">
-              <Clock className="w-3.5 h-3.5 text-[#d9ff00]" />
-              <span className="text-neutral-400 uppercase text-[10px]">Closes In</span>
-              <span className="text-white font-black tracking-wider">
+            <div className="px-5 py-2.5 rounded-2xl bg-black/70 backdrop-blur-md border border-[#d9ff00]/30 shadow-[0_0_24px_rgba(217,255,0,0.12)] flex items-center gap-2.5">
+              <Clock className="w-4 h-4 text-[#d9ff00]" />
+              <span className="text-neutral-400 uppercase text-[10px] tracking-wider">Closes Friday 12 PM</span>
+              <span className="text-white font-black tracking-wider text-sm">
                 {countdown.days}d : {countdown.hours}h : {countdown.mins}m : {countdown.secs}s
               </span>
-            </div>
-            <div className="px-4 py-2 rounded-2xl bg-black/65 backdrop-blur-md border border-white/10 flex items-center gap-2">
-              <Users className="w-3.5 h-3.5 text-emerald-400" />
-              <span className="text-white font-black">{entriesCount}</span>
-              <span className="text-neutral-400 uppercase text-[10px]">Live Entries</span>
             </div>
           </motion.div>
 

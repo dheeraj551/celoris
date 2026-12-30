@@ -140,7 +140,28 @@ function formatShortDate(iso: string) {
   return d.toLocaleDateString("en-US", { month: "short", day: "2-digit" })
 }
 
-function useCountdown(targetIso: string | undefined) {
+/**
+ * Computes the timestamp (ms) for the upcoming Friday at 12:00 PM IST (UTC+5:30).
+ * Always rolls cleanly to the next Friday 12:00 PM IST so the countdown never stalls at 00:00:00:00.
+ */
+function getNextFridayNoonIstMs(nowMs: number): number {
+  const IST_OFFSET_MS = 5.5 * 3600 * 1000
+  const istDate = new Date(nowMs + IST_OFFSET_MS)
+  const day = istDate.getUTCDay() // 0 = Sun ... 5 = Fri, 6 = Sat
+  let daysUntilFriday = (5 - day + 7) % 7
+
+  const targetIst = new Date(istDate.getTime())
+  targetIst.setUTCDate(targetIst.getUTCDate() + daysUntilFriday)
+  targetIst.setUTCHours(12, 0, 0, 0)
+
+  if (targetIst.getTime() <= istDate.getTime()) {
+    targetIst.setUTCDate(targetIst.getUTCDate() + 7)
+  }
+
+  return targetIst.getTime() - IST_OFFSET_MS
+}
+
+function useFridayNoonCountdown() {
   const [nowMs, setNowMs] = useState<number>(() => Date.now())
 
   useEffect(() => {
@@ -149,9 +170,8 @@ function useCountdown(targetIso: string | undefined) {
   }, [])
 
   return useMemo(() => {
-    if (!targetIso) return { days: "00", hours: "00", mins: "00", secs: "00", ended: false }
-    const diff = new Date(targetIso).getTime() - nowMs
-    if (diff <= 0) return { days: "00", hours: "00", mins: "00", secs: "00", ended: true }
+    const targetMs = getNextFridayNoonIstMs(nowMs)
+    const diff = Math.max(0, targetMs - nowMs)
     const totalSec = Math.floor(diff / 1000)
     const days = Math.floor(totalSec / 86400)
     const hours = Math.floor((totalSec % 86400) / 3600)
@@ -159,7 +179,7 @@ function useCountdown(targetIso: string | undefined) {
     const secs = totalSec % 60
     const pad = (n: number) => String(n).padStart(2, "0")
     return { days: pad(days), hours: pad(hours), mins: pad(mins), secs: pad(secs), ended: false }
-  }, [targetIso, nowMs])
+  }, [nowMs])
 }
 
 export function SundayContestsClient() {
@@ -242,7 +262,7 @@ export function SundayContestsClient() {
     return contests.find((c) => c.id === selectedContestId) || featuredContest
   }, [contests, selectedContestId, featuredContest])
 
-  const countdown = useCountdown(featuredContest?.ends_at)
+  const countdown = useFridayNoonCountdown()
   const currentSlide = SPOTLIGHT_SLIDES[slideIdx]
 
   const openSubmitModal = (contest: SundayContest | null) => {
@@ -408,9 +428,6 @@ export function SundayContestsClient() {
                 className="px-3 py-1 rounded-full text-xs font-bold text-neutral-300 hover:text-white hover:bg-white/[0.08] transition-colors cursor-pointer inline-flex items-center gap-1.5"
               >
                 <span>Submissions</span>
-                <span className="px-1.5 py-0.2 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-mono">
-                  {entries.length}
-                </span>
               </button>
               <button
                 type="button"
