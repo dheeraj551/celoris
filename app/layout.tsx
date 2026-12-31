@@ -12,7 +12,7 @@ import { AnalyticsProvider } from "@/components/providers/AnalyticsProvider"
 import { SupportBotGate } from "@/components/SupportBotGate"
 import { XpGate } from "@/components/xp/XpGate"
 import { InstallPrompt } from "@/components/pwa/InstallPrompt"
-import { SnowfallOverlay } from "@/components/SnowfallOverlay"
+import { NewYear2027Overlay } from "@/components/NewYear2027Overlay"
 
 const outfit = Outfit({ subsets: ["latin"], display: "swap", variable: "--font-outfit" })
 const plusJakarta = Plus_Jakarta_Sans({ subsets: ["latin"], display: "swap", variable: "--font-plus-jakarta" })
@@ -237,7 +237,7 @@ export default function RootLayout({
           <AnalyticsProvider />
           <SupportBotGate />
           <InstallPrompt />
-          <SnowfallOverlay />
+          <NewYear2027Overlay />
         </ReCaptchaProvider>
       </body>
     </html>
