@@ -11,7 +11,7 @@ import {
   Share2, Copy, Link as LinkIcon,
   Eye, EyeOff, ShieldCheck, Award,
   Film, Youtube, Instagram, Twitter, MessageSquare, Trash2,
-  Clock, DollarSign, Globe, Video, Zap, Check
+  Clock, DollarSign, Globe, Video, Zap, Check, GraduationCap, Loader2, X
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { createClient } from '@/lib/supabase-client';
@@ -91,6 +91,10 @@ export function CandidateProfileEditor() {
   const [profileLoaded, setProfileLoaded] = useState(false);
   const [badges, setBadges] = useState<CandidateBadge[]>([]);
   const [activeTab, setActiveTab] = useState<'basic' | 'creator' | 'services'>('creator');
+  const [avatarUploading, setAvatarUploading] = useState(false);
+  const [avatarError, setAvatarError] = useState<string | null>(null);
+  const [uploadedAvatarUrl, setUploadedAvatarUrl] = useState<string | null>(null);
+  const [avatarFailed, setAvatarFailed] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const supabase = createClient();
 
@@ -286,8 +290,87 @@ export function CandidateProfileEditor() {
   };
 
   const handleAvatarUpload = () => {
+    if (avatarUploading) return;
     fileInputRef.current?.click();
   };
+
+  const handleAvatarFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    e.target.value = '';
+    if (!file) return;
+
+    if (!['image/jpeg', 'image/jpg', 'image/png', 'image/webp'].includes(file.type.toLowerCase())) {
+      setAvatarError('Please select a JPG, PNG, or WebP image.');
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      setAvatarError('Image must be 5 MB or smaller.');
+      return;
+    }
+
+    setAvatarError(null);
+    setAvatarUploading(true);
+    try {
+      const fd = new FormData();
+      fd.append('file', file);
+      const res = await fetch('/api/trainer/upload-avatar', {
+        method: 'POST',
+        body: fd,
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data?.avatarUrl) {
+        throw new Error(data?.error || 'Could not upload photo. Please try again.');
+      }
+      setAvatarFailed(false);
+      setUploadedAvatarUrl(data.avatarUrl);
+      await refreshProfile();
+    } catch (err: any) {
+      console.error('Creator avatar upload failed:', err);
+      setAvatarError(err?.message || 'Upload failed. Please try again.');
+    } finally {
+      setAvatarUploading(false);
+    }
+  };
+
+  const addEducationEntry = () => {
+    setFormData((prev) => ({
+      ...prev,
+      educationEntries: [
+        ...prev.educationEntries,
+        {
+          id: `edu_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          degree: '',
+          institution: '',
+          year: '',
+        },
+      ],
+    }));
+  };
+
+  const updateEducationEntry = (id: string, field: keyof EducationEntry, value: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      educationEntries: prev.educationEntries.map((entry) =>
+        entry.id === id ? { ...entry, [field]: value } : entry
+      ),
+    }));
+  };
+
+  const removeEducationEntry = (id: string) => {
+    setFormData((prev) => ({
+      ...prev,
+      educationEntries: prev.educationEntries.filter((entry) => entry.id !== id),
+    }));
+  };
+
+  const resolvedAvatarUrl = (() => {
+    const raw = (uploadedAvatarUrl || (profile as any)?.profile_pic_url || profile?.avatar_url || '').trim();
+    if (!raw) return null;
+    if (raw.startsWith('http://') || raw.startsWith('https://') || raw.startsWith('/') || raw.startsWith('data:image/')) {
+      return raw;
+    }
+    return null;
+  })();
 
   const handleCopyLink = () => {
     if (!profileUrl) return;
@@ -421,20 +504,40 @@ export function CandidateProfileEditor() {
 
             <div className="relative mt-4">
               <div className="w-32 h-32 rounded-3xl bg-[#131620] border-4 border-white/10 shadow-lg overflow-hidden flex items-center justify-center">
-                {profile?.avatar_url || profile?.profile_pic_url ? (
-                  <img src={profile.avatar_url || profile.profile_pic_url} alt="Profile" className="w-full h-full object-cover" />
+                {resolvedAvatarUrl && !avatarFailed ? (
+                  <img
+                    src={resolvedAvatarUrl}
+                    alt={formData.full_name || 'Profile'}
+                    onError={() => setAvatarFailed(true)}
+                    className="w-full h-full object-cover"
+                  />
                 ) : (
                   <User size={48} className="text-emerald-400" />
                 )}
               </div>
               <button
+                type="button"
                 onClick={handleAvatarUpload}
-                className="absolute -bottom-2 -right-2 bg-gradient-to-r from-emerald-500 to-cyan-500 p-2.5 rounded-2xl text-black shadow-lg hover:scale-110 transition-transform cursor-pointer"
+                disabled={avatarUploading}
+                title="Upload profile photo (JPG, PNG, WebP up to 5 MB)"
+                className="absolute -bottom-2 -right-2 bg-gradient-to-r from-emerald-500 to-cyan-500 p-2.5 rounded-2xl text-black shadow-lg hover:scale-110 transition-transform cursor-pointer disabled:opacity-60"
               >
-                <Camera size={16} />
+                {avatarUploading ? <Loader2 size={16} className="animate-spin" /> : <Camera size={16} />}
               </button>
-              <input type="file" ref={fileInputRef} className="hidden" accept="image/*" />
+              <input
+                type="file"
+                ref={fileInputRef}
+                onChange={handleAvatarFileChange}
+                className="hidden"
+                accept="image/jpeg,image/png,image/webp"
+              />
             </div>
+
+            {avatarError && (
+              <p className="mt-3 text-[11px] font-bold text-rose-300 bg-rose-500/15 border border-rose-500/30 rounded-xl px-3 py-1.5">
+                {avatarError}
+              </p>
+            )}
 
             <div className="mt-6 relative w-full">
               <h3 className="text-lg font-black text-white leading-tight">{formData.full_name || 'Your Name'}</h3>
@@ -974,6 +1077,83 @@ export function CandidateProfileEditor() {
                     />
                   </div>
                 </div>
+              </div>
+
+              {/* Education & Qualifications */}
+              <div className="bg-[#0d1017]/95 backdrop-blur-xl p-7 rounded-3xl border border-white/[0.08] shadow-2xl">
+                <div className="flex items-center justify-between gap-3 mb-5 flex-wrap">
+                  <div>
+                    <h3 className="text-xl font-black text-white flex items-center gap-2.5">
+                      <GraduationCap className="text-emerald-400" size={20} /> Education &amp; Qualifications
+                    </h3>
+                    <p className="text-xs text-slate-400 font-medium mt-1">
+                      Add your degrees, diplomas, or creative training — displayed on your public creator dossier.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={addEducationEntry}
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/35 text-emerald-300 text-xs font-extrabold transition-colors cursor-pointer"
+                  >
+                    <Plus size={14} /> Add Qualification
+                  </button>
+                </div>
+
+                {formData.educationEntries.length === 0 ? (
+                  <div className="text-center py-7 border border-dashed border-white/10 rounded-2xl space-y-2.5">
+                    <p className="text-xs text-slate-400">No education qualifications added yet.</p>
+                    <button
+                      type="button"
+                      onClick={addEducationEntry}
+                      className="px-4 py-2 rounded-xl bg-white/[0.06] hover:bg-emerald-500/20 border border-white/10 hover:border-emerald-400/40 text-emerald-300 font-bold text-xs transition-colors cursor-pointer"
+                    >
+                      + Add Your First Degree / Qualification
+                    </button>
+                  </div>
+                ) : (
+                  <div className="space-y-3.5">
+                    {formData.educationEntries.map((edu, idx) => (
+                      <div key={edu.id} className="p-4 rounded-2xl bg-[#131620] border border-white/10 space-y-3">
+                        <div className="flex items-center justify-between">
+                          <span className="text-[10px] font-mono font-bold uppercase tracking-widest text-emerald-400">
+                            Qualification #{idx + 1}
+                          </span>
+                          <button
+                            type="button"
+                            onClick={() => removeEducationEntry(edu.id)}
+                            className="p-1 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 transition-colors cursor-pointer"
+                            title="Remove qualification"
+                          >
+                            <X size={14} />
+                          </button>
+                        </div>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                          <input
+                            type="text"
+                            value={edu.degree}
+                            onChange={e => updateEducationEntry(edu.id, 'degree', e.target.value)}
+                            placeholder="e.g. B.Tech / BA / Diploma"
+                            className="w-full bg-[#0d1017] border border-white/10 focus:border-emerald-500 px-3.5 py-2.5 rounded-xl outline-none text-xs font-semibold text-white"
+                          />
+                          <input
+                            type="text"
+                            value={edu.institution}
+                            onChange={e => updateEducationEntry(edu.id, 'institution', e.target.value)}
+                            placeholder="University / Institute"
+                            className="w-full bg-[#0d1017] border border-white/10 focus:border-emerald-500 px-3.5 py-2.5 rounded-xl outline-none text-xs font-semibold text-white"
+                          />
+                          <input
+                            type="text"
+                            value={edu.year}
+                            onChange={e => updateEducationEntry(edu.id, 'year', e.target.value)}
+                            placeholder="Year (e.g. 2020 – 2024)"
+                            className="w-full bg-[#0d1017] border border-white/10 focus:border-emerald-500 px-3.5 py-2.5 rounded-xl outline-none text-xs font-semibold text-white"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
 
               {/* Verified Badges */}
