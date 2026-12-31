@@ -3,7 +3,7 @@ import { DashboardShell } from "@/components/home-new/DashboardShell"
 import { DashboardContent } from "@/components/home-new/DashboardContent"
 import { TickerStrip, type TickerItem } from "@/components/home-new/TickerStrip"
 import { createServerClient } from "@/lib/supabase-server"
-export const revalidate = 60
+export const revalidate = 300
 
 // Same id → route map as components/home-new/Courses.tsx, kept in sync manually.
 // Any course id not listed here falls back to /learn/course/<id>, which the

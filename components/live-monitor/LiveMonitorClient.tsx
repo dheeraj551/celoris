@@ -193,8 +193,9 @@ export function LiveMonitorClient() {
   }, [])
 
   const fetchFeed = useCallback(async () => {
+    if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return
     try {
-      const res = await fetch('/api/live-monitor', { cache: 'no-store' })
+      const res = await fetch('/api/live-monitor')
       if (!res.ok) return
       const json: LiveMonitorPayload = await res.json()
       setData(json)
@@ -205,7 +206,7 @@ export function LiveMonitorClient() {
 
   useEffect(() => {
     fetchFeed()
-    const interval = setInterval(fetchFeed, 45000)
+    const interval = setInterval(fetchFeed, 180000)
     return () => clearInterval(interval)
   }, [fetchFeed])
 

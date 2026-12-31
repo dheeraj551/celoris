@@ -171,22 +171,6 @@ const websiteSchema = {
   }
 }
 
-const speculationRules = {
-  prefetch: [
-    {
-      where: {
-        and: [
-          { href_matches: "/*" },
-          { not: { href_matches: "/api/*" } },
-          { not: { href_matches: "/admin/*" } },
-          { not: { href_matches: "/*logout*" } },
-        ],
-      },
-      eagerness: "moderate",
-    },
-  ],
-}
-
 export default function RootLayout({
   children,
 }: {
@@ -195,13 +179,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${outfit.variable} ${plusJakarta.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <body className={outfit.className}>
-        {/* Instant Navigation Prefetch via Modern Speculation Rules API */}
-        <script
-          type="speculationrules"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(speculationRules)
-          }}
-        />
         {/* Global Structured Data (JSON-LD) */}
         <script
           type="application/ld+json"
