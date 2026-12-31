@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { Sparkles, Volume2, VolumeX, X } from "lucide-react";
+import { Volume2, VolumeX, X } from "lucide-react";
 
 interface SparkleParticle {
   x: number;
@@ -542,8 +542,7 @@ export function NewYear2027Overlay() {
       {mounted && !bannerDismissed && (
         <div className="fixed top-[72px] left-1/2 -translate-x-1/2 z-[46] max-w-[94vw]">
           <div className="flex items-center gap-2 sm:gap-3 px-3.5 py-1.5 rounded-full bg-[#070a10]/88 backdrop-blur-xl border border-[#FACC15]/35 shadow-[0_10px_35px_rgba(0,0,0,0.65),0_0_24px_rgba(250,204,21,0.14)] text-white">
-            <span className="inline-flex items-center gap-1.5 text-[11px] sm:text-xs font-extrabold tracking-wide whitespace-nowrap">
-              <Sparkles className="w-3.5 h-3.5 text-[#FACC15] animate-pulse shrink-0" />
+            <span className="inline-flex items-center gap-2 text-[11px] sm:text-xs font-extrabold tracking-wide whitespace-nowrap">
               {is2027 ? (
                 <>
                   <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FDE68A] via-[#d9ff00] to-emerald-300">

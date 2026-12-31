@@ -300,6 +300,74 @@ export function DashboardContent({ courses, initialTestimonials = [] }: Dashboar
                 </div>
             </div>
 
+            {/* Happy New Year 2027 Featured Showcase Poster */}
+            <motion.section
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "-60px" }}
+                transition={{ duration: 0.7, ease: "easeOut" }}
+                className="max-w-5xl mx-auto my-10 sm:my-14 relative z-10"
+            >
+                <div className="relative rounded-[2rem] overflow-hidden border border-[#FACC15]/25 bg-gradient-to-br from-[#0b0f17]/95 via-[#070a10]/95 to-[#06120e]/95 backdrop-blur-2xl p-6 sm:p-10 shadow-[0_24px_70px_rgba(0,0,0,0.7),0_0_40px_rgba(250,204,21,0.08)]">
+                    {/* Subtle champagne & emerald ambient glows */}
+                    <div className="pointer-events-none absolute -top-24 -right-16 w-72 h-72 rounded-full bg-[#FACC15]/10 blur-[100px]" />
+                    <div className="pointer-events-none absolute -bottom-24 -left-16 w-72 h-72 rounded-full bg-emerald-500/12 blur-[100px]" />
+
+                    <div className="relative z-10 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+                        {/* Uncropped 9:16 Official 2027 Poster */}
+                        <div className="md:col-span-5 flex justify-center">
+                            <div className="relative w-full max-w-[290px] sm:max-w-[310px] rounded-2xl overflow-hidden border border-[#FACC15]/35 shadow-[0_20px_55px_rgba(0,0,0,0.85),0_0_28px_rgba(16,185,129,0.18)] group">
+                                <img
+                                    src="/images/happy-new-year-2027.jpg"
+                                    alt="Happy New Year 2027 — Create Bigger in 2027 with Celoris Designs LLP"
+                                    className="w-full h-auto block object-cover transition-transform duration-700 group-hover:scale-[1.025]"
+                                />
+                            </div>
+                        </div>
+
+                        {/* Editorial 2027 Welcome Copy & Actions */}
+                        <div className="md:col-span-7 flex flex-col items-start text-left space-y-5">
+                            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FACC15]/10 border border-[#FACC15]/30 text-[#FDE68A] text-[11px] font-mono font-bold uppercase tracking-[0.18em]">
+                                <span className="w-1.5 h-1.5 rounded-full bg-[#FACC15] animate-pulse" />
+                                Celoris Designs LLP · 2027 Edition
+                            </div>
+
+                            <h2 className="text-3xl sm:text-4xl lg:text-[42px] font-bold tracking-tight text-white leading-[1.12]">
+                                Happy New Year{' '}
+                                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FDE68A] via-[#d9ff00] to-emerald-400">
+                                    2027
+                                </span>
+                                <span className="block text-xl sm:text-2xl font-medium text-neutral-300 mt-2">
+                                    Create Bigger. Earn Smarter. Keep 100%.
+                                </span>
+                            </h2>
+
+                            <p className="text-sm sm:text-base text-neutral-300 leading-relaxed max-w-xl">
+                                Thank you to every creator, video editor, designer, teacher, and student who built with us in 2026. Step into 2027 with our 4K AI studio, 0% commission live classrooms, and 100+ verified remote roles.
+                            </p>
+
+                            <div className="flex flex-wrap items-center gap-3 pt-1">
+                                <Link
+                                    href="/video-studio"
+                                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-[#FACC15] via-[#d9ff00] to-emerald-400 hover:brightness-110 text-[#05070A] font-extrabold text-sm shadow-[0_0_25px_rgba(217,255,0,0.3)] transition-all hover:scale-[1.02] active:scale-[0.98]"
+                                >
+                                    <span>Start Creating in 2027</span>
+                                    <ArrowUpRight className="w-4 h-4 stroke-[2.5]" />
+                                </Link>
+
+                                <Link
+                                    href="/job-center"
+                                    className="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/15 hover:border-emerald-400/40 text-white font-semibold text-sm transition-all"
+                                >
+                                    <Briefcase className="w-4 h-4 text-emerald-400" />
+                                    <span>Explore Verified Roles</span>
+                                </Link>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </motion.section>
+
             {/* Simple, Transparent & Honest Guarantee Card (Ultra-Sleek Semi-Transparent Nano Glass) */}
             <motion.div
                 initial={{ opacity: 0, y: 24 }}
