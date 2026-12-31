@@ -136,11 +136,12 @@ export const JobPortal: React.FC<JobPortalProps> = ({
         if (!hay.includes(q)) return false;
       }
 
-      if (unlockedOnly && job.tier === 'certified') {
+      if (unlockedOnly) {
         const hasLevel = user.level >= job.minLevelRequired;
-        const hasBadges = job.requiredBadges.every((rb) =>
-          user.verifiedBadges.some((ub) => ub.badgeTitle.toLowerCase() === rb.toLowerCase())
-        );
+        const hasBadges =
+          job.requiredBadges.every((rb) =>
+            user.verifiedBadges.some((ub) => ub.badgeTitle.toLowerCase() === rb.toLowerCase())
+          ) && (job.requiredBadges.length > 0 || user.verifiedBadges.length > 0);
         if (!hasLevel || !hasBadges) return false;
       }
 
@@ -600,7 +601,10 @@ export const JobPortal: React.FC<JobPortalProps> = ({
               const missingBadges = job.requiredBadges.filter(
                 (b) => !user.verifiedBadges.some((ub) => ub.badgeTitle.toLowerCase() === b.toLowerCase())
               );
-              const isUnlocked = job.tier === 'public' || (userHasLevel && missingBadges.length === 0);
+              const isUnlocked =
+                userHasLevel &&
+                missingBadges.length === 0 &&
+                (job.requiredBadges.length > 0 || user.verifiedBadges.length > 0);
               const showSeparateWorkMode =
                 job.workMode &&
                 job.location &&
@@ -749,24 +753,18 @@ export const JobPortal: React.FC<JobPortalProps> = ({
 
                   {/* Card Footer: Verification Badge + Action CTA */}
                   <div className="relative z-10 pt-4 border-t border-white/[0.07] flex items-center justify-between gap-3">
-                    {job.tier === 'certified' ? (
-                      isUnlocked ? (
-                        <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold min-w-0">
-                          <ShieldCheck className="w-4 h-4 shrink-0" />
-                          <span className="truncate">Verified Unlocked</span>
-                        </div>
-                      ) : (
-                        <div className="flex items-center gap-1.5 text-xs text-amber-300/90 font-medium min-w-0">
-                          <Lock className="w-3.5 h-3.5 shrink-0" />
-                          <span className="truncate">
-                            Exam: {job.requiredBadges[0] || `Level ${job.minLevelRequired}`}
-                          </span>
-                        </div>
-                      )
+                    {isUnlocked ? (
+                      <div className="flex items-center gap-1.5 text-xs text-emerald-400 font-semibold min-w-0">
+                        <ShieldCheck className="w-4 h-4 shrink-0" />
+                        <span className="truncate">Verified Unlocked</span>
+                      </div>
                     ) : (
-                      <span className="text-[11px] text-neutral-400 font-medium">
-                        Open Public Role
-                      </span>
+                      <div className="flex items-center gap-1.5 text-xs text-amber-300/90 font-medium min-w-0">
+                        <Lock className="w-3.5 h-3.5 shrink-0" />
+                        <span className="truncate">
+                          Exam: {job.requiredBadges[0] || `Level ${job.minLevelRequired} Skill Check`}
+                        </span>
+                      </div>
                     )}
 
                     <div className="shrink-0 flex items-center gap-2">
@@ -787,7 +785,7 @@ export const JobPortal: React.FC<JobPortalProps> = ({
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Applied
                         </span>
-                      ) : job.tier === 'certified' && !isUnlocked ? (
+                      ) : !isUnlocked ? (
                         <button
                           type="button"
                           onClick={(e) => {

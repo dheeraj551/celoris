@@ -76,7 +76,7 @@ export default function App() {
 
   // Navigation
   const [activeView, setActiveView] = useState<'jobs' | 'progression' | 'exams' | 'profile'>('jobs');
-  const [selectedJobTier, setSelectedJobTier] = useState<JobTier>('public');
+  const [selectedJobTier, setSelectedJobTier] = useState<JobTier>('certified');
 
   // Core Data
   // Both tiers are now fetched live from Supabase (public.certified_jobs and

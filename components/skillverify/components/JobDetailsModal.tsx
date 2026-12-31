@@ -53,12 +53,16 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
   )?.interviewCode || user.verifiedBadges.find((ub) => ub.interviewCode)?.interviewCode;
   const interviewCode = user.appliedInterviewCodes?.[job.id] || matchingBadgeCode;
   
-  // Check certification unlock criteria
+  // Check certification unlock criteria — ALL roles require a verified exam badge
   const userHasRequiredLevel = user.level >= job.minLevelRequired;
   const missingBadges = job.requiredBadges.filter(
     (b) => !user.verifiedBadges.some((ub) => ub.badgeTitle.toLowerCase() === b.toLowerCase())
   );
-  const isUnlocked = job.tier === 'public' || (userHasRequiredLevel && missingBadges.length === 0);
+  const hasAnyVerifiedBadge = user.verifiedBadges.length > 0;
+  const isUnlocked =
+    userHasRequiredLevel &&
+    missingBadges.length === 0 &&
+    (job.requiredBadges.length > 0 || hasAnyVerifiedBadge);
 
   // AI Match Evaluator
   const handleAnalyzeMatch = async () => {

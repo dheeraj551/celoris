@@ -102,7 +102,10 @@ export const JobBriefBook: React.FC<JobBriefBookProps> = ({
   const missingBadges = job.requiredBadges.filter(
     (b) => !user.verifiedBadges.some((ub) => ub.badgeTitle.toLowerCase() === b.toLowerCase())
   );
-  const isUnlocked = job.tier === 'public' || (userHasLevel && missingBadges.length === 0);
+  const isUnlocked =
+    userHasLevel &&
+    missingBadges.length === 0 &&
+    (job.requiredBadges.length > 0 || user.verifiedBadges.length > 0);
   const { Icon: RoleIcon, tone: roleTone, tag: roleTag } = getRoleVisual(job);
   const nextJob = jobs[safeIdx + 1];
 
@@ -298,31 +301,24 @@ export const JobBriefBook: React.FC<JobBriefBookProps> = ({
 
                 {/* Verification / Fast-Track Box */}
                 <div className="rounded-2xl bg-white/80 border border-black/10 p-4 space-y-2">
-                  {job.tier === 'certified' ? (
-                    isUnlocked ? (
-                      <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-800">
-                        <ShieldCheck className="w-4 h-4 shrink-0" />
-                        <span>Badge Verified — Instant Interview Priority Unlocked</span>
-                      </div>
-                    ) : (
-                      <>
-                        <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800">
-                          <Lock className="w-3.5 h-3.5" />
-                          <span>10-Min Proctored Assessment Required</span>
-                        </div>
-                        <div className="text-sm font-black text-[#111318]">
-                          {job.requiredBadges[0] || `Level ${job.minLevelRequired} Badge`}
-                        </div>
-                        <p className="text-[11.5px] text-[#4B5058]">
-                          Pass at 75%+ to receive your unique <strong>CEL-INT-XXXX</strong> Interview Code instantly.
-                        </p>
-                      </>
-                    )
-                  ) : (
-                    <div className="flex items-center gap-2 text-xs font-bold text-emerald-800">
-                      <CheckCircle2 className="w-4 h-4" />
-                      <span>Open Public Role — Direct Application Enabled</span>
+                  {isUnlocked ? (
+                    <div className="flex items-center gap-2 text-xs font-extrabold text-emerald-800">
+                      <ShieldCheck className="w-4 h-4 shrink-0" />
+                      <span>Badge Verified — Instant Interview Priority Unlocked</span>
                     </div>
+                  ) : (
+                    <>
+                      <div className="flex items-center gap-1.5 text-[11px] font-mono font-bold uppercase tracking-wider text-amber-800">
+                        <Lock className="w-3.5 h-3.5" />
+                        <span>10-Min Proctored Assessment Required</span>
+                      </div>
+                      <div className="text-sm font-black text-[#111318]">
+                        {job.requiredBadges[0] || `Level ${job.minLevelRequired} Skill Verification`}
+                      </div>
+                      <p className="text-[11.5px] text-[#4B5058]">
+                        Pass at 75%+ to receive your unique <strong>CEL-INT-XXXX</strong> Interview Code instantly.
+                      </p>
+                    </>
                   )}
                 </div>
 
@@ -333,7 +329,7 @@ export const JobBriefBook: React.FC<JobBriefBookProps> = ({
                       <CheckCircle2 className="w-4 h-4" />
                       Application Submitted
                     </span>
-                  ) : job.tier === 'certified' && !isUnlocked ? (
+                  ) : !isUnlocked ? (
                     <button
                       type="button"
                       onClick={() => {

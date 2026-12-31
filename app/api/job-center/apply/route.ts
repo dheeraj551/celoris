@@ -120,11 +120,12 @@ export async function POST(request: Request) {
       })
     }
 
-    // 2. Enforce strict server-side Exam Badge verification for Certified Roles
-    if (jobTier === 'certified') {
-      const [{ data: certJob }, { data: userBadges }] = await Promise.all([
+    // 2. Enforce strict server-side Exam Badge verification for ALL Job Center roles (Certified & Public)
+    {
+      const jobTable = jobTier === 'certified' ? 'certified_jobs' : 'public_jobs'
+      const [{ data: targetJob }, { data: userBadges }] = await Promise.all([
         supabase
-          .from('certified_jobs')
+          .from(jobTable)
           .select('required_badges')
           .eq('id', jobId)
           .maybeSingle(),
@@ -134,16 +135,17 @@ export async function POST(request: Request) {
           .eq('user_id', user.id),
       ])
 
-      const requiredBadges: string[] = Array.isArray(certJob?.required_badges)
-        ? certJob.required_badges.filter(Boolean)
+      const earnedSet = new Set(
+        (userBadges || [])
+          .map((b: any) => String(b?.badge_title || '').trim().toLowerCase())
+          .filter(Boolean)
+      )
+
+      const requiredBadges: string[] = Array.isArray(targetJob?.required_badges)
+        ? targetJob.required_badges.filter(Boolean)
         : []
 
       if (requiredBadges.length > 0) {
-        const earnedSet = new Set(
-          (userBadges || [])
-            .map((b: any) => String(b?.badge_title || '').trim().toLowerCase())
-            .filter(Boolean)
-        )
         const missing = requiredBadges.filter((rb) => !earnedSet.has(rb.trim().toLowerCase()))
         if (missing.length > 0) {
           return NextResponse.json(
@@ -155,6 +157,14 @@ export async function POST(request: Request) {
             { status: 403 }
           )
         }
+      } else if (earnedSet.size === 0) {
+        return NextResponse.json(
+          {
+            error: 'Certification exam required: Please pass at least one skill verification exam before applying to any role on Celoris.',
+            examRequired: true,
+          },
+          { status: 403 }
+        )
       }
     }
 
