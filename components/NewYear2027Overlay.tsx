@@ -2,7 +2,7 @@
 
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { usePathname } from "next/navigation";
-import { Sparkles, X } from "lucide-react";
+import { Sparkles, Volume2, VolumeX, X } from "lucide-react";
 
 interface SparkleParticle {
   x: number;
@@ -81,11 +81,14 @@ export function NewYear2027Overlay() {
   const pathname = usePathname();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const launchSaluteRef = useRef<((count?: number) => void) | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const burstStopTimerRef = useRef<number | null>(null);
   const midnightFiredRef = useRef(false);
 
   const [mounted, setMounted] = useState(false);
   const [bannerDismissed, setBannerDismissed] = useState(false);
   const [fxEnabled, setFxEnabled] = useState(true);
+  const [sfxPlaying, setSfxPlaying] = useState(false);
   const [msLeft, setMsLeft] = useState<number>(() =>
     Math.max(0, NEW_YEAR_2027_MS - Date.now())
   );
@@ -103,6 +106,94 @@ export function NewYear2027Overlay() {
     } catch {}
   }, []);
 
+  // Reusable HTML5 Audio helper for the 2027 fireworks SFX
+  const getAudio = useCallback(() => {
+    if (typeof window === "undefined") return null;
+    if (!audioRef.current) {
+      const audio = new Audio("/sfx/fireworks-2027.mp3");
+      audio.preload = "auto";
+      audio.volume = 0.5;
+      audio.addEventListener("ended", () => {
+        if (!audio.loop) setSfxPlaying(false);
+      });
+      audioRef.current = audio;
+    }
+    return audioRef.current;
+  }, []);
+
+  const playFireworkBurstSfx = useCallback(
+    (durationMs = 6500) => {
+      const audio = getAudio();
+      if (!audio) return;
+      if (burstStopTimerRef.current) {
+        window.clearTimeout(burstStopTimerRef.current);
+        burstStopTimerRef.current = null;
+      }
+      // If continuous ambient loop is already playing, let it keep playing smoothly
+      if (!audio.paused && audio.loop) return;
+      audio.loop = false;
+      audio.volume = 0.55;
+      try {
+        audio.currentTime = 0;
+      } catch {}
+      audio
+        .play()
+        .then(() => {
+          setSfxPlaying(true);
+          burstStopTimerRef.current = window.setTimeout(() => {
+            if (audioRef.current && !audioRef.current.loop) {
+              audioRef.current.pause();
+              setSfxPlaying(false);
+            }
+          }, durationMs);
+        })
+        .catch(() => {
+          // Autoplay blocked prior to user gesture — silently ignore
+        });
+    },
+    [getAudio]
+  );
+
+  const toggleAmbientSfx = useCallback(() => {
+    const audio = getAudio();
+    if (!audio) return;
+    if (burstStopTimerRef.current) {
+      window.clearTimeout(burstStopTimerRef.current);
+      burstStopTimerRef.current = null;
+    }
+    if (sfxPlaying && !audio.paused) {
+      audio.pause();
+      audio.loop = false;
+      setSfxPlaying(false);
+    } else {
+      audio.loop = true;
+      audio.volume = 0.42;
+      audio
+        .play()
+        .then(() => setSfxPlaying(true))
+        .catch(() => setSfxPlaying(false));
+    }
+  }, [getAudio, sfxPlaying]);
+
+  // Clean up audio if user navigates to an excluded workspace (e.g. /video-studio or /exam)
+  useEffect(() => {
+    if (isExcluded && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.loop = false;
+      setSfxPlaying(false);
+    }
+  }, [isExcluded]);
+
+  useEffect(() => {
+    return () => {
+      if (burstStopTimerRef.current) window.clearTimeout(burstStopTimerRef.current);
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
   // Live 1-second ticker for the 2027 IST countdown & automatic midnight grand finale
   useEffect(() => {
     if (isExcluded) return;
@@ -112,12 +203,13 @@ export function NewYear2027Overlay() {
       if (remaining === 0 && !midnightFiredRef.current) {
         midnightFiredRef.current = true;
         launchSaluteRef.current?.(6);
+        playFireworkBurstSfx(14000);
       }
     };
     update();
     const timer = window.setInterval(update, 1000);
     return () => window.clearInterval(timer);
-  }, [isExcluded]);
+  }, [isExcluded, playFireworkBurstSfx]);
 
   // Canvas animation loop: drifting champagne/emerald sparkles + aerial fireworks
   useEffect(() => {
@@ -376,7 +468,8 @@ export function NewYear2027Overlay() {
   const handleLaunchFirework = useCallback(() => {
     if (!fxEnabled) setFxEnabled(true);
     launchSaluteRef.current?.(3);
-  }, [fxEnabled]);
+    playFireworkBurstSfx(6500);
+  }, [fxEnabled, playFireworkBurstSfx]);
 
   const handleDismissBanner = useCallback(() => {
     setBannerDismissed(true);
@@ -476,9 +569,27 @@ export function NewYear2027Overlay() {
               type="button"
               onClick={handleLaunchFirework}
               className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-[#FACC15] to-[#d9ff00] hover:brightness-110 text-black text-[10.5px] font-black transition-transform active:scale-95 cursor-pointer whitespace-nowrap"
-              title="Launch 2027 Fireworks"
+              title="Launch 2027 Fireworks with Sound"
             >
               🎆 Celebrate
+            </button>
+
+            <button
+              type="button"
+              onClick={toggleAmbientSfx}
+              aria-label={sfxPlaying ? "Mute fireworks sound" : "Play fireworks sound"}
+              title={sfxPlaying ? "Mute fireworks SFX" : "Play fireworks SFX"}
+              className={`p-1 rounded-full transition-colors cursor-pointer ${
+                sfxPlaying
+                  ? "bg-emerald-500/20 text-emerald-300 border border-emerald-400/40"
+                  : "text-neutral-300 hover:text-white hover:bg-white/10"
+              }`}
+            >
+              {sfxPlaying ? (
+                <Volume2 className="w-3.5 h-3.5" />
+              ) : (
+                <VolumeX className="w-3.5 h-3.5" />
+              )}
             </button>
 
             <button
