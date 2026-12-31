@@ -727,7 +727,14 @@ export async function GET(req: NextRequest) {
         }
       }
 
-      // Upsert Student Inquiries into public.leads (deduplicate by polished name + course + city)
+      // Upsert Student Inquiries into public.leads (deduplicate by normalized name + normalized course + city)
+      const normalizeCourseKey = (c: string) =>
+        polishCopy(c)
+          .toLowerCase()
+          .replace(/\b(training|course|classes|class)\b/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+
       const { data: existingLeads } = await admin
         .from('leads')
         .select('name, course, location')
@@ -735,12 +742,14 @@ export async function GET(req: NextRequest) {
       const existingLeadKeys = new Set(
         (existingLeads || []).map(
           (l: any) =>
-            `${cleanPersonName(l.name).toLowerCase()}|${polishCopy(l.course).toLowerCase()}|${normalizeCity(l.location).toLowerCase()}`
+            `${cleanPersonName(l.name).toLowerCase()}|${normalizeCourseKey(l.course)}|${normalizeCity(l.location).toLowerCase()}`
         )
       )
 
       for (const s of inquiriesToSync) {
-        const key = `${s.name.toLowerCase()}|${s.course.toLowerCase()}|${s.location.toLowerCase()}`
+        // Never insert malformed sheet IDs (e.g., "STU-048") as student names
+        if (!s.name || /^stu-\d+$/i.test(s.name.trim())) continue
+        const key = `${s.name.toLowerCase()}|${normalizeCourseKey(s.course)}|${s.location.toLowerCase()}`
         if (existingLeadKeys.has(key)) continue
         const { error } = await admin.from('leads').insert({
           status: 'open',
