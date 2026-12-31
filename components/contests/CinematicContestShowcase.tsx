@@ -56,8 +56,8 @@ const JURY_CRITERIA_SLIDES = [
     tab: "Hook & Story",
     heading: "THE FIRST 3 SECONDS",
     copy: "Does your opening frame stop the scroll immediately? Judges reward tight narrative arcs, bold creative twists, and unforgettable emotional payoff inside 15–60 seconds.",
-    videoUrl: "/api/social/media/promptbox_clip23.mp4",
-    posterUrl: "/api/social/media/promptbox_clip23_thumb.jpg",
+    videoUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23.mp4",
+    posterUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23_thumb.jpg",
     stat: "40% Weight",
   },
   {
@@ -65,7 +65,7 @@ const JURY_CRITERIA_SLIDES = [
     tab: "Pacing & Sound",
     heading: "RHYTHM THAT HOLDS RETENTION",
     copy: "Crisp cuts on the beat, authentic ambient SFX, intentional pauses, and clean audio mixing elevate a good edit into a studio-grade reel.",
-    videoUrl: "/api/social/media/promptbox_clip21.mp4",
+    videoUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip21.mp4",
     posterUrl: "/videoediting.png",
     stat: "35% Weight",
   },
@@ -74,19 +74,19 @@ const JURY_CRITERIA_SLIDES = [
     tab: "Visual Craft",
     heading: "CINEMA GRADE & CONSISTENCY",
     copy: "Cohesive color palette, intentional camera movement, crisp typography, and zero sloppy AI artifacts — whether cut in Celoris 4K Studio, Premiere, or AI pipelines.",
-    videoUrl: "/api/social/media/promptbox_clip20.mp4",
-    posterUrl: "/api/social/media/promptbox_img16.jpg",
+    videoUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip20.mp4",
+    posterUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img16.jpg",
     stat: "25% Weight",
   },
 ]
 
 const MARQUEE_REELS = [
-  { title: "A Day in Japan", tag: "POV Film", image: "/api/social/media/promptbox_clip23_thumb.jpg" },
-  { title: "Crimson Drapery", tag: "85mm Studio", image: "/api/social/media/promptbox_img18.jpg" },
-  { title: "Skyline Editorial", tag: "Street Look", image: "/api/social/media/promptbox_img16.jpg" },
-  { title: "Leave a Blank", tag: "Print Poster", image: "/api/social/media/promptbox_img15.png" },
-  { title: "Midnight Muse", tag: "Dark Cinema", image: "/api/social/media/promptbox_img14.jpg" },
-  { title: "Quiet Afternoon", tag: "Story Card", image: "/api/social/media/promptbox_img17.jpg" },
+  { title: "A Day in Japan", tag: "POV Film", image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23_thumb.jpg" },
+  { title: "Crimson Drapery", tag: "85mm Studio", image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img18.jpg" },
+  { title: "Skyline Editorial", tag: "Street Look", image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img16.jpg" },
+  { title: "Leave a Blank", tag: "Print Poster", image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img15.png" },
+  { title: "Midnight Muse", tag: "Dark Cinema", image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img14.jpg" },
+  { title: "Quiet Afternoon", tag: "Story Card", image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img17.jpg" },
 ]
 
 const AWARD_CATEGORIES = [
@@ -103,7 +103,7 @@ const AWARD_CATEGORIES = [
     id: "ai-cinema",
     title: "AI Auteur",
     reward: "AI FILM",
-    image: "/api/social/media/promptbox_clip23_thumb.jpg",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23_thumb.jpg",
     accent: "from-amber-500/80 to-stone-900/90",
     criteria:
       "Awarded for consistent character identity, believable lens physics, and atmospheric storytelling using modern AI video workflows.",
@@ -112,7 +112,7 @@ const AWARD_CATEGORIES = [
     id: "commercial",
     title: "Ad Director",
     reward: "BRAND SPOT",
-    image: "/api/social/media/promptbox_img18.jpg",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img18.jpg",
     accent: "from-rose-600/80 to-neutral-950/90",
     criteria:
       "Awarded for hyper-polished product commercials, luxury lighting, and scroll-stopping hooks ready for real Indian D2C brands.",
@@ -121,7 +121,7 @@ const AWARD_CATEGORIES = [
     id: "storyteller",
     title: "Storyteller",
     reward: "NARRATIVE",
-    image: "/api/social/media/promptbox_img17.jpg",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img17.jpg",
     accent: "from-cyan-600/80 to-slate-950/90",
     criteria:
       "Awarded for original micro-stories, humor, or emotional arcs that make viewers replay and share immediately.",
@@ -130,7 +130,7 @@ const AWARD_CATEGORIES = [
     id: "wildcard",
     title: "Wild Card",
     reward: "BOLD EXPERIMENT",
-    image: "/api/social/media/promptbox_img16.jpg",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img16.jpg",
     accent: "from-[#d9ff00]/70 to-emerald-950/95",
     criteria:
       "Awarded for rule-breaking mixed media, 2D/3D hybrids, or unexpected visual concepts nobody else dared to try.",
@@ -143,7 +143,7 @@ const HOW_TO_ENTER_STEPS = [
     title: "Reserve Your Weekly Creator Seat",
     desc: "Lock in your spot for this Sunday's theme using 500 in-app Celoris Credits. Your entry enters the 5,000-Credit weekly pool automatically.",
     badge: "Instant Confirmation",
-    image: "/api/social/media/promptbox_img15.png",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img15.png",
   },
   {
     num: "02",
@@ -157,14 +157,14 @@ const HOW_TO_ENTER_STEPS = [
     title: "Upload Direct MP4 or Share Your Link",
     desc: "Submit directly on this page before Sunday cut-off. Your reel immediately joins the public Submissions showcase for community upvotes.",
     badge: "Live Showcase",
-    image: "/api/social/media/promptbox_clip23_thumb.jpg",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23_thumb.jpg",
   },
   {
     num: "04",
     title: "Win Up to 3,000 Credits + Get Spotted",
     desc: "Top 3 creators win 3,000 / 1,250 / 750 Studio Credits every Sunday night — plus featured placement in front of hiring brands on Celoris Job Center.",
     badge: "Top 3 Win Every Week",
-    image: "/api/social/media/promptbox_img18.jpg",
+    image: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img18.jpg",
   },
 ]
 
@@ -223,8 +223,8 @@ export const CinematicContestShowcase: React.FC<CinematicContestProps> = ({
       <section className="relative min-h-[640px] sm:min-h-[700px] flex flex-col justify-between overflow-hidden border-b border-white/[0.08]">
         {/* Looping Full-Bleed Background Video */}
         <video
-          src="/api/social/media/promptbox_clip23.mp4"
-          poster="/api/social/media/promptbox_clip23_thumb.jpg"
+          src="https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23.mp4"
+          poster="https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23_thumb.jpg"
           autoPlay
           muted
           loop

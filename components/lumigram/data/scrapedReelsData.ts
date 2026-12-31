@@ -1,6 +1,6 @@
 import { Post } from "../types";
 
-// 98 Trending Viral Reels hosted on Cloudflare R2 (/api/social/media/)
+// 98 Trending Viral Reels hosted on Cloudflare R2 (https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/)
 // With automated realistic contextual comments & engagement
 export const SCRAPED_VIRAL_REELS: Post[] = [
   {
@@ -10,7 +10,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_filmy.humour_",
       "username": "filmy.humour_",
       "name": "Filmy.humour",
-      "avatar": "/api/social/media/avatar_filmy.humour_.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_filmy.humour_.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 890403,
@@ -19,9 +19,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DAlPtEYISfI.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DAlPtEYISfI.mp4"
     ],
-    "thumbnail": "/api/social/media/DAlPtEYISfI_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DAlPtEYISfI_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Chota chatri comedy scene \n\n#comedy #bollywood #legendary #viral #trending",
@@ -127,7 +127,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_peakcinehub",
       "username": "peakcinehub",
       "name": "PEAKCINEHUB",
-      "avatar": "/api/social/media/avatar_peakcinehub.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_peakcinehub.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 4060994,
@@ -136,9 +136,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DZtUFJrhhUg.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DZtUFJrhhUg.mp4"
     ],
-    "thumbnail": "/api/social/media/DZtUFJrhhUg_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DZtUFJrhhUg_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🎬 Bumm Bumm Bole (2010)\n\n​A heartwarming story of sibling love and sacrifice that proves even the smallest acts of care can overcome the biggest struggles. If you love emotional family dramas and innocent childhood stories, Bumm Bumm Bole is a must-watch.\n\n​When young Pinu accidentally loses his sister Rimzim's only pair of shoes, the two siblings decide to share a single pair of sneakers to save their impoverished family from extra burden. What follows is an innocent race against time every single day, where a pair of shoes carries the weight of sibling devotion and unconditional love.\n\n​IMDb: 5.6/10\nCast: Darsheel Safary, Ziyah Vastani, Atul Kulkarni, Rituparna Sengupta\nDirector: Priyadarshan\nOTT Platform: Amazon Prime Video / YouTube\n​.\n.\nDisclaimer: We do not own the audio and video assets used in the reel above. We do not claim any ownership of the content. No copyright infringement intended. All rights reserved with the rightful owner. DM/Email for credit or removal 🎥\n\n#reelsinstagram #explorepage✨ #bummbummbole #movies #fyp",
@@ -264,7 +264,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_filmiwifex",
       "username": "filmiwifex",
       "name": "FilmiWifeX",
-      "avatar": "/api/social/media/avatar_filmiwifex.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_filmiwifex.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 2423283,
@@ -273,9 +273,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DT-ET_4Enix.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DT-ET_4Enix.mp4"
     ],
-    "thumbnail": "/api/social/media/DT-ET_4Enix_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DT-ET_4Enix_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🎬 Movie: Action Replayy (2010)\n\nBunty, disillusioned by his parents’ constant fights, develops a fear of marriage. When his girlfriend Tanya pressures him to commit, he visits her eccentric grandfather Professor Anthony Gonsalves, who has built a time-machine. Bunty impulsively travels back to 1975 — the time before his parents, Kishen and Mala, were married — and attempts to bring the two together in love.\n\nAlong the way, he contends with past misunderstandings, rival suitors (including Kundan), and social obstacles of the era. Eventually, Bunty helps his parents fall in love, returns to the present, and finds the family relationships transformed for the better.\n\n🎥 Director: Vipul Amrutlal Shah\n\n🎭 Cast:\nAkshay Kumar as Kishen Kumar Chopra \nAishwarya Rai Bachchan as Mala Malhotra Chopra \nAditya Roy Kapur as Bunty Chopra \nNeha Dhupia as Mona / Maa Jogeshwari \nRannvijay Singh as Kundanlal “Kundan” Kapoor \nOm Puri as Rai Bahadur Dhyanchand Chopra \nKirron Kher as Bholi Devi Malhotra \nRajpal Yadav as Bhiku \nRandhir Kapoor as Professor Anthony Gonsalves \nSudeepa Singh as Tanya Gonsalves \n\n📺 Streaming Platforms: Netflix \n Amazon Prime Video (rent / buy) \n\n#viral #movie #trending #actor #actress #bestmovies #explorepage✨ #cinema #clip #film #bollywood #movies",
@@ -382,7 +382,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_wag_guy",
       "username": "wag_guy",
       "name": "Harsh",
-      "avatar": "/api/social/media/avatar_wag_guy.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_wag_guy.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 765801,
@@ -391,9 +391,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DUmvJIxD-gO.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DUmvJIxD-gO.mp4"
     ],
-    "thumbnail": "/api/social/media/DUmvJIxD-gO_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DUmvJIxD-gO_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Mummmmmyyyyyyyyy 😭😭😭😭😭😭😭😭\n.\n.\n.\n.\n#animation #hindimemes #connectwithcommunity #wagguy #humor",
@@ -499,7 +499,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_archive.emotion",
       "username": "archive.emotion",
       "name": "Archive Emotion🎬",
-      "avatar": "/api/social/media/avatar_archive.emotion.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_archive.emotion.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 858122,
@@ -508,9 +508,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DbYqAmBvyRn.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DbYqAmBvyRn.mp4"
     ],
-    "thumbnail": "/api/social/media/DbYqAmBvyRn_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DbYqAmBvyRn_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🎬The Great Weddings of Munnes\nThe Great Weddings of Munnes is a Hindi comedy-drama web series directed by Sunil Subramani. Starring Abhishek Banerjee, Barkha Singh, and Aakash Dabhade, the series humorously explores the challenges of arranged marriage through the life of an ordinary man searching for his perfect match.\n\nCast\n• Abhishek Banerjee\n• Barkha Singh\n• Aakash Dabhade\n\nDirector\n• Sunil Subramani\n\nPlot\n\nMunnes, a kind-hearted but unlucky bachelor from a small town, dreams of getting married. However, every potential match falls apart due to unexpected misunderstandings, family pressures, and social expectations. As he continues his search for the ideal life partner, Munnes finds himself in a series of hilarious and heartfelt situations that redefine his understanding of love, relationships, and happiness.\n\nKeywords\n\nComedy, romance, arranged marriage, family, relationships, bachelor life, small-town India, humor, emotions, self-discovery, love, heartwarming.",
@@ -614,7 +614,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_sitaarestudios",
       "username": "sitaarestudios",
       "name": "Sitaare Studios",
-      "avatar": "/api/social/media/avatar_sitaarestudios.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_sitaarestudios.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 73955,
@@ -623,9 +623,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DgPJ4f9t0bU.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DgPJ4f9t0bU.mp4"
     ],
-    "thumbnail": "/api/social/media/DgPJ4f9t0bU_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DgPJ4f9t0bU_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Main Kon Hun 😂 Bhoot Bangla Funny\n\nLekin kya sirf ek purani haveli ko bechne ke liye ek aadmi bhooton se panga le sakta hai? Kya ek bangla, ek bhoot aur ek jhootha tantrik, in teeno ko ek hi raat me aapas me takra dega?\n\nEnd me aaya wo bhoot wala twist jiska kisi ne socha bhi nahi tha! Aur us twist ke baad Akshay Kumar ka wo ek dialogue sun kar pura theatre taali baja baja ke pagal ho gaya tha!\n\nWatch till end!\n\n#BhootBangla #BhootBanglaExplained #AkshayKumar #BhootBanglaFullMovie #BollywoodMovie HorrorComedy SitaareStudioz",
@@ -731,7 +731,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_pristinemagindia",
       "username": "pristinemagindia",
       "name": "pristine",
-      "avatar": "/api/social/media/avatar_pristinemagindia.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_pristinemagindia.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1494104,
@@ -740,9 +740,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DBZIicSMABY.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DBZIicSMABY.mp4"
     ],
-    "thumbnail": "/api/social/media/DBZIicSMABY_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DBZIicSMABY_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Jada Tez Chalne ki Jarurt Nahi Hai 🤣😂..\n\nFollow For More - @best.comedy.scence \n\n#viral #comedy #trending",
@@ -826,7 +826,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_thetwistedthoughts",
       "username": "thetwistedthoughts",
       "name": "The Twisted Thoughts",
-      "avatar": "/api/social/media/avatar_thetwistedthoughts.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_thetwistedthoughts.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1173453,
@@ -835,9 +835,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DRoYbdQiH75.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DRoYbdQiH75.mp4"
     ],
-    "thumbnail": "/api/social/media/DRoYbdQiH75_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DRoYbdQiH75_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "My Friend on his wedding 🤣🤣\n\n🎬 : Mad Square \n\nMad Square — A 2025 Telugu action-comedy directed by Kalyan Shankar — picks up a few years after the events of its prequel. The film follows friends Manoj, Ashok and Damodar, who get pulled into a chaotic mess after their buddy Laddu’s wedding goes off the rails. When the bride elopes, the trio — hoping to cheer Laddu up — drag him to Goa, but the trip spirals into hilarious trouble, involving a stolen locket, quirky gangsters, and absurd misadventures. ￼\n\nWhile the film thrives on slapstick humour, colorful camaraderie, and energetic performances — especially from Vishnu Oi as Laddu and the trio’s chemistry — many critics felt the comedy grew repetitive, and the second half wandered into a less engaging, loosely-plotted spree. ￼\n\nIMDb rating: 5.7/10 ￼\nOTT availability: Netflix\n\n[ Movie, Comedy, Action, Friendship, Bollywood ]\n\n#explore #viral #trending #fyp #bollywood",
@@ -963,7 +963,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_movie8yte",
       "username": "movie8yte",
       "name": "moviebyte 📸",
-      "avatar": "/api/social/media/avatar_movie8yte.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_movie8yte.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 3302741,
@@ -972,9 +972,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dax_16-vdVt.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dax_16-vdVt.mp4"
     ],
-    "thumbnail": "/api/social/media/Dax_16-vdVt_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dax_16-vdVt_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Tag your bro 😂\n.\n🎬 Movie: Rahu Ketu (2026)\n.\nRahu Ketu is a Hindi fantasy-comedy film that follows two goofy and lovable characters, Rahu and Ketu, who mysteriously come to life from a magical notebook created by writer Churu Lal. When the notebook falls into the hands of the clever Meenu Taxi, the duo embarks on a chaotic adventure to get it back. Along the way, they uncover secrets about their own existence, become entangled with a dangerous drug mafia, and face a series of hilarious and unpredictable challenges. Packed with comedy, fantasy, and action, the film explores destiny, friendship, and self-discovery as Rahu and Ketu try to take control of their own fate. \n.\nDay [17/30]\n.\n📽️ Director:\nVipul Vig \n.\n🎭 Cast:\nVarun Sharma\nPulkit Samrat\nShalini Pandey\nPiyush Mishra\nChunky Panday\nAmit Sial\nManu Rishi Chaddha\nSumit Gulati \n.\n📺 Streaming Platforms:\nAmazon Prime Video\n.\n[Movie, Indiancinema, cinema, webseries, ott]\n.\n#emotionalreels #reelsinstagram #explorepage✨ #moviescene #lovescene",
@@ -1060,7 +1060,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_9.6_ajay_g",
       "username": "9.6_ajay_g",
       "name": "5UBSCENE🪐",
-      "avatar": "/api/social/media/avatar_9.6_ajay_g.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_9.6_ajay_g.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 257226,
@@ -1069,9 +1069,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DbsSZJmTTAN.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DbsSZJmTTAN.mp4"
     ],
-    "thumbnail": "/api/social/media/DbsSZJmTTAN_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DbsSZJmTTAN_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Me core💢😭\n.\n.\n.\n\n🎬Movie: welcome back\n\nPlot\n\nWelcome Back is a 2015 Hindi action-comedy film directed by Anees Bazmee and serves as the sequel to the 2007 hit Welcome.\n\nThe story follows reformed underworld dons Uday Shetty (Nana Patekar) and Majnu Pandey (Anil Kapoor), who have left their criminal lives behind to become honest, wealthy hotel businessmen in Dubai. Chaos erupts when they are forced to find a respectable husband for their newly discovered sister while navigating their own complicated love lives.\n\nMain cast @thejohnabraham @shrutzhaasan\n\nDirector: Anees Bazmee\n\nProducer: Firoz Nadiadwala\n\nWriters: Anees Bazmee, Rajeev Kaul, and Rajan\n\nAgarwal\n\nMusic Directors: Meet Bros Anjjan, Anu Malik, and Abhishek Ray\n\n#acting #relatable #welcomeback",
@@ -1175,7 +1175,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_true_movie.vibes",
       "username": "true_movie.vibes",
       "name": "The Movie Finder 👇",
-      "avatar": "/api/social/media/avatar_true_movie.vibes.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_true_movie.vibes.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 18028,
@@ -1184,9 +1184,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DX95QGKOrCE.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DX95QGKOrCE.mp4"
     ],
-    "thumbnail": "/api/social/media/DX95QGKOrCE_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DX95QGKOrCE_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🎬Day 65/100: Hindi Medium (2017)\n\nIMDb Rating : 7.9/10\n\nShort Story ↓\n\nThe story revolves around Raj Batra (Irrfan Khan) and his wife Mita (Saba Qamar), a prosperous couple living in Delhi. Desperate to provide their young daughter, Pia, with the best education and acceptance into the city's elite society, they become obsessed with getting her admitted to a prestigious English-medium school. \n\nWhen their background creates obstacles, they go to extreme lengths—including pretending to be impoverished and moving to a modest neighborhood—to secure a spot under the EWS (Economically Weaker Section) quota. The film is a heartwarming and humorous take on the Indian education system, class divide, and the sacrifices parents make for their children.\n\nThe Cast ↓\n\nIrrfan Khan as Raj Batra \nSaba Qamar as Mita Malhotra Batra \nDeepak Dobriyal as Shyam Prakash \nDishita Sehgal as Pia Batra \nAmrita Singh as Principal Lodha Singhania \nTillotama Shome as Saumya \nSanjay Suri and Neha Dhupia in special appearances \n\nDirector: Saket Chaudhary \n\n16🚩🚩\n\n📺Where to watch: Amezon prime video \n.\n.\n.\n.\n.\n.\n#hindimedium #irrfankhan #bollywoodmovie #comedydrama #explorepage",
@@ -1292,7 +1292,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_movie_masalaaaa",
       "username": "movie_masalaaaa",
       "name": "Indiann Movies",
-      "avatar": "/api/social/media/avatar_movie_masalaaaa.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_movie_masalaaaa.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 122454,
@@ -1301,9 +1301,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DUA2QuuEpHn.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DUA2QuuEpHn.mp4"
     ],
-    "thumbnail": "/api/social/media/DUA2QuuEpHn_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DUA2QuuEpHn_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🤣🤣#masti #movies #newmovies #bollywood",
@@ -1408,7 +1408,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_ak_facts_world",
       "username": "ak_facts_world",
       "name": "Amazing facts",
-      "avatar": "/api/social/media/avatar_ak_facts_world.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_ak_facts_world.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 65110,
@@ -1417,9 +1417,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DacsctZv34b.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DacsctZv34b.mp4"
     ],
-    "thumbnail": "/api/social/media/DacsctZv34b_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DacsctZv34b_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Movie Scenes That Were 100% Real! \n#bollywood",
@@ -1541,7 +1541,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_comfortscinema",
       "username": "comfortscinema",
       "name": "Comforts Cinema 🎥",
-      "avatar": "/api/social/media/avatar_comfortscinema.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_comfortscinema.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 200534,
@@ -1550,9 +1550,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DgwT8o-z8zw.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DgwT8o-z8zw.mp4"
     ],
-    "thumbnail": "/api/social/media/DgwT8o-z8zw_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DgwT8o-z8zw_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Isse bhi bura hoyega 😭😭",
@@ -1636,7 +1636,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_thevintage.vagabond",
       "username": "thevintage.vagabond",
       "name": "The Vintage Vagabond",
-      "avatar": "/api/social/media/avatar_thevintage.vagabond.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_thevintage.vagabond.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1473240,
@@ -1645,9 +1645,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Db-uULPTwlz.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db-uULPTwlz.mp4"
     ],
-    "thumbnail": "/api/social/media/Db-uULPTwlz_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db-uULPTwlz_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🎬Chup Chup Ke is a cult-classic 2006 Indian Hindi-language comedy-drama film directed by Priyadarshan. The story follows Jeetu (played by Shahid Kapoor), a debt-ridden young man who fakes his own death so his family can claim insurance money, only to be rescued by fishermen and forced to pretend to be deaf and mute to hide his identity. \nPlot summary:- The plot complicates when Mangal arranges for Jeetu to marry Shruti, believing he is a well-mannered mute match for her. However, Jeetu's past catches up with him when his family and original fiancé discover he is alive and trace him to the mansion. After a series of dramatic confrontations regarding his double life, love conquers all as Jeetu’s debts are cleared, his past relationships find closure, and he is ultimately united with Shruti.\nIn the mansion, Jeetu falls into endless comedic mishaps alongside Bandya, who bears the brunt of the hard labor. Jeetu catches the attention of Shruti (Kareena Kapoor), Prabhaldas's niece, who actually is mute. Shruti and her protective cousin Mangal (Suniel Shetty) eventually discover Jeetu is faking his disability when they catch him speaking on the phone. Instead of exposing him, Shruti keeps his secret and the two gradually fall in love.\nJeetu is rescued by fishermen Gundya (Paresh Rawal) and Bandya (Rajpal Yadav). Finding a note in his pocket detailing his massive debts, they assume he is a wealthy man who can pay them back. To avoid revealing his true identity and ruining his family's insurance payout, Jeetu pretends to be deaf and mute. Gundya takes Jeetu and Bandya to a wealthy Gujarati household owned by Prabhaldas (Om Puri) to work off a debt.\nWhere to watch:-\nAmazon Prime Video (Available with a regular subscription)Netflix (Available with a regular subscription)\n.\n.\n.\n#comedy #explore #reels #fyp #rajpalyadav \n.\n.\n.\nCopyright Disclaimer:\n(Copyright Disclaimer Under Section 107 Of The Copyright Act 1976: This Content Is Used Fair Use Purposes Such As Criticism, Comment And Entertainment.\nAll Rights Belong To Their Respective Owners )",
@@ -1733,7 +1733,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_arredekho",
       "username": "arredekho",
       "name": "Arre Dekho | Movies • Series • Songs",
-      "avatar": "/api/social/media/avatar_arredekho.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_arredekho.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1189694,
@@ -1742,9 +1742,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DbIrOEHzLj6.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DbIrOEHzLj6.mp4"
     ],
-    "thumbnail": "/api/social/media/DbIrOEHzLj6_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DbIrOEHzLj6_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Sometimes the funniest Bollywood comedies start with the simplest idea...\n\n...and end in complete chaos. 😂🔥\n\nDhoondte Reh Jaaoge is exactly that.\n\nStarring Paresh Rawal, Kunal Khemu, Sonu Sood, Soha Ali Khan, and Johny Lever, the film follows two struggling dreamers who come up with the craziest plan imaginable—make the world's worst movie to claim the insurance money. (\"en.wikipedia.org\" (https://en.wikipedia.org/wiki/Dhoondte_Reh_Jaaoge?utm_source=chatgpt.com))\n\nBut as expected...\n\nNothing goes according to plan. 😭\n\n🎬 A fake film that refuses to fail\n😂 Endless misunderstandings\n🎭 Hilarious performances by the entire cast\n💥 One ridiculous situation after another\n\nThe movie doesn't try to be realistic.\n\nIt embraces the madness, making every twist even more unexpected than the last.\n\nFor fans of 2000s Bollywood comedies, Dhoondte Reh Jaaoge is one of those underrated films that's packed with laugh-out-loud moments and memorable characters.\n\nBecause sometimes...\n\nthe harder you try to fail... the bigger the success becomes. 😂🎬\n\n#bollywood #bollywoodmemes #hindimovie #moviememes #moviescenes",
@@ -1830,7 +1830,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_m.e.m.e.s4u_",
       "username": "m.e.m.e.s4u_",
       "name": "Relatable Memes",
-      "avatar": "/api/social/media/avatar_m.e.m.e.s4u_.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_m.e.m.e.s4u_.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 185232,
@@ -1839,9 +1839,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DN2h-xN5JJK.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DN2h-xN5JJK.mp4"
     ],
-    "thumbnail": "/api/social/media/DN2h-xN5JJK_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DN2h-xN5JJK_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Tag That Friend😂\n-\n-\n-\n-\n-\n-\nNo Copyright infringement intended. The clips & audio credit goes to their respective owners, just using them for entertainment.\n-\n-\n-\n@abueditzz_ Follow For More\n-\n-\n-\n-\n-\n-\n-\n#comedy #funny #comedyreelsindia #instagram #trending #virals #viral #edits #comedyvideo #meme #memes #memesdaily #memes😂 #memer #comedymemes #comedyshow  #bollywood #instareels #reelsdaily #reelstrend #reels #reelitfeelit #foryou #fyp #akshaykumarmemes #bhulbhulaiya",
@@ -1928,7 +1928,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_srkian2002",
       "username": "srkian2002",
       "name": "THE EMPEROR 👑",
-      "avatar": "/api/social/media/avatar_srkian2002.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_srkian2002.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 843890,
@@ -1937,9 +1937,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DPDpjQZjIA-.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DPDpjQZjIA-.mp4"
     ],
-    "thumbnail": "/api/social/media/DPDpjQZjIA-_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DPDpjQZjIA-_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Free Ka Jo Mile Utha Lo 😂\n.\n.\n.\n#ShahRukhKhan #aryankhan \n#thebadsofbollywoodonnetflix #thebadsofbollywood #shahrukhkhanedits #bollywood #bollywoodmovies #shahrukhkhanfans #trending #reelsinstagram #reelkarofeelkaro #explorepage #baadshah #meme #memes",
@@ -2046,7 +2046,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_notyourprxm",
       "username": "notyourprxm",
       "name": "Prxm",
-      "avatar": "/api/social/media/avatar_notyourprxm.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_notyourprxm.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 145201,
@@ -2055,9 +2055,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcSuzIrz3p4.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcSuzIrz3p4.mp4"
     ],
-    "thumbnail": "/api/social/media/DcSuzIrz3p4_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcSuzIrz3p4_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Kesa diya😂\n\n😂 Welcome To The Jungle is bringing a full dose of madness, comedy, chaos and entertainment! With Akshay Kumar leading the madness, this one looks like the kind of comedy ride that will keep you laughing from start to finish. 🤣🔥\n\nGet ready for crazy situations, hilarious characters, unexpected twists and non-stop comedy as the jungle gets crazier than ever! 🌴😂\n\n🎬 Welcome To The Jungle\n⭐ Starring: Akshay Kumar & Ensemble Cast\n📺 Streaming on JioHotstar\n\nCopyright Disclaimer:\nThis video is created for entertainment, promotional and transformative purposes. All rights to the original footage, music, characters and other copyrighted material belong to their respective owners. No copyright infringement is intended. Credits belong to the original copyright holders.\n\n📌 Credit: JioHotstar\n\n#WelcomeToTheJungle #AkshayKumar #JioHotstar #BollywoodComedy #Comedy",
@@ -2143,7 +2143,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_movie_loopz",
       "username": "movie_loopz",
       "name": "𝗠𝗼𝘃𝗶𝗲 𝗟𝗼𝗼𝗽𝗭",
-      "avatar": "/api/social/media/avatar_movie_loopz.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_movie_loopz.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 130148,
@@ -2152,9 +2152,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DYfX7KxhqXQ.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DYfX7KxhqXQ.mp4"
     ],
-    "thumbnail": "/api/social/media/DYfX7KxhqXQ_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DYfX7KxhqXQ_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "🎬Movie Name :- Hera Pheri (2000)\n\nGenre: Comedy / Drama CBFC: U\n\nDuration: 2h 36m\n\nRating: IMDb - 8.2/10\n\nOverview: A legendary Bollywood comedy directed by Priyadarshan, famous for its hilarious dialogues, unforgettable characters, and nonstop entertainment. The film became a cult classic and is still one of India's most loved comedy movies.\n\nStory: Two tenants, Raju and Shyam, along with their quirky landlord Baburao, are struggling financially. Their lives suddenly change after they receive a mysterious ransom phone call, leading to chaos, misunderstandings, and hilarious situations filled with comedy and madness.\n\nCast:\n\nAkshay Kumar\n\nSuniel Shetty\n\nParesh Rawal\n\nTabu\n\nOm Puri\n\nGulshan Grover\n\nHashtags:\n\n#moviescenes #comedyclips #viralreels #movieclips #herapheri",
@@ -2240,7 +2240,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_uncut.delhi",
       "username": "uncut.delhi",
       "name": "Delhi | New Delhi",
-      "avatar": "/api/social/media/avatar_uncut.delhi.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_uncut.delhi.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 32962,
@@ -2249,9 +2249,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DdvzmDUsVK-.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdvzmDUsVK-.mp4"
     ],
-    "thumbnail": "/api/social/media/DdvzmDUsVK-_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdvzmDUsVK-_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi waalo, notice kiya? Hawa mein halki-halki thandak feel hone lagi hai 😍🧣❄️\n\nDelhi, Delhi NCR, Delhi Winter, Delhi Weather, Delhi Cold, Delhi Vibes, Delhi Winters, Delhi Updates, Delhi News, Delhi Life, Delhi Diaries, Delhi Wale, Delhiites, Delhi Temperature, Winter in Delhi, Delhi Winter Vibes, Delhi Weather Update, Cold Weather Delhi, Delhi Ki Sardi, Dilli Ki Sardi, Dilli Wale, Dilli Vibes, Dilli Weather, Dilli Winters, Delhi Trending, Delhi Viral, Viral Delhi, Delhi Reels, Delhi Instagram, Delhi Lifestyle, Delhi City, New Delhi, Delhi India, NCR Weather, Winter Season, Winter Vibes, Cold Vibes, Sweater Weather, Hoodie Season,",
@@ -2335,7 +2335,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_rove_lover",
       "username": "rove_lover",
       "name": "Aaren🦋",
-      "avatar": "/api/social/media/avatar_rove_lover.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_rove_lover.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 58936,
@@ -2344,9 +2344,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfZU6ngB0pN.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfZU6ngB0pN.mp4"
     ],
-    "thumbnail": "/api/social/media/DfZU6ngB0pN_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfZU6ngB0pN_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi❤️ \n\n#delhi #delhidiaries #trending #explore #reels",
@@ -2432,7 +2432,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_sukoonhaidelhi",
       "username": "sukoonhaidelhi",
       "name": "Delhi",
-      "avatar": "/api/social/media/avatar_sukoonhaidelhi.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_sukoonhaidelhi.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 1800,
@@ -2441,9 +2441,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DYh8saJBrdc.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DYh8saJBrdc.mp4"
     ],
-    "thumbnail": "/api/social/media/DYh8saJBrdc_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DYh8saJBrdc_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi❤️\n\n[Delhi, Delhi NCR, Delhites, Delhiwale, Dilwalo Ki Delhi, Delhi Nights, Delhi Night Life, Delhi After Dark, Explore Delhi, Delhi Explorer, Delhi Diaries, Delhi Vibes, Delhi Streets, Delhi City Lights, Beautiful Delhi, New Delhi, India Gate Nights, Hauz Khas Nights, CP Delhi, Connaught Place, Delhi Love, Delhi Couples, Delhi Romance, Delhi Lifestyle, Viral Delhi, Trending Delhi, Delhi Reels, NCR Life, Urban Delhi, Incredible Delhi]\n\n#delhi #nightlife #delhinightlife #reel #love",
@@ -2549,7 +2549,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_anokhi_delhi",
       "username": "anokhi_delhi",
       "name": "DELHI",
-      "avatar": "/api/social/media/avatar_anokhi_delhi.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_anokhi_delhi.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 125937,
@@ -2558,9 +2558,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DdsuhilsYJK.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdsuhilsYJK.mp4"
     ],
-    "thumbnail": "/api/social/media/DdsuhilsYJK_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdsuhilsYJK_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi Metro🙏🏻\n\n[Delhi, Delhi NCR, Delhi Lovers, Dilli Wale, Delhi Viral, Delhi Reels, Delhi Funny Reels, Delhi Life, NCR, India Viral, Indian Reels, Viral Reels, Trending Reels, Funny Moments, Relatable Reels, Explore Page, Explore Reels, Desi Moments, Indian Public, Anokhi Delhi]\n\n#delhi #explorepage #delhimetro #trendingnow #reels",
@@ -2666,7 +2666,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user___.charviiiii.__",
       "username": "__.charviiiii.__",
       "name": "Charvi Sharma",
-      "avatar": "/api/social/media/avatar___.charviiiii.__.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar___.charviiiii.__.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 5400,
@@ -2675,9 +2675,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DecINaosyqw.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DecINaosyqw.mp4"
     ],
-    "thumbnail": "/api/social/media/DecINaosyqw_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DecINaosyqw_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi university \n.\n.\n.\n.\n.\n#fyp #trending #viral #feed #fypage",
@@ -2803,7 +2803,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_aapkabhai_foody",
       "username": "aapkabhai_foody",
       "name": "Rajan",
-      "avatar": "/api/social/media/avatar_aapkabhai_foody.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_aapkabhai_foody.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 179195,
@@ -2812,9 +2812,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DdyxXVetfSh.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdyxXVetfSh.mp4"
     ],
-    "thumbnail": "/api/social/media/DdyxXVetfSh_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdyxXVetfSh_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "एक प्लेट मंचूरियन 500 रुपए का 😱 साइकिल को बना दी चलती फिरती दुकान 🫡\n.\n.\n.\n📍Bihar \n.\n.\n.\nFollow @aapkabhai_foody\n. \n.\n.\n#manchurian #chainese #chillipotato #momos streetfood reels kadhipakoda sevbhaji help hardworking poor trending challenge purisabji indianstreetfood reelsfeed reelsvideo foody aapkabhaifoody eatingshow eating eatingasmr streetfoodindia foodie morningbreakfast lunch dinner gharjesakhana humanity delhi clothes art",
@@ -2899,7 +2899,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_thamjaa_kishmishh",
       "username": "thamjaa_kishmishh",
       "name": "kishmishh🧚🏻‍♀️",
-      "avatar": "/api/social/media/avatar_thamjaa_kishmishh.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_thamjaa_kishmishh.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 5801,
@@ -2908,9 +2908,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfhLPGGzCqp.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfhLPGGzCqp.mp4"
     ],
-    "thumbnail": "/api/social/media/DfhLPGGzCqp_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfhLPGGzCqp_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi ke rakshak😂🫡\n\n#explorepage #instagram #trending #fyp #fun",
@@ -3016,7 +3016,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_indiamarketzone",
       "username": "indiamarketzone",
       "name": "PARSURAM",
-      "avatar": "/api/social/media/avatar_indiamarketzone.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_indiamarketzone.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 5841,
@@ -3025,9 +3025,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcIGWbFMz9V.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcIGWbFMz9V.mp4"
     ],
-    "thumbnail": "/api/social/media/DcIGWbFMz9V_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcIGWbFMz9V_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi market 😱 #love #reels #trending #viral #indiamarketzone",
@@ -3153,7 +3153,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_dilliaalaa",
       "username": "dilliaalaa",
       "name": "Jaspreet Singh (दिल्ली आला)",
-      "avatar": "/api/social/media/avatar_dilliaalaa.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_dilliaalaa.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 689554,
@@ -3162,9 +3162,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dd4R_rziapE.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd4R_rziapE.mp4"
     ],
-    "thumbnail": "/api/social/media/Dd4R_rziapE_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd4R_rziapE_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Warrior wala suit pehna karo lohe wala! ⚔️\n.\n.\n.\n.\n.\n[ Women, Girls, Protest, Safety, Delhi, News, Explore ]\n#womensafety #protest #delhi #explore #trending",
@@ -3270,7 +3270,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_faraaahh94",
       "username": "faraaahh94",
       "name": "farha",
-      "avatar": "/api/social/media/avatar_faraaahh94.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_faraaahh94.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 180193,
@@ -3279,9 +3279,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcOwhbnhkz7.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcOwhbnhkz7.mp4"
     ],
-    "thumbnail": "/api/social/media/DcOwhbnhkz7_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcOwhbnhkz7_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi metro 🚉 mai ladke ne kiya kar diya😱😱#trending #viralreels",
@@ -3404,7 +3404,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_ll.priyanshu_all_500ng5",
       "username": "ll.priyanshu_all_500ng5",
       "name": "🔱 Priyanshu (गड़रिया) 🔱",
-      "avatar": "/api/social/media/avatar_ll.priyanshu_all_500ng5.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_ll.priyanshu_all_500ng5.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 190264,
@@ -3413,9 +3413,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfY50v4RhvX.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfY50v4RhvX.mp4"
     ],
-    "thumbnail": "/api/social/media/DfY50v4RhvX_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfY50v4RhvX_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "दिल्ली आनंद विहार जंक्शन 🏢🥰......\n\n.\n\n.\n\n.\n\n.\n\n.\n# viral#trending#Delhi city#Travellers#explorepage",
@@ -3540,7 +3540,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_realafindia",
       "username": "realafindia",
       "name": "Santosh | RealAFIndia",
-      "avatar": "/api/social/media/avatar_realafindia.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_realafindia.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 55318,
@@ -3549,9 +3549,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dd8Z7zxMnIi.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd8Z7zxMnIi.mp4"
     ],
-    "thumbnail": "/api/social/media/Dd8Z7zxMnIi_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd8Z7zxMnIi_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Delhi road ka test bjp minister hathoda marke kr rahe h🤡\n\n#delhiroad #bjp #hathoda #roadscam #trending",
@@ -3677,7 +3677,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_whyology03",
       "username": "whyology03",
       "name": "Bharat Kirad",
-      "avatar": "/api/social/media/avatar_whyology03.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_whyology03.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 3625,
@@ -3686,9 +3686,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeD6ICVyaqC.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeD6ICVyaqC.mp4"
     ],
-    "thumbnail": "/api/social/media/DeD6ICVyaqC_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeD6ICVyaqC_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Women Safety Delhi #whyology #facts #LSR #trending #reality",
@@ -3794,7 +3794,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_asthasingh_162",
       "username": "asthasingh_162",
       "name": "Astha",
-      "avatar": "/api/social/media/avatar_asthasingh_162.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_asthasingh_162.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 14666,
@@ -3803,9 +3803,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfWVcA_t2tX.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWVcA_t2tX.mp4"
     ],
-    "thumbnail": "/api/social/media/DfWVcA_t2tX_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWVcA_t2tX_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Don’t ask me 👀\n\n[ Delhi , ncr , single , explore, trending , viral , talks , ranting , couple , relationship]",
@@ -3889,7 +3889,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_swaniyaa",
       "username": "swaniyaa",
       "name": "Swaniya Lamba",
-      "avatar": "/api/social/media/avatar_swaniyaa.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_swaniyaa.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 53272,
@@ -3898,9 +3898,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfmhV4XNJqw.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfmhV4XNJqw.mp4"
     ],
-    "thumbnail": "/api/social/media/DfmhV4XNJqw_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfmhV4XNJqw_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "AQI KA FULL FORM PUCHO ISSE\n\nNeeshu azad\nVoice of neeshu\nNishu azad\nAqi\nDelhi\nDiwali\nComedy\n\n#viral #reels #instagram #trending #love",
@@ -4026,7 +4026,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_lovegillkalakaar",
       "username": "lovegillkalakaar",
       "name": "Lovepreet Kaur",
-      "avatar": "/api/social/media/avatar_lovegillkalakaar.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_lovegillkalakaar.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1480315,
@@ -4035,9 +4035,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/De84p4NzmeO.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De84p4NzmeO.mp4"
     ],
-    "thumbnail": "/api/social/media/De84p4NzmeO_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De84p4NzmeO_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "How is it always so easy to blame everything on a woman in the house? She treated every single person like family. She never spoke ill of anyone, remained pure-hearted, and gave nothing but love. To see her targeted like this is absolutely devastating.\nWhat hurts the most is realizing that even in today’s world, it is still so effortless to attack a woman’s character and throw such toxic words at her. But the most shocking and painful part? Seeing another woman do this to a woman.\nYou don’t deserve this cruelty. Stay strong, love. We see your pure heart, even if they choose to stay blind to it. 🥺❤️\n\nOutfit by @avbyavneetkaur\nJewellery by @orionjewels__\n\n#lovegill #lovegillkalakar #lovekelovelies #lovegillbiggboss20",
@@ -4162,7 +4162,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_ifwdeepakhq",
       "username": "ifwdeepakhq",
       "name": "Deepak Kumar",
-      "avatar": "/api/social/media/avatar_ifwdeepakhq.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_ifwdeepakhq.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 192453,
@@ -4171,9 +4171,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dfcqdy7JMza.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfcqdy7JMza.mp4"
     ],
-    "thumbnail": "/api/social/media/Dfcqdy7JMza_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfcqdy7JMza_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Happy wali Diwali 🪔 \n\n#patakha #diwali",
@@ -4296,7 +4296,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_arishfakhan138",
       "username": "arishfakhan138",
       "name": "Sayyed Arishfa Khan",
-      "avatar": "/api/social/media/avatar_arishfakhan138.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_arishfakhan138.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1301528,
@@ -4305,9 +4305,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfXx3TeSGKQ.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfXx3TeSGKQ.mp4"
     ],
-    "thumbnail": "/api/social/media/DfXx3TeSGKQ_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfXx3TeSGKQ_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Everyone broke the cassettes, but when it was Arishfa’s turn, she showed her big heart and humanity. ❤️ Without hesitation, she decided to give her cassette to Amrapali, following the values her mother taught her. Her mother has raised her with such beautiful values. It takes a truly big heart to do something like this! 🥹❤️\n\n#ArishfaKhan #BiggBoss20 #BB20 #sad",
@@ -4392,7 +4392,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_aimohitbhai",
       "username": "aimohitbhai",
       "name": "AIMohitBhai",
-      "avatar": "/api/social/media/avatar_aimohitbhai.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_aimohitbhai.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 312480,
@@ -4401,9 +4401,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfcIY7qy1z9.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfcIY7qy1z9.mp4"
     ],
-    "thumbnail": "/api/social/media/DfcIY7qy1z9_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfcIY7qy1z9_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "India gate drone show abhi tak ka india ka sabse best drone show dekha diwali pr ek sath itne sare drone se sky main bhagwan bana diye. Happy choti diwali \n.\n.\n.\n#happydiwali #aivideo #hanumanji #ramayana #indiagatedroneshow",
@@ -4529,7 +4529,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_sameeksha.sarkar",
       "username": "sameeksha.sarkar",
       "name": "Sameekssha S Sarkar",
-      "avatar": "/api/social/media/avatar_sameeksha.sarkar.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_sameeksha.sarkar.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 849778,
@@ -4538,9 +4538,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DerpNfjtwVc.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DerpNfjtwVc.mp4"
     ],
-    "thumbnail": "/api/social/media/DerpNfjtwVc_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DerpNfjtwVc_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "THIS IS YOUR SONG?! \nSuch a fun moment ⭐️ Thank you for so much love on Udi Udi, go stream now, link in bio ❤️\n\n#singer #Udiudi\n#viralmusic #sarkar arkar #explorepage \n\nI-POPSTAR, IPOPSTAR, I-POPSTAR Season 2, Netflix India, Indian Reality Shows, Indian Reality TV, Music Reality Show, Singing Reality Show, Music Competition, Indian Music, Indian Artists, Emerging Artists, Original Music, New Music, Regional Music India, Indian Pop Music, Indian Idol, Sa Re Ga Ma Pa, OTT India, Netflix Shows, Indian Entertainment, Music Talent, Regional Artists, Bhojpuri Music, Rajasthani Music, Neha Kakkar, KING, Aditya Rikhari, Sarkar, Sameeksha Sarkar, Udi Udi, Indi artist, Viral songs, billori, udi udi, sawari si surat",
@@ -4666,7 +4666,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_rafayeasmin16",
       "username": "rafayeasmin16",
       "name": "Rafa Yeasmin",
-      "avatar": "/api/social/media/avatar_rafayeasmin16.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_rafayeasmin16.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 5607127,
@@ -4675,9 +4675,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DauJBKAwz4P.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DauJBKAwz4P.mp4"
     ],
-    "thumbnail": "/api/social/media/DauJBKAwz4P_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DauJBKAwz4P_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "My version of “Senorita” at SaReGaMaPa 🎵❤️\n\n#SaReGaMaPaLilChamps #Saregamapa #ZeeTV #LilChampRafaYeasmin #RafaYeasmin",
@@ -4783,7 +4783,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_bhoomi.dagar18",
       "username": "bhoomi.dagar18",
       "name": "Bhoomi 🌸",
-      "avatar": "/api/social/media/avatar_bhoomi.dagar18.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_bhoomi.dagar18.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 2729516,
@@ -4792,9 +4792,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeTR9CGuK09.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeTR9CGuK09.mp4"
     ],
-    "thumbnail": "/api/social/media/DeTR9CGuK09_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeTR9CGuK09_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#sidhu #justiceforsidhumoosewala",
@@ -4877,7 +4877,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_orry",
       "username": "orry",
       "name": "Orhan Awatramani",
-      "avatar": "/api/social/media/avatar_orry.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_orry.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 512229,
@@ -4886,9 +4886,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DdyG21axOlo.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdyG21axOlo.mp4"
     ],
-    "thumbnail": "/api/social/media/DdyG21axOlo_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdyG21axOlo_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "@aliaabhatt is over eating again 🙄",
@@ -4992,7 +4992,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_the9teen__",
       "username": "the9teen__",
       "name": "The Nineteen",
-      "avatar": "/api/social/media/avatar_the9teen__.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_the9teen__.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1171114,
@@ -5001,9 +5001,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcgUAEWi7h3.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcgUAEWi7h3.mp4"
     ],
-    "thumbnail": "/api/social/media/DcgUAEWi7h3_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcgUAEWi7h3_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Underrated song 🫶🏻",
@@ -5087,7 +5087,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_omidrajabi.official",
       "username": "omidrajabi.official",
       "name": "امید رجبی  |  omid rajabi",
-      "avatar": "/api/social/media/avatar_omidrajabi.official.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_omidrajabi.official.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 975026,
@@ -5096,9 +5096,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeOUnpPskbv.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeOUnpPskbv.mp4"
     ],
-    "thumbnail": "/api/social/media/DeOUnpPskbv_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeOUnpPskbv_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "⁨\tبا دیدن این عروسک ، هرچی تو ذهنت میاد بنویس 🥹\n\n‪@omidrajabi.official‬⁩",
@@ -5202,7 +5202,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_prime_video767",
       "username": "prime_video767",
       "name": "Prime video",
-      "avatar": "/api/social/media/avatar_prime_video767.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_prime_video767.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 315583,
@@ -5211,9 +5211,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dfl4OfWRv8I.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfl4OfWRv8I.mp4"
     ],
-    "thumbnail": "/api/social/media/Dfl4OfWRv8I_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfl4OfWRv8I_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#riteishdeshmukh Ne Kiya Jise #propose Usane Abtak Nahi Diya Jawab #funny #tkss #kapilsharmacomedy",
@@ -5319,7 +5319,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user____shradhaaaa___",
       "username": "___shradhaaaa___",
       "name": "Shraddha",
-      "avatar": "/api/social/media/avatar____shradhaaaa___.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar____shradhaaaa___.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 257790,
@@ -5328,9 +5328,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dfl1kPQzmw0.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfl1kPQzmw0.mp4"
     ],
-    "thumbnail": "/api/social/media/Dfl1kPQzmw0_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfl1kPQzmw0_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Dad’s reaction stole the show😭❤️🤌🏻\n@official_mitta_ror \n@sorabbedi @niharikatiwari001 \n🧠: @umeshnegi3 \n\n#trending #explore #sheesha #diwali #fyp",
@@ -5456,7 +5456,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_tejasswiprakash",
       "username": "tejasswiprakash",
       "name": "Tejasswi Prakash",
-      "avatar": "/api/social/media/avatar_tejasswiprakash.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_tejasswiprakash.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 205833,
@@ -5465,9 +5465,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfPes0aMBtZ.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfPes0aMBtZ.mp4"
     ],
-    "thumbnail": "/api/social/media/DfPes0aMBtZ_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfPes0aMBtZ_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Now there is no way my engagement is going down 🫣",
@@ -5571,7 +5571,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_arishfakhan138",
       "username": "arishfakhan138",
       "name": "Sayyed Arishfa Khan",
-      "avatar": "/api/social/media/avatar_arishfakhan138.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_arishfakhan138.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 1201498,
@@ -5580,9 +5580,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfbzHM5hmjn.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfbzHM5hmjn.mp4"
     ],
-    "thumbnail": "/api/social/media/DfbzHM5hmjn_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfbzHM5hmjn_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Arishfa masti-masti mein aisi next-level punchlines maar deti hai! 😂🔥 Jodha bai, seriously, our girl is a natural entertainer! ❤️🤣\n\n#ArishfaKhan #BiggBoss20 #BB20 #fun",
@@ -5667,7 +5667,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_palakmuchhal3",
       "username": "palakmuchhal3",
       "name": "Palak Muchhal",
-      "avatar": "/api/social/media/avatar_palakmuchhal3.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_palakmuchhal3.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 815139,
@@ -5676,9 +5676,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dd_Mwz3RLfA.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd_Mwz3RLfA.mp4"
     ],
-    "thumbnail": "/api/social/media/Dd_Mwz3RLfA_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd_Mwz3RLfA_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Hum kya karein ❤️\n#ZeeCineAwards",
@@ -5800,7 +5800,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_konerchayanika",
       "username": "konerchayanika",
       "name": "Chayanika Koner",
-      "avatar": "/api/social/media/avatar_konerchayanika.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_konerchayanika.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 559509,
@@ -5809,9 +5809,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeM8sg0tS6D.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeM8sg0tS6D.mp4"
     ],
-    "thumbnail": "/api/social/media/DeM8sg0tS6D_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeM8sg0tS6D_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "ওয়াও ❤️ ❤️👌👍🌿\n\n #Amazing #video #viral #everyone #follower #friends",
@@ -5918,7 +5918,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_fallontonight",
       "username": "fallontonight",
       "name": "The Tonight Show",
-      "avatar": "/api/social/media/avatar_fallontonight.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_fallontonight.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 652985,
@@ -5927,9 +5927,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcwiWP2vcZW.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcwiWP2vcZW.mp4"
     ],
-    "thumbnail": "/api/social/media/DcwiWP2vcZW_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcwiWP2vcZW_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "@bts.bighitofficial’s @mnijungkook tries New York pizza for the first time 🍕 #JungKookOnFallon #FallonFlashback",
@@ -6012,7 +6012,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_rizzmaster.updatesss",
       "username": "rizzmaster.updatesss",
       "name": "Rizz Master",
-      "avatar": "/api/social/media/avatar_rizzmaster.updatesss.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_rizzmaster.updatesss.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 19655,
@@ -6021,9 +6021,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfPMjDYpRas.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfPMjDYpRas.mp4"
     ],
-    "thumbnail": "/api/social/media/DfPMjDYpRas_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfPMjDYpRas_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "The game of rizz never gets boring! 😎🔥\n\n📺 New episode drops daily!\n💥 Watch Rizz Master only on @tadkaonjiohotstar \n\n@elvish_yadav @isha__malviya @rajatsoodpomedy \n\nRizz Master, Takda, dating show, flirting skills, rizz game, reality show, entertaining moments, viral clips, elvish yadav, isha malviya, rajat sood\n\n#elvisharmy #elvishyadav #ishamalviya #memes #reality",
@@ -6109,7 +6109,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_kanakmmathur",
       "username": "kanakmmathur",
       "name": "Kanak Mathur",
-      "avatar": "/api/social/media/avatar_kanakmmathur.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_kanakmmathur.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 158385,
@@ -6118,9 +6118,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dd05y_Bx2st.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd05y_Bx2st.mp4"
     ],
-    "thumbnail": "/api/social/media/Dd05y_Bx2st_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd05y_Bx2st_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "♥️Awesome Dress @tinybabyindia 😎Always Showstopr walk for @nomaan4422 sir 🤴🏻#kanakmathur #kidsmodel #nomankhan #riifam #viral ♥️",
@@ -6226,7 +6226,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_ttrendbaaz",
       "username": "ttrendbaaz",
       "name": "ttrendbaaz",
-      "avatar": "/api/social/media/avatar_ttrendbaaz.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_ttrendbaaz.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 49288,
@@ -6235,9 +6235,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfD1Kq6yxr4.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfD1Kq6yxr4.mp4"
     ],
-    "thumbnail": "/api/social/media/DfD1Kq6yxr4_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfD1Kq6yxr4_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Itne Me Toh Car Aajaaye!\"-Sunanda Sharma Wears A ₹3.5 Lakh Jacket To A Podcast! 😳🔥\n\n@theshubhankarmishra\n\nThe Official Instagram page of The 50 Reality Show Premieres on Feb 1st only on #JioHotstar and #colorstv",
@@ -6360,7 +6360,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_aditijainn",
       "username": "aditijainn",
       "name": "★Aditi★",
-      "avatar": "/api/social/media/avatar_aditijainn.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_aditijainn.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 6966,
@@ -6369,9 +6369,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dfg7tfCx0BT.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfg7tfCx0BT.mp4"
     ],
-    "thumbnail": "/api/social/media/Dfg7tfCx0BT_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dfg7tfCx0BT_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "I genuinely didn’t want to put this out here, but when people think it’s okay to gang up on my younger sister simply because she’s younger, stay silent and expect us to tolerate it, I think it’s important to show what actually happened.\n\nI was simply coming downstairs around 10:45 PM to go out, wish a friend happy birthday when the crackers just wouldn’t stop. We politely requested them to stop, but instead, we were met with comments, arguments and crackers being burst close to us. My sister was even cornered and ganged up on when I wasn’t around.\n\nAnd then we were blamed for making their children cry?\n\nLet’s get one thing straight. We didn’t make those children cry. When we arrived, the children themselves were standing in a corner, trying to get away from the loud bombs and crackers. Any child would be frightened by that kind of noise. Look closely at the video. The adults are bursting crackers, not the children. Maybe it’s time we stopped calling this entertainment.\n\nEven when the police arrived, they wanted to hear the child’s side of the story, but the father wouldn’t let the child speak. Watch the video and decide for yourself.\n\nAnd this isn’t just about one building, one family, one hour or one night.\n\nMumbai is already witnessing fires. People are losing lives, properties are being damaged, and we’re already dealing with water shortages. How much more do we need to see before we start taking responsibility?\n\nDiwali is not synonymous with bursting firecrackers. Please don’t confuse culture with noise and pollution. Celebrating Diwali through rangoli, Lakshmi Puja, lighting diyas, sharing sweets and spending time with family is beautiful. We don’t need to put people’s safety, animals, children’s well-being and the environment at risk to prove we’re celebrating a festival.\n\nCelebrate, absolutely. But don’t force your celebration onto everyone else.\n\nAnd most importantly, respect is not optional. Especially when it comes to someone’s safety and dignity.\n\nThis was never about stopping someone from celebrating Diwali. It was about asking for basic consideration and not being bullied for it.\n\n#fire #diwali #firecrackers",
@@ -6455,7 +6455,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_jadejaluck",
       "username": "jadejaluck",
       "name": "Lucky Jadeja | Photographer",
-      "avatar": "/api/social/media/avatar_jadejaluck.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_jadejaluck.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 210696,
@@ -6464,9 +6464,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/De8wHMRRMTD.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De8wHMRRMTD.mp4"
     ],
-    "thumbnail": "/api/social/media/De8wHMRRMTD_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De8wHMRRMTD_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "What a night! ✨\nStill not over the energy, music, and vibe from the incredible Jaipur  show of Jasmine Sandlas. 🎤❤️\n @jasminesandlas \nSome nights turn into memories, and this was definitely one of them. Singing every song, feeling every beat, and living the moment to the fullest. Jaipur , you were amazing! 🔥\n\n#JasmineSandlas #jaipurshow #LiveConcert #ConcertVibes #MusicNight",
@@ -6552,7 +6552,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_rohit._.shetty",
       "username": "rohit._.shetty",
       "name": "LALTESH",
-      "avatar": "/api/social/media/avatar_rohit._.shetty.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_rohit._.shetty.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": true,
       "followersCount": 495999,
@@ -6561,9 +6561,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/De40rR_zkya.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De40rR_zkya.mp4"
     ],
-    "thumbnail": "/api/social/media/De40rR_zkya_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De40rR_zkya_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#あらゆる追いかけっこを繰り広げる",
@@ -6667,7 +6667,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_aishwaryaaryaa",
       "username": "aishwaryaaryaa",
       "name": "Aishwarya Arya || Content Creator",
-      "avatar": "/api/social/media/avatar_aishwaryaaryaa.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_aishwaryaaryaa.jpg",
       "bio": "Digital Creator · Featured on Celoris Creator Hub",
       "isVerified": false,
       "followersCount": 22315,
@@ -6676,9 +6676,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeRBHZDS2Ev.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeRBHZDS2Ev.mp4"
     ],
-    "thumbnail": "/api/social/media/DeRBHZDS2Ev_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeRBHZDS2Ev_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Behen bolke ye sab kr rahe h 🙃\n\n#biggboss #qazitouqeer #relatable #lovegill #footmassage",
@@ -6784,7 +6784,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_pixelsticksstudio",
       "username": "pixelsticksstudio",
       "name": "Pixel Stick Studio",
-      "avatar": "/api/social/media/avatar_pixelsticksstudio.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_pixelsticksstudio.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 4102273,
@@ -6793,9 +6793,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Db4eaYWBlXH.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db4eaYWBlXH.mp4"
     ],
-    "thumbnail": "/api/social/media/Db4eaYWBlXH_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db4eaYWBlXH_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "1760vs 2026 #stickmancomedy #viralvideo #explorepage #relatable #trending",
@@ -6921,7 +6921,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_shivam__didel",
       "username": "shivam__didel",
       "name": "Shivam Didel",
-      "avatar": "/api/social/media/avatar_shivam__didel.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_shivam__didel.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1078816,
@@ -6930,9 +6930,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Ddj0KdESeBu.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Ddj0KdESeBu.mp4"
     ],
-    "thumbnail": "/api/social/media/Ddj0KdESeBu_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Ddj0KdESeBu_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "☠️Danger Ahead ❌\n#nagaur #stunt #jeep #trending #reels",
@@ -7058,7 +7058,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_noorullah.ai",
       "username": "noorullah.ai",
       "name": "Noor Ullah",
-      "avatar": "/api/social/media/avatar_noorullah.ai.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_noorullah.ai.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 944480,
@@ -7067,9 +7067,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeKutl3EkHp.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeKutl3EkHp.mp4"
     ],
-    "thumbnail": "/api/social/media/DeKutl3EkHp_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeKutl3EkHp_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "ACP Saab Hath Hola Rakho Twadi Umar Hogyi Ay😞🙏\n.\n.\n#viral #trending #ai #crowd #celebrites",
@@ -7175,7 +7175,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_sukhmanikaurrai",
       "username": "sukhmanikaurrai",
       "name": "Sukh✨",
-      "avatar": "/api/social/media/avatar_sukhmanikaurrai.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_sukhmanikaurrai.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1267659,
@@ -7184,9 +7184,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcgnvS9SRR-.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcgnvS9SRR-.mp4"
     ],
-    "thumbnail": "/api/social/media/DcgnvS9SRR-_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcgnvS9SRR-_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Kyun nhi maa sari duniya teri tarha?🥲 \n.\n.\n.\n.\n#dance #trending #viral #trendingsongs #explore",
@@ -7312,7 +7312,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_apna_bihar_tour7",
       "username": "apna_bihar_tour7",
       "name": "Satyam Kumar Sahni",
-      "avatar": "/api/social/media/avatar_apna_bihar_tour7.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_apna_bihar_tour7.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 5726975,
@@ -7321,9 +7321,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DaQAq0myTX5.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DaQAq0myTX5.mp4"
     ],
-    "thumbnail": "/api/social/media/DaQAq0myTX5_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DaQAq0myTX5_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "मानसून मौसम🌧️❤️🌈\n\n#mansoon #waither #trending #village",
@@ -7428,7 +7428,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_macy_st01",
       "username": "macy_st01",
       "name": "macy",
-      "avatar": "/api/social/media/avatar_macy_st01.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_macy_st01.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1323206,
@@ -7437,9 +7437,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeZ8WdCSzea.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeZ8WdCSzea.mp4"
     ],
-    "thumbnail": "/api/social/media/DeZ8WdCSzea_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeZ8WdCSzea_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "POV: Your baby meets a golden statue… and decides it deserves a KISS! 😭💋😂\n\nI WAS NOT READY FOR THAT ENDING! 🥹❤️\n\n#ViralVideo #CuteBaby #FunnyMoments #Unexpected #Trending",
@@ -7545,7 +7545,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_gurjeet.singhpreet",
       "username": "gurjeet.singhpreet",
       "name": "Gurjeet",
-      "avatar": "/api/social/media/avatar_gurjeet.singhpreet.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_gurjeet.singhpreet.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1113447,
@@ -7554,9 +7554,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeoFWsgytsW.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeoFWsgytsW.mp4"
     ],
-    "thumbnail": "/api/social/media/DeoFWsgytsW_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeoFWsgytsW_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#fyp #trending",
@@ -7699,7 +7699,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_pandaboostories",
       "username": "pandaboostories",
       "name": "Pandaboo",
-      "avatar": "/api/social/media/avatar_pandaboostories.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_pandaboostories.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 3040099,
@@ -7708,9 +7708,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeVefw6ttKk.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeVefw6ttKk.mp4"
     ],
-    "thumbnail": "/api/social/media/DeVefw6ttKk_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeVefw6ttKk_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "One boop for Mama, one for Dada… nobody sleeps when Boo’s awake! 🤭☀️ Tiny fingers, big morning plans. 🐼💛\n\n#PandaBooStories #instagood #love #viral #trending",
@@ -7856,7 +7856,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_ryder_smith11",
       "username": "ryder_smith11",
       "name": "Ryder",
-      "avatar": "/api/social/media/avatar_ryder_smith11.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_ryder_smith11.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1432885,
@@ -7865,9 +7865,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DedKgi2qCSB.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DedKgi2qCSB.mp4"
     ],
-    "thumbnail": "/api/social/media/DedKgi2qCSB_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DedKgi2qCSB_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "make sure to put commas 😭😂 #reels #funny #relatable #trending #viral",
@@ -7993,7 +7993,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_saroocute861",
       "username": "saroocute861",
       "name": "saroo",
-      "avatar": "/api/social/media/avatar_saroocute861.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_saroocute861.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 98118,
@@ -8002,9 +8002,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DdQ9xW9Ms97.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdQ9xW9Ms97.mp4"
     ],
-    "thumbnail": "/api/social/media/DdQ9xW9Ms97_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DdQ9xW9Ms97_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "We Dropped iphone 18 pro max into LAVA!\nExperiment on iphone 18 pro max \n#volcano #icevslava #extremeexperiment #lava #trending shortsfeed magma\n\nhelicopterdrop sciencefacts viralshorts",
@@ -8110,7 +8110,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_maxtoon.0",
       "username": "maxtoon.0",
       "name": "MaxToon",
-      "avatar": "/api/social/media/avatar_maxtoon.0.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_maxtoon.0.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 831360,
@@ -8119,9 +8119,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeosagCtYZN.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeosagCtYZN.mp4"
     ],
-    "thumbnail": "/api/social/media/DeosagCtYZN_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeosagCtYZN_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "كيف بتشتغل مقابس الكهرباء؟ 🤔 #trending #viral #reels #fyp #explore",
@@ -8247,7 +8247,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_arynnn.0x",
       "username": "arynnn.0x",
       "name": "Aryan Soni",
-      "avatar": "/api/social/media/avatar_arynnn.0x.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_arynnn.0x.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 645259,
@@ -8256,9 +8256,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcoQmNUTlHH.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcoQmNUTlHH.mp4"
     ],
-    "thumbnail": "/api/social/media/DcoQmNUTlHH_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcoQmNUTlHH_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Anyone seen a phone stuck to the train recently?\n.\n#trending #viral #fashion #explorepage #fyp",
@@ -8384,7 +8384,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_bro.wn.sug.ar",
       "username": "bro.wn.sug.ar",
       "name": "Aishika Mehra",
-      "avatar": "/api/social/media/avatar_bro.wn.sug.ar.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_bro.wn.sug.ar.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 51794,
@@ -8393,9 +8393,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfUy-j7ovlH.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUy-j7ovlH.mp4"
     ],
-    "thumbnail": "/api/social/media/DfUy-j7ovlH_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUy-j7ovlH_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Hey saved me🤗🤗\n.\n.\n.\n\n#fypppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppppp #explorepage #viral #explore #trending",
@@ -8521,7 +8521,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_yourfavgujjubaddie",
       "username": "yourfavgujjubaddie",
       "name": "Khushi Ramanandi💗🧿",
-      "avatar": "/api/social/media/avatar_yourfavgujjubaddie.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_yourfavgujjubaddie.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 35195,
@@ -8530,9 +8530,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfViSkHt0IU.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfViSkHt0IU.mp4"
     ],
-    "thumbnail": "/api/social/media/DfViSkHt0IU_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfViSkHt0IU_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "My chotu sa dola😭🫰🏻\n\n#yourfavgujjubaddie #jaidwarkadhish #trending #bicepheart #bicep",
@@ -8638,7 +8638,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_jiya_rani902",
       "username": "jiya_rani902",
       "name": "jiya_rani902",
-      "avatar": "/api/social/media/avatar_jiya_rani902.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_jiya_rani902.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 49425,
@@ -8647,9 +8647,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfUbhHgyOWC.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUbhHgyOWC.mp4"
     ],
-    "thumbnail": "/api/social/media/DfUbhHgyOWC_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUbhHgyOWC_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "##viral #reels #trending #trendingreels",
@@ -8794,7 +8794,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_aditirajputtt01",
       "username": "aditirajputtt01",
       "name": "KUMARI ADITI",
-      "avatar": "/api/social/media/avatar_aditirajputtt01.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_aditirajputtt01.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 26332,
@@ -8803,9 +8803,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfWpRMXTGYk.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWpRMXTGYk.mp4"
     ],
-    "thumbnail": "/api/social/media/DfWpRMXTGYk_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWpRMXTGYk_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "I swear💋❤️‍🔥…………\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n.\n#gymasethics #viral #trendingreels #trending #gym",
@@ -8931,7 +8931,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_satyalife.26",
       "username": "satyalife.26",
       "name": "Satya Lifestyle",
-      "avatar": "/api/social/media/avatar_satyalife.26.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_satyalife.26.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": false,
       "followersCount": 11063,
@@ -8940,9 +8940,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfWy2FnBhvG.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWy2FnBhvG.mp4"
     ],
-    "thumbnail": "/api/social/media/DfWy2FnBhvG_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWy2FnBhvG_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Ye kya ho raha hai 😳 #trendingreels #reel #trending #love #reelsindia",
@@ -9068,7 +9068,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_new_aiworld_0007",
       "username": "new_aiworld_0007",
       "name": "Art's",
-      "avatar": "/api/social/media/avatar_new_aiworld_0007.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_new_aiworld_0007.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 40102,
@@ -9077,9 +9077,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfUd-dRv7B-.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUd-dRv7B-.mp4"
     ],
-    "thumbnail": "/api/social/media/DfUd-dRv7B-_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUd-dRv7B-_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Tag your love 😘💗 \n.\n.\n.\n.\n.\n#viralreels #exploremore #fyp #aivideo #trending",
@@ -9205,7 +9205,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_itskomalsharma28",
       "username": "itskomalsharma28",
       "name": "it's 🪬 (Komal)🪬 Sharma....",
-      "avatar": "/api/social/media/avatar_itskomalsharma28.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_itskomalsharma28.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": false,
       "followersCount": 2013,
@@ -9214,9 +9214,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfUKkXTSKm2.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUKkXTSKm2.mp4"
     ],
-    "thumbnail": "/api/social/media/DfUKkXTSKm2_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfUKkXTSKm2_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Wait for end 😱😰#viral #reels #instagram #trending #love",
@@ -9321,7 +9321,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_rahul_paal_1",
       "username": "rahul_paal_1",
       "name": "Rahul Pal",
-      "avatar": "/api/social/media/avatar_rahul_paal_1.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_rahul_paal_1.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 917933,
@@ -9330,9 +9330,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfTQxCaoOVf.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfTQxCaoOVf.mp4"
     ],
-    "thumbnail": "/api/social/media/DfTQxCaoOVf_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfTQxCaoOVf_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#viral #explore #trending #viralreels #reels",
@@ -9478,7 +9478,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user__lalita_lp",
       "username": "_lalita_lp",
       "name": "Lalita",
-      "avatar": "/api/social/media/avatar__lalita_lp.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar__lalita_lp.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": false,
       "followersCount": 20131,
@@ -9487,9 +9487,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfWV8F3uFJi.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWV8F3uFJi.mp4"
     ],
-    "thumbnail": "/api/social/media/DfWV8F3uFJi_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfWV8F3uFJi_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#trending #instagram #viral #reels #surat",
@@ -9635,7 +9635,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_rising_stars_18",
       "username": "rising_stars_18",
       "name": "Rising Star Fam",
-      "avatar": "/api/social/media/avatar_rising_stars_18.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_rising_stars_18.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 43050,
@@ -9644,9 +9644,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfX7tCrMU1e.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfX7tCrMU1e.mp4"
     ],
-    "thumbnail": "/api/social/media/DfX7tCrMU1e_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfX7tCrMU1e_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Blooper 😂😂 take no 111472728 😳😂\nBts shoot karne vala kisko dikha ??😂😂\n#RisingStars #TeamRs \n#trending #shararat #villa",
@@ -9752,7 +9752,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_sweetymishra2419",
       "username": "sweetymishra2419",
       "name": "Sweety Mishra",
-      "avatar": "/api/social/media/avatar_sweetymishra2419.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_sweetymishra2419.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 110700,
@@ -9761,9 +9761,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfXAv9vTlEA.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfXAv9vTlEA.mp4"
     ],
-    "thumbnail": "/api/social/media/DfXAv9vTlEA_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfXAv9vTlEA_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Mene kuch galat kiya ? .. ❤️😅… @sweetymishra2419 \n.\n.\n..\n#viral #share #trending #explore #fyp",
@@ -9909,7 +9909,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_trendzellastories",
       "username": "trendzellastories",
       "name": "TrendZella Stories",
-      "avatar": "/api/social/media/avatar_trendzellastories.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_trendzellastories.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 72449,
@@ -9918,9 +9918,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfU5TL4OCJf.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfU5TL4OCJf.mp4"
     ],
-    "thumbnail": "/api/social/media/DfU5TL4OCJf_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfU5TL4OCJf_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "She Didn’t Just Walk Away… She Burned Every Bridge Back. 🔥\n\nلم تكتفِ بالرحيل… بل أحرقت طريق العودة. أحيانًا يكون أصعب قرار هو القرار الذي ينقذك. ❤️‍🩹\n\n#Reels #Viral #Explore #Trending #fyp",
@@ -10026,7 +10026,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_sukhmanikaurrai",
       "username": "sukhmanikaurrai",
       "name": "Sukh✨",
-      "avatar": "/api/social/media/avatar_sukhmanikaurrai.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_sukhmanikaurrai.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 890097,
@@ -10035,9 +10035,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Db_JsuXyxMM.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db_JsuXyxMM.mp4"
     ],
-    "thumbnail": "/api/social/media/Db_JsuXyxMM_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db_JsuXyxMM_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Maa❤️🥺 \n.\n.\n.\n.\n#dance #trending #maa #viralreels #explore",
@@ -10143,7 +10143,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_itzsandles",
       "username": "itzsandles",
       "name": "Nathan Sandars",
-      "avatar": "/api/social/media/avatar_itzsandles.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_itzsandles.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 833822,
@@ -10152,9 +10152,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcWf0IPBXBX.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcWf0IPBXBX.mp4"
     ],
-    "thumbnail": "/api/social/media/DcWf0IPBXBX_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcWf0IPBXBX_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "They turned into princesses 🤣 👑 #explore #reels #viral #trending",
@@ -10279,7 +10279,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_littlechaos.family",
       "username": "littlechaos.family",
       "name": "Littlechaos.family",
-      "avatar": "/api/social/media/avatar_littlechaos.family.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_littlechaos.family.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 812022,
@@ -10288,9 +10288,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeHsYhjNmQs.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeHsYhjNmQs.mp4"
     ],
-    "thumbnail": "/api/social/media/DeHsYhjNmQs_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeHsYhjNmQs_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "On the days I feel like I’m failing… she reminds me I’m her whole world 🥹❤️#funnybaby #animation #trending #mom #fyp",
@@ -10415,7 +10415,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_pratapgarh_selfdefense",
       "username": "pratapgarh_selfdefense",
       "name": "Pratapgarh Self defense",
-      "avatar": "/api/social/media/avatar_pratapgarh_selfdefense.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_pratapgarh_selfdefense.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 41834,
@@ -10424,9 +10424,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DecNeCASytl.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DecNeCASytl.mp4"
     ],
-    "thumbnail": "/api/social/media/DecNeCASytl_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DecNeCASytl_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Sirf 6 Seconds Dekhiye Kaise Ek Ladki Ne Khud Ko Bachaya\n.\n.\n.\n.\n #Shorts#SelfDefense #WomenSafety #Trending",
@@ -10570,7 +10570,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_allieschnacky",
       "username": "allieschnacky",
       "name": "allie schnacky 💓",
-      "avatar": "/api/social/media/avatar_allieschnacky.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_allieschnacky.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 322262,
@@ -10579,9 +10579,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Db6JPamxXPr.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db6JPamxXPr.mp4"
     ],
-    "thumbnail": "/api/social/media/Db6JPamxXPr_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Db6JPamxXPr_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Throwback to where it all began 😂\n\n#funny #brother #humor #christian #trending",
@@ -10687,7 +10687,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user__the__exxplorer_",
       "username": "_the__exxplorer_",
       "name": "Aneesh K K",
-      "avatar": "/api/social/media/avatar__the__exxplorer_.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar__the__exxplorer_.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 3584629,
@@ -10696,9 +10696,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeTDJxlSTnp.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeTDJxlSTnp.mp4"
     ],
-    "thumbnail": "/api/social/media/DeTDJxlSTnp_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeTDJxlSTnp_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Dhanushkodi📍\nPampan bridge\nArichil Munai \nRameswaram\nTamilnadu\n.\n@djiglobal @djiindia.official \n.\n.\n#reelsvideo #reelkarofeelkaro #trendingreels #trending #explorepage",
@@ -10844,7 +10844,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_pulikkaatil",
       "username": "pulikkaatil",
       "name": "പുലിക്കാട്ടിൽ",
-      "avatar": "/api/social/media/avatar_pulikkaatil.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_pulikkaatil.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 592628,
@@ -10853,9 +10853,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Den5hxdsJwO.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Den5hxdsJwO.mp4"
     ],
-    "thumbnail": "/api/social/media/Den5hxdsJwO_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Den5hxdsJwO_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "💃\n\n#college #viral #trending #fyp #instadaily",
@@ -10981,7 +10981,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_naleef_editz",
       "username": "naleef_editz",
       "name": "mohamed Naleef",
-      "avatar": "/api/social/media/avatar_naleef_editz.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_naleef_editz.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 281114,
@@ -10990,9 +10990,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DfAXIBnsVt0.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfAXIBnsVt0.mp4"
     ],
-    "thumbnail": "/api/social/media/DfAXIBnsVt0_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DfAXIBnsVt0_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Comment \"jailer2\" for the prompt\n\nMoorthi Anna payalunga 😅🔥\n\n#jailer2 #rajanikanth #jailer #trending #explorepage",
@@ -11118,7 +11118,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_abdulkorim200501",
       "username": "abdulkorim200501",
       "name": "Abdul Korim",
-      "avatar": "/api/social/media/avatar_abdulkorim200501.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_abdulkorim200501.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 193412,
@@ -11127,9 +11127,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/De7CcRpqPAp.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De7CcRpqPAp.mp4"
     ],
-    "thumbnail": "/api/social/media/De7CcRpqPAp_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De7CcRpqPAp_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "#fyp #comedy #viral #trending #funny",
@@ -11235,7 +11235,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user__adriana_christian455",
       "username": "_adriana_christian455",
       "name": "Sukil",
-      "avatar": "/api/social/media/avatar__adriana_christian455.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar__adriana_christian455.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 705768,
@@ -11244,9 +11244,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Ddqnl38xEb3.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Ddqnl38xEb3.mp4"
     ],
-    "thumbnail": "/api/social/media/Ddqnl38xEb3_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Ddqnl38xEb3_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "H2O???🤯#keyboard #viral #zornher #zh980  #foryoulage #fyp #typ #foryou #customkeyboard #cool #mechanicalkeyboard #trending #game #fypシ #zornher #asmr #fypシ゚viral #foryoupage #trend",
@@ -11403,7 +11403,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_chiku.life1",
       "username": "chiku.life1",
       "name": "Chiku",
-      "avatar": "/api/social/media/avatar_chiku.life1.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_chiku.life1.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 239663,
@@ -11412,9 +11412,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DcGXRB9OobJ.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcGXRB9OobJ.mp4"
     ],
-    "thumbnail": "/api/social/media/DcGXRB9OobJ_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DcGXRB9OobJ_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Mere Papa Ka Ghar Hai 😄\n\n#viral \n#baby \n#reel \n#trending \n#fyp",
@@ -11560,7 +11560,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_tauseen2ramucomdian",
       "username": "tauseen2ramucomdian",
       "name": "Ramu Tauseen",
-      "avatar": "/api/social/media/avatar_tauseen2ramucomdian.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_tauseen2ramucomdian.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 306803,
@@ -11569,9 +11569,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/De1hk0JSahG.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De1hk0JSahG.mp4"
     ],
-    "thumbnail": "/api/social/media/De1hk0JSahG_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De1hk0JSahG_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Don’t try this at home 😂😂🙏#viral #comedyreels #trending #explore #funnyvideos \n.\n.\n.\nDisclaimer: Yeh video sirf manoranjan (entertainment) aur comedy ke uddeshya se banayi gayi hai. Is video mein dikhaye gaye stunto ya harkaton ko real life mein bilkul na dohraein, yeh khatarnak ho sakta hai. Kisi bhi vyakti ya ghatna ka uddeshya kisi ki bhavnaon ko thes pahunchana nahi hai",
@@ -11676,7 +11676,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_its_ruhi2307",
       "username": "its_ruhi2307",
       "name": "DEEPANSHI",
-      "avatar": "/api/social/media/avatar_its_ruhi2307.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_its_ruhi2307.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1080085,
@@ -11685,9 +11685,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/De1lapSTZf_.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De1lapSTZf_.mp4"
     ],
-    "thumbnail": "/api/social/media/De1lapSTZf__thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/De1lapSTZf__thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Baal Baal bach gai 🥲\n\n#reels #trending #viral #foryou #love",
@@ -11833,7 +11833,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_anshul_yadav19",
       "username": "anshul_yadav19",
       "name": "Anshul Yadav",
-      "avatar": "/api/social/media/avatar_anshul_yadav19.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_anshul_yadav19.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 1395808,
@@ -11842,9 +11842,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/DeQ1UwaSAOQ.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeQ1UwaSAOQ.mp4"
     ],
-    "thumbnail": "/api/social/media/DeQ1UwaSAOQ_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/DeQ1UwaSAOQ_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "chai wali ki didi ne pakad liya ❤️🥰 #anshulyadav #viralvideos #trending #explorepage #couplegoals \n\nChai wali se pya @anshul_yadav19",
@@ -11950,7 +11950,7 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "id": "user_cadel_and_mia1",
       "username": "cadel_and_mia1",
       "name": "CADEL & MIA",
-      "avatar": "/api/social/media/avatar_cadel_and_mia1.jpg",
+      "avatar": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/avatar_cadel_and_mia1.jpg",
       "bio": "Digital Creator · Featured on Celoris Pulse",
       "isVerified": true,
       "followersCount": 526706,
@@ -11959,9 +11959,9 @@ export const SCRAPED_VIRAL_REELS: Post[] = [
       "isOnline": true
     },
     "images": [
-      "/api/social/media/Dd7SEdnTpj-.mp4"
+      "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd7SEdnTpj-.mp4"
     ],
-    "thumbnail": "/api/social/media/Dd7SEdnTpj-_thumb.jpg",
+    "thumbnail": "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/Dd7SEdnTpj-_thumb.jpg",
     "mediaType": "video",
     "aspectRatio": "9:16",
     "caption": "Never taking my glasses off again 🕷️💀....\n#funny #couplegoals #trending #viralreels #couple",

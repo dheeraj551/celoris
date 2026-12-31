@@ -13,7 +13,7 @@ import { PlayCircle, Star, X } from 'lucide-react';
 //    people who prefer reduced motion
 //  - the full trainer reel only loads when someone presses play
 
-export const SHOWCASE_MEDIA = '/api/media/showcase/';
+export const SHOWCASE_MEDIA = 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/public/showcase/';
 
 function prefersReducedMotion() {
   return typeof window !== 'undefined' && !!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;

@@ -110,7 +110,7 @@ export function NewYear2027Overlay() {
   const getAudio = useCallback(() => {
     if (typeof window === "undefined") return null;
     if (!audioRef.current) {
-      const audio = new Audio("/sfx/fireworks-2027.mp3");
+      const audio = new Audio("https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/sfx/fireworks-2027.mp3");
       audio.preload = "auto";
       audio.volume = 0.5;
       audio.addEventListener("ended", () => {

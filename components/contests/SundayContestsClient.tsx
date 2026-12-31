@@ -75,7 +75,7 @@ const SPOTLIGHT_SLIDES = [
     title: "Weekly Sunday Champion",
     subtitle: "Awarded to the #1 most creative Reel every Sunday night + Featured Spotlight on Celoris.",
     ctaLabel: "Reserve Your Seat",
-    mediaUrl: "/api/social/media/promptbox_clip17.mp4",
+    mediaUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip17.mp4",
   },
   {
     badgePrimary: "2nd Place Reward",
@@ -84,7 +84,7 @@ const SPOTLIGHT_SLIDES = [
     title: "Creative Runner-Up",
     subtitle: "2.5x your entry credits back to fuel your next AI videos, Prompt Box tools, and studio runs.",
     ctaLabel: "See Prize Split",
-    mediaUrl: "/api/social/media/promptbox_clip14.mp4",
+    mediaUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip14.mp4",
   },
   {
     badgePrimary: "3rd Place Reward",
@@ -93,7 +93,7 @@ const SPOTLIGHT_SLIDES = [
     title: "Community Standout",
     subtitle: "Even 3rd place walks away in profit — built to reward consistency and bold creative experiments.",
     ctaLabel: "View Rules",
-    mediaUrl: "/api/social/media/promptbox_clip15.mp4",
+    mediaUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip15.mp4",
   },
   {
     badgePrimary: "Every Sunday",
@@ -102,7 +102,7 @@ const SPOTLIGHT_SLIDES = [
     title: "One Theme. One Week.",
     subtitle: "Spend 500 credits to lock your weekly creator seat. Pure skill showcase — non-withdrawable credits.",
     ctaLabel: "Join This Week",
-    mediaUrl: "/api/social/media/promptbox_clip16.mp4",
+    mediaUrl: "https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip16.mp4",
   },
 ]
 
@@ -998,7 +998,7 @@ export function SundayContestsClient() {
                 const isDirectVideo =
                   entry.media_source === "upload" ||
                   /\.(mp4|webm|mov)(\?.*)?$/i.test(entry.media_url) ||
-                  entry.media_url.startsWith("/api/social/media/")
+                  entry.media_url.startsWith("https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/")
 
                 return (
                   <div
@@ -1370,7 +1370,7 @@ export function SundayContestsClient() {
               <div className="relative aspect-[9/14] bg-black">
                 {previewEntry.media_source === "upload" ||
                 /\.(mp4|webm|mov)(\?.*)?$/i.test(previewEntry.media_url) ||
-                previewEntry.media_url.startsWith("/api/social/media/") ? (
+                previewEntry.media_url.startsWith("https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/") ? (
                   <video
                     src={previewEntry.media_url}
                     controls

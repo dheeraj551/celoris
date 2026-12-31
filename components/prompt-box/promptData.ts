@@ -29,7 +29,7 @@ export const PROMPT_ITEMS: PromptItem[] = [
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '4:5 · Natural Smartphone Candid',
-    previewImage: '/api/social/media/promptbox_img19.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img19.jpg',
     shortSummary:
       'Ultra-natural 4:5 sunny-afternoon urban park lifestyle portrait featuring warm tree-filtered sunlight, subtle corner lens flare, earthy olive-and-burgundy styling, authentic smartphone optics, and gentle vintage film grain.',
     featured: true,
@@ -48,7 +48,7 @@ Natural smartphone photography, candid lifestyle aesthetic, warm sunlight, reali
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '3:4 · 85mm Studio Editorial',
-    previewImage: '/api/social/media/promptbox_img18.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img18.jpg',
     shortSummary:
       'High-fashion photorealistic 3:4 studio portrait in a sculptural translucent crimson draped garment against layered velvet theatrical curtains, sculpted with a warm 3200K upper front-left softbox key and shallow 85mm depth of field.',
     featured: true,
@@ -69,8 +69,8 @@ Natural smartphone photography, candid lifestyle aesthetic, warm sunlight, reali
     category: 'Video & Reels',
     modelTag: 'Tested on Seedance / Kling',
     aspectRatio: '9:16 · 30s POV Short Film',
-    previewImage: '/api/social/media/promptbox_clip23_thumb.jpg',
-    videoUrl: '/api/social/media/promptbox_clip23.mp4',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23_thumb.jpg',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip23.mp4',
     shortSummary:
       'Intimate 30-second 9:16 live-action POV memory film following one Japanese woman across a golden countryside train platform, ramen shop, cozy manga bookstore, Nara deer encounter, sunset run, and glowing Tokyo night streets with Japanese-indie scoring.',
     featured: true,
@@ -90,7 +90,7 @@ No narration. Use authentic train sounds, footsteps, wind, ramen-shop ambience, 
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '3:4 · Split Memory Card',
-    previewImage: '/api/social/media/promptbox_img17.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img17.jpg',
     shortSummary:
       'Collectible vertical 3:4 split memory card pairing a natural-light weekend reading photograph on top with a nostalgic hand-drawn pastel illustration on cream cotton paper below and vintage serif poetry.',
     featured: true,
@@ -130,7 +130,7 @@ Do not add or remove primary subjects; avoid realism, watercolor, anime, manga, 
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '2:3 · Wide-Angle Street Editorial',
-    previewImage: '/api/social/media/promptbox_img16.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img16.jpg',
     shortSummary:
       'Ultra-realistic extreme low-angle street-fashion editorial photograph in a glass-skyscraper urban plaza—featuring a confident crouch, oversized forced-perspective foreground sunglasses reflecting the skyline, and crisp daylight street styling.',
     featured: true,
@@ -146,7 +146,7 @@ Do not add or remove primary subjects; avoid realism, watercolor, anime, manga, 
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '4:5 · Tactile Editorial Poster',
-    previewImage: '/api/social/media/promptbox_img15.png',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img15.png',
     shortSummary:
       'Agency-grade 4:5 physical flat-lay poster featuring a cream-paper schedule calendar laid over a pale lilac quilt, with one square physically cut out to reveal warm ivory stitching crossed by a diagonal shaft of morning light.',
     featured: true,
@@ -174,7 +174,7 @@ Present the finished poster edge to edge. At thumbnail size, make the one soft s
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '4:5 · 8K Editorial Template',
-    previewImage: '/api/social/media/promptbox_img14.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img14.jpg',
     shortSummary:
       'Reusable high-fashion editorial portrait master template featuring dramatic warm directional key lighting, rich velvet blacks, negative-space luxury magazine serif typography ("MIDNIGHT MUSE"), and modular [Bracket] variables for any gender, outfit, lens, or mood.',
     featured: true,
@@ -202,7 +202,7 @@ No extra props unless specified, no visible studio equipment, no watermark, no b
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '9:16 · 8K High-Fashion',
-    previewImage: '/api/social/media/promptbox_img13.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img13.jpg',
     shortSummary:
       'High-fashion 8K studio editorial portrait showcasing an avant-garde sculptural gown crafted from mustard-yellow pleated fabric with dark teal beaded trim and a dramatic spiraling fan collar against a moody deep-teal backdrop.',
     featured: true,
@@ -218,7 +218,7 @@ No extra props unless specified, no visible studio equipment, no watermark, no b
     category: 'Image Prompts',
     modelTag: 'Nano Banana / Gemini',
     aspectRatio: '3:4 · Luxury Ad Poster',
-    previewImage: '/api/social/media/promptbox_img12.png',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img12.png',
     shortSummary:
       'High-key all-white luxury 3:4 advertising poster for Bowers & Wilkins wireless over-ear headphones—pairing soft diffused studio lighting, subtle concentric silver sound-wave rings, and razor-sharp editorial typography with a calm close-up portrait.',
     featured: true,
@@ -253,7 +253,7 @@ AVOID: open eyes, wide grin, harsh shadows, overexposed skin, extra fingers, dis
     modelTag: 'Tested on Kling',
     aspectRatio: '9:16 · 28s 3D Comedy',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip22.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip22.mp4',
     shortSummary:
       "Dialogue-free 28-second family-friendly 3D animated comedy short following Lulu the fluffy white bunny's chaotic leaf-boat rescue attempt of a golden duckling—who casually swims to shore by itself.",
     featured: true,
@@ -318,7 +318,7 @@ Deliver one complete, continuous 28-second animated story with a clear beginning
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 15s Action Reel',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip21.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip21.mp4',
     shortSummary:
       '15-second continuous superhero web-swinging and wall-running sequence through Kuala Lumpur—skimming a Perodua Myvi on Petaling Street, banking 60° past Menara Maybank, sprinting through Jalan Raja Chulan traffic, and peaking in silhouette against Petronas Twin Towers & Merdeka 118 at sunset.',
     featured: true,
@@ -495,7 +495,7 @@ Fade.`,
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 15s Food ASMR',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip20.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip20.mp4',
     shortSummary:
       'Glossy 15-second commercial-grade food ASMR reel showcasing pan-fried shengjianbao torn open in slow motion with cascading golden broth, sizzling cast-iron steam clouds, crispy caramelized crusts, and a warm night-kitchen finish.',
     featured: true,
@@ -513,7 +513,7 @@ Wooden chopsticks slowly lift a plump white shengjianbao from a black iron pan, 
     modelTag: 'Tested on Seedance / Motion Swap',
     aspectRatio: '9:16 · 15s Motion Lock',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip19.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip19.mp4',
     shortSummary:
       'Ultra-minimal two-reference prompt formula that locks your subject identity from [image2] first and transfers exact motion/choreography from [image1] second — clean 15s vertical motion swap with zero identity drift.',
     featured: true,
@@ -530,7 +530,7 @@ Wooden chopsticks slowly lift a plump white shengjianbao from a black iron pan, 
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 30s 2D/Live Hybrid',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip18.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip18.mp4',
     shortSummary:
       '30-second miniature-scale action blockbuster pairing a tiny hand-drawn 2D teenage adventurer on a red motorcycle with a gigantic photorealistic industrial workshop—complete with gear climbs, conveyor belt stunts, a slow-mo ventilation leap, and a comedic kitchen cat twist.',
     featured: true,
@@ -743,7 +743,7 @@ The final cat reveal should be unexpected, funny and perfectly timed.`,
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 40s 3D Short',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip17.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip17.mp4',
     shortSummary:
       '40-second, 7-scene Pixar-inspired vertical 3D short following a chubby orange tabby cat in a light blue flower bandana and its owner through a morning goodbye, subway commute, and heartwarming reunion.',
     featured: true,
@@ -791,7 +791,7 @@ Format: Vertical 9:16, 1080p, approximately 40 seconds. No subtitles, no text, n
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 30s 2D/Live Hybrid',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip16.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip16.mp4',
     shortSummary:
       '30-second mixed-reality vertical short combining a tiny hand-drawn 2D weather engineer with a giant photorealistic desk—cycling through rain, snow, tornado, flood, and a comedic cold-water glass twist.',
     featured: true,
@@ -900,7 +900,7 @@ CREATIVE DIRECTION: Every second should contain an interesting visual action. Ma
     modelTag: 'Tested on Seedance',
     aspectRatio: '16:9 · 24s Pixar CGI',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip15.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip15.mp4',
     shortSummary:
       '24-second, 14-shot Pixar-style 3D animated short film following a tiny green tree frog escaping a bald eagle across a sunlit beach with strict screen direction, lens discipline, and character lock.',
     featured: true,
@@ -959,7 +959,7 @@ Negative constraints: existing cartoon characters, trademarked characters, cat-a
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 Vertical',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip01.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip01.mp4',
     shortSummary:
       'Hyper-realistic 19s sci-fi short: a woman beneath N Seoul Tower activates a massive rocket launch tracked from street level to an airplane window.',
     featured: true,
@@ -1002,8 +1002,8 @@ Maintain the same woman's facial features, hairstyle, and clothing. Keep the roc
     category: 'Video & Reels',
     modelTag: 'Tested on Seedance',
     aspectRatio: '35mm · 9:16',
-    previewImage: '/api/social/media/promptbox_img01.jpg',
-    videoUrl: '/api/social/media/promptbox_clip10.mp4',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img01.jpg',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip10.mp4',
     shortSummary:
       'Dreamy 35mm fashion editorial portrait with neon blue/lavender lighting, subtle pearl choker gesture, and a sharp studio flash freeze.',
     proTip:
@@ -1018,8 +1018,8 @@ Maintain the same woman's facial features, hairstyle, and clothing. Keep the roc
     category: 'Commercials & Ads',
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 Commercial',
-    previewImage: '/api/social/media/promptbox_img04.jpg',
-    videoUrl: '/api/social/media/promptbox_clip11.mp4',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img04.jpg',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip11.mp4',
     shortSummary:
       'High-octane golden-hour NYC sidewalk commercial: iced coffee, flyer, and phone freeze mid-air in slow-motion liquid splashes.',
     proTip:
@@ -1035,7 +1035,7 @@ Maintain the same woman's facial features, hairstyle, and clothing. Keep the roc
     modelTag: 'Tested on Seedance',
     aspectRatio: '360° Bullet-Time',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip12.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip12.mp4',
     shortSummary:
       'Matrix-style 360° low-angle bullet-time orbit around a Wall Street businessman slipping on ice with coffee & droplets completely frozen mid-air.',
     proTip:
@@ -1051,7 +1051,7 @@ Maintain the same woman's facial features, hairstyle, and clothing. Keep the roc
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 30s POV',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip13.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip13.mp4',
     shortSummary:
       'Handheld shot-on-iPhone 30s one-take: wet neon downtown street at dusk as a massive photoreal humpback whale glides silently between skyscrapers.',
     proTip:
@@ -1079,7 +1079,7 @@ Style: photorealistic, shot-on-iPhone look, natural color, light grain, realisti
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · VFX Portal',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip14.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip14.mp4',
     shortSummary:
       'Seamless reality-to-fantasy door portal transition preserving real room geometry, sharp door-frame occlusion, natural breeze, and directional sunlight spill.',
     proTip:
@@ -1113,7 +1113,7 @@ The following are strictly prohibited: changes to the character’s face or clot
     modelTag: 'Tested on Seedance',
     aspectRatio: '15s Commercial',
     previewImage: '/content-creation-cover.png',
-    videoUrl: '/api/social/media/promptbox_clip02.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip02.mp4',
     shortSummary:
       'Agency-grade 2×5 luxury chocolate commercial storyboard across 10 macro scenes—from cocoa dust reveal to molten chocolate silk pour.',
     proTip:
@@ -1145,7 +1145,7 @@ Presentation style: Professional Hollywood commercial storyboard, advertising ag
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 15s',
     previewImage: '/blender-course-cover.png',
-    videoUrl: '/api/social/media/promptbox_clip03.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip03.mp4',
     shortSummary:
       'Heartwarming 15-second 3D animated comedy in a sunlit kitchen where a mischievous toddler spills an entire bag of flour.',
     proTip:
@@ -1161,7 +1161,7 @@ Presentation style: Professional Hollywood commercial storyboard, advertising ag
     modelTag: 'Tested on Seedance',
     aspectRatio: '35mm Anamorphic',
     previewImage: '/photolite-studio-preview.png',
-    videoUrl: '/api/social/media/promptbox_clip04.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip04.mp4',
     shortSummary:
       'Ray-traced glass macro perfume commercial set on a sun-drenched Mediterranean coastal cliff with slow-motion mist & olive groves.',
     proTip:
@@ -1177,7 +1177,7 @@ Presentation style: Professional Hollywood commercial storyboard, advertising ag
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 30s',
     previewImage: '/blog-video-editor-india-2026.png',
-    videoUrl: '/api/social/media/promptbox_clip05.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip05.mp4',
     shortSummary:
       '30-second ultra-photorealistic drone journey along the River Thames transitioning from bright daylight through golden hour to night.',
     proTip:
@@ -1223,7 +1223,7 @@ NEGATIVE PROMPT: NO fantasy city, NO distorted landmarks, NO warped Tower Bridge
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 30s Loop',
     previewImage: '/photolite-studio-preview.png',
-    videoUrl: '/api/social/media/promptbox_clip06.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip06.mp4',
     shortSummary:
       'Surreal 30s Victorian Gothic digital collage with continuous physical paper-tear, moth swarm, and balloon-pop transitions.',
     proTip:
@@ -1254,7 +1254,7 @@ AUDIO: Eerie vintage Halloween waltz with synchronized dry Foley (paper rips, wi
     modelTag: 'Tested on Seedance',
     aspectRatio: '15s Action',
     previewImage: '/web-dev-bootcamp-feature.png',
-    videoUrl: '/api/social/media/promptbox_clip07.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip07.mp4',
     shortSummary:
       'High-energy 15s LEGO minifigure sci-fi shootout in a dark brick parking garage synced frame-for-frame to a hip-hop beat.',
     proTip:
@@ -1286,7 +1286,7 @@ STYLE: Stud details visible on all surfaces, plastic sheen, hard edge shadows, U
     modelTag: 'Tested on Seedance',
     aspectRatio: '9:16 · 17s',
     previewImage: '/videoediting.png',
-    videoUrl: '/api/social/media/promptbox_clip08.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip08.mp4',
     shortSummary:
       'Ultra-realistic 17-second food commercial: washing greens, precision knife chopping, blue-flame wok searing, and plated macro finish.',
     proTip:
@@ -1308,7 +1308,7 @@ STYLE: Ultra-photorealistic live-action food commercial, authentic Asian home co
     modelTag: 'Tested on Seedance',
     aspectRatio: 'One-Take Shot',
     previewImage: '/agentic-ai-systems-cover.png',
-    videoUrl: '/api/social/media/promptbox_clip09.mp4',
+    videoUrl: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_clip09.mp4',
     shortSummary:
       'Continuous single-take crane pan over downtown Cairo minarets at dawn dropping into a high-speed Noir street crash zoom.',
     proTip:
@@ -1323,7 +1323,7 @@ STYLE: Ultra-photorealistic live-action food commercial, authentic Asian home co
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 8K',
     aspectRatio: '4:5 Campaign Poster',
-    previewImage: '/api/social/media/promptbox_img11.png',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img11.png',
     shortSummary:
       'Apple-grade 4:5 forced-perspective OOH & social campaign poster pairing an editorial model, Titanium Blue iPhone 17 Pro, deep-sea green "PRO" backdrop, and 4 glass feature cards.',
     proTip:
@@ -1492,7 +1492,7 @@ use attached image for model
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 8K',
     aspectRatio: '3:4 Editorial',
-    previewImage: '/api/social/media/promptbox_img10.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img10.jpg',
     shortSummary:
       'Ultra-wide 24mm forced-perspective luxury fashion campaign shot from inside a giant blooming pink rose with translucent silk organza couture and morning sunlight.',
     proTip:
@@ -1529,7 +1529,7 @@ No text, no logos, no watermark, no brand lettering, no extra fingers, no missin
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 8K',
     aspectRatio: '3:4 / 9:16',
-    previewImage: '/api/social/media/promptbox_img01.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img01.jpg',
     shortSummary:
       'Low-angle forced-perspective smartphone campaign featuring a lavender-braided model, glassmorphism UI callouts, and Leica camera specs.',
     proTip:
@@ -1557,7 +1557,7 @@ Style: high-end flagship smartphone advertisement, futuristic, minimal, elegant.
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 8K',
     aspectRatio: 'Editorial Poster',
-    previewImage: '/api/social/media/promptbox_img02.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img02.jpg',
     shortSummary:
       'Award-winning double-exposure destination campaign blending a traveler silhouette with Tokyo Tower, Shibuya neon, and cherry blossoms.',
     proTip:
@@ -1578,7 +1578,7 @@ Photorealistic double-exposure artwork, cinematic storytelling, ultra-realistic 
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 8K',
     aspectRatio: 'Product Hero',
-    previewImage: '/api/social/media/promptbox_img03.png',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img03.png',
     shortSummary:
       'Golden-hour commercial product photography of an amber glass serum bottle on weathered driftwood framed by white lilies and vanilla pods.',
     proTip:
@@ -1593,7 +1593,7 @@ Photorealistic double-exposure artwork, cinematic storytelling, ultra-realistic 
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 3:4',
     aspectRatio: '3:4 Vertical',
-    previewImage: '/api/social/media/promptbox_img04.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img04.jpg',
     shortSummary:
       'Energetic eCommerce beverage poster with graffiti hallway backdrop, oversized forced-perspective bottle, and 4 clean feature badges.',
     proTip:
@@ -1608,7 +1608,7 @@ Photorealistic double-exposure artwork, cinematic storytelling, ultra-realistic 
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 4:5',
     aspectRatio: '4:5 Editorial',
-    previewImage: '/api/social/media/promptbox_img05.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img05.jpg',
     shortSummary:
       'Quiet-luxury 4:5 culinary magazine poster featuring geometric glass-like steam architecture, chef hands, and condensed typography.',
     proTip:
@@ -1637,7 +1637,7 @@ Minimal, premium, tactile, quiet luxury, food photography blended with Swiss edi
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 8K',
     aspectRatio: '4:5 Instagram',
-    previewImage: '/api/social/media/promptbox_img06.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img06.jpg',
     shortSummary:
       'Behance-caliber Swiss-grid FMCG poster colliding hyper-real macro cookie photography with bold overlapping geometric typography.',
     proTip:
@@ -1656,7 +1656,7 @@ Use massive bold geometric sans-serif typography occupying about 35% of the artw
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 3D',
     aspectRatio: 'Collectible Diorama',
-    previewImage: '/api/social/media/promptbox_img07.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img07.jpg',
     shortSummary:
       'Playful collectible 3D miniature world built from interlocking raised puzzle pieces with custom city landmark and 3D lettering.',
     proTip:
@@ -1671,7 +1671,7 @@ Use massive bold geometric sans-serif typography occupying about 35% of the artw
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 4:5',
     aspectRatio: '4:5 Editorial',
-    previewImage: '/api/social/media/promptbox_img08.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img08.jpg',
     shortSummary:
       'Clean 85mm f/2.0 luxury café background enhancement with lush Monstera leaves, creamy bokeh, and Scandinavian editorial typography.',
     proTip:
@@ -1692,7 +1692,7 @@ Typography (Minimal Editorial Style): Reserve the upper-left area as a clean typ
     category: 'Image Prompts',
     modelTag: 'Image Prompt · 3D CGI',
     aspectRatio: 'Movie Poster',
-    previewImage: '/api/social/media/promptbox_img09.jpg',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img09.jpg',
     shortSummary:
       'Transform any classic or modern video game into a glossy Pixar-style 3D animated movie poster with expressive characters and title logo.',
     proTip:

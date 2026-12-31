@@ -26,7 +26,7 @@ const PLATES: EditorialPlate[] = [
     title: 'Skyline Perspective',
     subtitle: 'Extreme low-angle street-fashion editorial in a glass skyscraper plaza.',
     format: '2:3 STREET EDITORIAL',
-    image: '/api/social/media/promptbox_img16.jpg',
+    image: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img16.jpg',
     swatches: [
       { hex: '#38BDF8', name: 'Sky Glass' },
       { hex: '#D6C7B2', name: 'Warm Sand' },
@@ -47,7 +47,7 @@ const PLATES: EditorialPlate[] = [
     title: 'Midnight Muse',
     subtitle: 'Dark-studio luxury fashion portrait framed for magazine print.',
     format: '4:5 MAGAZINE COVER',
-    image: '/api/social/media/promptbox_img14.jpg',
+    image: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img14.jpg',
     swatches: [
       { hex: '#141312', name: 'Studio Velvet' },
       { hex: '#C89E72', name: 'Warm Key' },
@@ -68,7 +68,7 @@ const PLATES: EditorialPlate[] = [
     title: 'Hear Every Detail',
     subtitle: 'High-key monochrome studio campaign for reference audio.',
     format: '3:4 COMMERCIAL PRINT',
-    image: '/api/social/media/promptbox_img12.png',
+    image: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img12.png',
     swatches: [
       { hex: '#F7F6F2', name: 'Pure Ivory' },
       { hex: '#C9CCD1', name: 'Brushed Silver' },
