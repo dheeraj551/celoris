@@ -26,7 +26,7 @@ interface JobDetailsModalProps {
   user: UserProfile;
   isOpen: boolean;
   onClose: () => void;
-  onApply: (jobId: string) => void;
+  onApply: (jobId: string) => Promise<{ ok: boolean; error?: string }> | void;
   onLaunchExamForJob: (badgeName: string) => void;
 }
 
@@ -40,6 +40,7 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
 }) => {
   const [isApplying, setIsApplying] = useState(false);
   const [hasAppliedLocally, setHasAppliedLocally] = useState(false);
+  const [applyError, setApplyError] = useState<string | null>(null);
   const [aiMatchLoading, setAiMatchLoading] = useState(false);
   const [aiMatchAnalysis, setAiMatchAnalysis] = useState<any>(null);
   const [codeCopied, setCodeCopied] = useState(false);
@@ -87,20 +88,27 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
     }
   };
 
-  const handleApplyClick = () => {
-    if (!isUnlocked || isApplied) return;
+  const handleApplyClick = async () => {
+    if (!isUnlocked || isApplied || isApplying) return;
+    setApplyError(null);
     setIsApplying(true);
-    soundFx.playCelebration();
-    confetti({
-      particleCount: 70,
-      spread: 60,
-      origin: { y: 0.7 },
-    });
-    setTimeout(() => {
-      onApply(job.id);
+    try {
+      const result = await onApply(job.id);
+      if (result && !result.ok) {
+        setApplyError(result.error || 'Could not submit application.');
+        setIsApplying(false);
+        return;
+      }
+      soundFx.playCelebration();
+      confetti({
+        particleCount: 70,
+        spread: 60,
+        origin: { y: 0.7 },
+      });
       setHasAppliedLocally(true);
+    } finally {
       setIsApplying(false);
-    }, 600);
+    }
   };
 
   return (
@@ -354,24 +362,31 @@ export const JobDetailsModal: React.FC<JobDetailsModalProps> = ({
                 )}
               </div>
             ) : isUnlocked ? (
-              <button
-                type="button"
-                onClick={handleApplyClick}
-                disabled={isApplying}
-                className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-extrabold text-xs shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition-all hover:scale-[1.02]"
-              >
-                {isApplying ? (
-                  <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>Submitting Verified Dossier...</span>
-                  </>
-                ) : (
-                  <>
-                    <Send className="w-3.5 h-3.5" />
-                    <span>1-Click Verified Apply (+25 XP)</span>
-                  </>
+              <div className="flex flex-col items-end gap-2">
+                {applyError && (
+                  <div className="max-w-md px-3.5 py-2 rounded-xl bg-amber-500/15 border border-amber-400/40 text-amber-200 text-[11.5px] font-semibold text-right leading-snug">
+                    {applyError}
+                  </div>
                 )}
-              </button>
+                <button
+                  type="button"
+                  onClick={handleApplyClick}
+                  disabled={isApplying}
+                  className="px-6 py-2.5 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-500 hover:from-emerald-400 hover:to-teal-400 text-black font-extrabold text-xs shadow-lg shadow-emerald-500/20 flex items-center gap-2 transition-all hover:scale-[1.02] disabled:opacity-60 cursor-pointer"
+                >
+                  {isApplying ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <span>Submitting Verified Dossier...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="w-3.5 h-3.5" />
+                      <span>1-Click Verified Apply (+25 XP)</span>
+                    </>
+                  )}
+                </button>
+              </div>
             ) : (
               <button
                 type="button"

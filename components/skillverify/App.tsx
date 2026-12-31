@@ -437,15 +437,18 @@ export default function App() {
   // who applied to what didn't exist before this (appliedJobIds used to
   // live only in the browser's localStorage), and the unique constraint
   // there means re-clicking Apply can't re-earn the +25 XP.
-  const handleApplyJob = async (jobId: string) => {
-    if (user.appliedJobIds.includes(jobId)) return;
-
-    setUser((prev) =>
-      prev.appliedJobIds.includes(jobId) ? prev : { ...prev, appliedJobIds: [...prev.appliedJobIds, jobId] }
-    );
+  const handleApplyJob = async (
+    jobId: string
+  ): Promise<{ ok: boolean; error?: string }> => {
+    if (user.appliedJobIds.includes(jobId)) return { ok: true };
 
     const job = jobs.find((j) => j.id === jobId);
-    if (!authUser?.id || !job) return;
+    if (!authUser?.id) {
+      return { ok: false, error: 'Please sign in to apply for jobs.' };
+    }
+    if (!job) {
+      return { ok: false, error: 'Job details not found.' };
+    }
 
     try {
       const res = await fetch('/api/job-center/apply', {
@@ -453,26 +456,41 @@ export default function App() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ jobId, jobTier: job.tier }),
       });
-      const data = await res.json();
-      if (data?.success) {
-        setUser((prev) => {
-          const nextXP = typeof data.currentXP === 'number' ? data.currentXP : prev.currentXP;
-          const checked = checkLevelProgression(nextXP, prev.level);
-          return {
-            ...prev,
-            currentXP: nextXP,
-            honorScore: typeof data.honorScore === 'number' ? data.honorScore : prev.honorScore,
-            level: checked.level,
-            levelTitle: checked.levelTitle,
-            nextLevelXP: checked.nextLevelXP,
-            appliedInterviewCodes: data.interviewCode
-              ? { ...(prev.appliedInterviewCodes || {}), [jobId]: data.interviewCode }
-              : prev.appliedInterviewCodes,
-          };
-        });
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok || !data?.success) {
+        return {
+          ok: false,
+          error:
+            data?.error ||
+            (res.status === 429
+              ? 'You can apply to only 1 job every 24 hours.'
+              : 'Could not submit application. Please try again.'),
+        };
       }
+
+      setUser((prev) => {
+        const nextXP = typeof data.currentXP === 'number' ? data.currentXP : prev.currentXP;
+        const checked = checkLevelProgression(nextXP, prev.level);
+        return {
+          ...prev,
+          appliedJobIds: prev.appliedJobIds.includes(jobId)
+            ? prev.appliedJobIds
+            : [...prev.appliedJobIds, jobId],
+          currentXP: nextXP,
+          honorScore: typeof data.honorScore === 'number' ? data.honorScore : prev.honorScore,
+          level: checked.level,
+          levelTitle: checked.levelTitle,
+          nextLevelXP: checked.nextLevelXP,
+          appliedInterviewCodes: data.interviewCode
+            ? { ...(prev.appliedInterviewCodes || {}), [jobId]: data.interviewCode }
+            : prev.appliedInterviewCodes,
+        };
+      });
+      return { ok: true };
     } catch (err) {
       console.error('Error recording job application:', err);
+      return { ok: false, error: 'Network error while submitting application. Please try again.' };
     }
   };
 

@@ -21,6 +21,7 @@ import { generateInterviewCode, sendCandidateInterviewCodeEmail } from '@/lib/in
 // instant; a mail failure never blocks the application).
 
 const APPLY_XP = 25
+const APPLY_COOLDOWN_MS = 24 * 60 * 60 * 1000 // 1 application per 24 hours per candidate
 const SITE = (process.env.NEXT_PUBLIC_SITE_URL || 'https://celorisdesigns.com').replace(/\/$/, '')
 
 async function emailSupportAboutApplication(
@@ -101,6 +102,91 @@ export async function POST(request: Request) {
     }
 
     const supabase = createSupabaseClientForServer()
+
+    // 1. If the candidate already applied to this exact job, return their existing record harmlessly
+    const { data: existingForSameJob } = await supabase
+      .from('job_center_applications')
+      .select('id, interview_code')
+      .eq('user_id', user.id)
+      .eq('job_id', jobId)
+      .maybeSingle()
+
+    if (existingForSameJob) {
+      return NextResponse.json({
+        success: true,
+        alreadyApplied: true,
+        xpAwarded: 0,
+        interviewCode: existingForSameJob.interview_code || undefined,
+      })
+    }
+
+    // 2. Enforce strict server-side Exam Badge verification for Certified Roles
+    if (jobTier === 'certified') {
+      const [{ data: certJob }, { data: userBadges }] = await Promise.all([
+        supabase
+          .from('certified_jobs')
+          .select('required_badges')
+          .eq('id', jobId)
+          .maybeSingle(),
+        supabase
+          .from('job_center_badges')
+          .select('badge_title')
+          .eq('user_id', user.id),
+      ])
+
+      const requiredBadges: string[] = Array.isArray(certJob?.required_badges)
+        ? certJob.required_badges.filter(Boolean)
+        : []
+
+      if (requiredBadges.length > 0) {
+        const earnedSet = new Set(
+          (userBadges || [])
+            .map((b: any) => String(b?.badge_title || '').trim().toLowerCase())
+            .filter(Boolean)
+        )
+        const missing = requiredBadges.filter((rb) => !earnedSet.has(rb.trim().toLowerCase()))
+        if (missing.length > 0) {
+          return NextResponse.json(
+            {
+              error: `Certification exam required: Please pass the "${missing[0]}" skill exam before applying to this role.`,
+              examRequired: true,
+              missingBadge: missing[0],
+            },
+            { status: 403 }
+          )
+        }
+      }
+    }
+
+    // 3. Enforce strict 24-hour proxy / rate limit: 1 job application per 24 hours per candidate
+    const sinceIso = new Date(Date.now() - APPLY_COOLDOWN_MS).toISOString()
+    const { data: recentApp } = await supabase
+      .from('job_center_applications')
+      .select('id, job_id, applied_at')
+      .eq('user_id', user.id)
+      .gte('applied_at', sinceIso)
+      .order('applied_at', { ascending: false })
+      .limit(1)
+      .maybeSingle()
+
+    if (recentApp?.applied_at) {
+      const lastMs = Date.parse(recentApp.applied_at)
+      const nextAvailableMs = lastMs + APPLY_COOLDOWN_MS
+      const remainingMs = Math.max(60_000, nextAvailableMs - Date.now())
+      const hrs = Math.floor(remainingMs / (60 * 60 * 1000))
+      const mins = Math.ceil((remainingMs % (60 * 60 * 1000)) / (60 * 1000))
+      const waitLabel = hrs > 0 ? `${hrs}h ${mins}m` : `${mins}m`
+
+      return NextResponse.json(
+        {
+          error: `Daily application limit reached: You can apply to 1 job every 24 hours to keep applications focused. Next application unlocks in ${waitLabel}.`,
+          rateLimited: true,
+          nextAvailableAt: new Date(nextAvailableMs).toISOString(),
+          retryAfterSeconds: Math.ceil(remainingMs / 1000),
+        },
+        { status: 429 }
+      )
+    }
 
     // Reuse the candidate's latest badge interview code if they passed an exam, otherwise generate a fresh one
     const { data: latestBadge } = await supabase
