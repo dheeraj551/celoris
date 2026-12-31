@@ -25,6 +25,7 @@ import {
 } from "lucide-react"
 import { DashboardShell } from "@/components/home-new/DashboardShell"
 import { CinematicContestShowcase } from "@/components/contests/CinematicContestShowcase"
+import { CreatorReferralCard } from "@/components/referrals/CreatorReferralCard"
 
 interface ContestEntry {
   id: string
@@ -479,6 +480,11 @@ export function SundayContestsClient() {
           onViewRules={() => rulesRef.current?.scrollIntoView({ behavior: "smooth" })}
           onViewEntries={() => submissionsRef.current?.scrollIntoView({ behavior: "smooth" })}
         />
+
+        {/* Invite 2 Creators → Free 500-Cr Contest Seat */}
+        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-10 pb-10">
+          <CreatorReferralCard />
+        </section>
 
         {/* ============================================================
             2. LIVE CONTESTS & SUBMISSIONS SHOWCASE GRID

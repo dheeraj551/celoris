@@ -41,7 +41,7 @@ export const Footer: React.FC = () => {
                         <p className="text-[10px] text-slate-500 uppercase tracking-tight">Incorporated under the Limited Liability Partnership Act, 2008</p>
                         <p className="text-[10px] text-slate-500 uppercase tracking-tight">Registered with Ministry of Corporate Affairs, Government of India</p>
                         <div className="pt-2 text-[10px] font-medium text-slate-400">
-                            © 2019–2026 Celoris Designs LLP. All rights reserved.
+                            © 2019–2027 Celoris Designs LLP. All rights reserved.
                         </div>
                     </div>
                 </div>

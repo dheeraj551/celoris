@@ -1115,19 +1115,37 @@ export const AntiCheatExamModal: React.FC<AntiCheatExamModalProps> = ({
 
               {/* Actions */}
               <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
-                {finalResult.passed && (
-                  <a
-                    href={`https://www.linkedin.com/feed/?shareActive=true&mini=true&text=${encodeURIComponent(
-                      `I just passed the proctored "${finalResult.badgeEarned?.badgeTitle || exam.badgeTitle}" assessment on Celoris Job Center with a ${finalResult.score}% score! 🎉\n\nVerified skills unlock direct remote creative & tech roles on Celoris: https://celorisdesigns.com/job-center\n\n#Celoris #VerifiedSkills #RemoteJobsIndia`
-                    )}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-5 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#0958A8] text-white font-bold text-xs shadow-lg transition-all inline-flex items-center gap-1.5"
-                  >
-                    <Award className="w-3.5 h-3.5" />
-                    <span>Share Badge on LinkedIn</span>
-                  </a>
-                )}
+                {finalResult.passed && (() => {
+                  const badgeName = finalResult.badgeEarned?.badgeTitle || exam.badgeTitle;
+                  const certId = finalResult.interviewCode || finalResult.badgeEarned?.verificationHash || `CEL-${Date.now()}`;
+                  const now = new Date();
+                  const addToLinkedInUrl = `https://www.linkedin.com/profile/add?startTask=CERTIFICATION_NAME&name=${encodeURIComponent(badgeName)}&organizationName=${encodeURIComponent('Celoris Designs LLP')}&issueYear=${now.getFullYear()}&issueMonth=${now.getMonth() + 1}&certId=${encodeURIComponent(certId)}&certUrl=${encodeURIComponent('https://celorisdesigns.com/job-center')}`;
+                  const sharePostUrl = `https://www.linkedin.com/feed/?shareActive=true&mini=true&text=${encodeURIComponent(
+                    `I just passed the proctored "${badgeName}" certification on Celoris Job Center with a ${finalResult.score}% score! 🏆\n\nCredential ID: ${certId}\nExplore verified remote creative & tech roles on Celoris: https://celorisdesigns.com/job-center\n\n#Celoris #VerifiedSkills #RemoteJobsIndia #SkillCertification`
+                  )}`;
+                  return (
+                    <>
+                      <a
+                        href={addToLinkedInUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-xl bg-[#0A66C2] hover:bg-[#0958A8] text-white font-bold text-xs shadow-lg transition-all inline-flex items-center gap-1.5"
+                      >
+                        <ShieldCheck className="w-3.5 h-3.5" />
+                        <span>Add to LinkedIn Profile</span>
+                      </a>
+                      <a
+                        href={sharePostUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-4 py-2.5 rounded-xl bg-[#FACC15] hover:bg-[#fde047] text-[#05070A] font-extrabold text-xs shadow-lg transition-all inline-flex items-center gap-1.5"
+                      >
+                        <Award className="w-3.5 h-3.5" />
+                        <span>Share Badge Post</span>
+                      </a>
+                    </>
+                  );
+                })()}
                 <button
                   type="button"
                   onClick={onClose}

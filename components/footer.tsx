@@ -182,7 +182,7 @@ export default function Footer() {
               <p>Registered with Ministry of Corporate Affairs (MCA), Government of India</p>
             </div>
             <p className="pt-2 text-[11px] text-neutral-400">
-              © 2019–2026 Celoris Designs LLP. All rights reserved. Made with ❤️ in India 🇮🇳
+              © 2019–2027 Celoris Designs LLP. All rights reserved. Made with ❤️ in India 🇮🇳
             </p>
           </div>
 

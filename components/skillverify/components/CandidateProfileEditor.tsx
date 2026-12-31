@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/components/providers/AuthProvider';
 import { createClient } from '@/lib/supabase-client';
+import { CreatorReferralCard } from '@/components/referrals/CreatorReferralCard';
 
 const fadeUpItem = {
   hidden: { opacity: 0, y: 18 },
@@ -636,6 +637,10 @@ export function CandidateProfileEditor() {
                 {formData.bio ? <CheckCircle2 size={12} /> : <Plus size={12} />} Creator Bio / Story
               </li>
             </ul>
+          </motion.div>
+
+          <motion.div variants={fadeUpItem}>
+            <CreatorReferralCard compact />
           </motion.div>
         </motion.div>
 

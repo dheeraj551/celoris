@@ -103,6 +103,10 @@ export function NewYear2027Overlay() {
       if (sessionStorage.getItem("celoris_2027_banner_hidden") === "1") {
         setBannerDismissed(true);
       }
+      const refCode = new URLSearchParams(window.location.search).get("ref");
+      if (refCode && refCode.length > 8) {
+        localStorage.setItem("celoris_pending_ref", refCode);
+      }
     } catch {}
   }, []);
 
