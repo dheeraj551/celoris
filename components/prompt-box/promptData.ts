@@ -24,6 +24,24 @@ export interface PromptItem {
 
 export const PROMPT_ITEMS: PromptItem[] = [
   {
+    id: 'slide-to-answer-inside-bag-london-pov-portrait',
+    title: 'Slide to Answer — 3:4 Inside-the-Bag London Street POV Portrait',
+    category: 'Image Prompts',
+    modelTag: 'Nano Banana / Gemini',
+    aspectRatio: '3:4 · iOS Incoming Call POV',
+    previewImage: 'https://pub-a19583d5027d482797bb1e91aa4a6c32.r2.dev/social/promptbox_img20.jpg',
+    shortSummary:
+      'Viral 3:4 point-of-view portrait looking up from inside a grey fleece-lined zippered bag as the subject reaches down toward the camera with chunky silver rings, overlaid with a crisp frosted-glass iOS "slide to answer" incoming call interface against a sunlit London townhouse.',
+    featured: true,
+    proTip:
+      'Attach your own portrait as a face reference and swap the London townhouse background for a Mumbai cafe, Paris balcony, or Tokyo crosswalk while keeping "fleece-lined bag framing every edge, foreshortened fingers, frosted-glass iOS slide to answer UI" for instant scroll-stopping realism.',
+    relatedLinkLabel: 'Explore Image Studio',
+    relatedLinkHref: '/image-studio',
+    promptText: `Use my uploaded photo as the face reference. 3:4 vertical. Point-of-view shot from inside a grey fleece-lined bag looking up. The soft fuzzy lining frames every edge of the image. The person in reference, keeping her exact face, hairstyle and identity, reaches down into the bag toward the camera, her fingers foreshortened in the foreground and stacked with chunky silver rings. She wears a black ribbed beanie, black oval sunglasses, a navy blazer and a blue-and-white striped shirt: a white London townhouse with a dark grey-green front door numbered 27, black iron railings and a small olive tree. Overlaid iOS incoming call interface in white system font: a "Message" button on the left and a "Voicemail" button on the right as frosted round icons, and at the bottom a frosted glass pill slider reading "slide to answer" with a white circle holding a green phone icon. Natural daylight, candid street-style fashion photography, realistic skin texture.
+Make it realistic
+Improve its colour grading`,
+  },
+  {
     id: 'sunlit-park-candid-natural-smartphone-portrait',
     title: 'Sunlit Park Candid — 4:5 Natural Smartphone Lifestyle Portrait',
     category: 'Image Prompts',
